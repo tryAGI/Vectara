@@ -15044,6 +15044,116 @@ paths:
                 $ref: '#/components/schemas/NotFoundError'
       x-fern-sdk-group-name: end_user_sessions
       x-fern-sdk-method-name: get_alias_routed
+    patch:
+      tags:
+      - Agent End User Sessions
+      summary: Update end user session for alias
+      x-resource-locator: implicit.session_principal
+      x-implicit-authorization:
+        type: service
+        resource_key: implicit.session_principal
+      x-required-roles:
+      - type: AgentRole
+        roles:
+        - agent_end_user
+        - agent_user
+        - agent_developer
+        - agent_administrator
+      - type: ApiRole
+        roles:
+        - agent_user
+        - agent_developer
+        - agent_administrator
+        - administrator
+        - owner
+      description: 'Changes the description of a session the caller owns, addressed
+        by the alias it was created through. Returns 403 if the session belongs to
+        a different principal.
+
+        This is a partial update: a field left out of the request keeps its current
+        value, and a request with no fields changes nothing and returns the session
+        as it is.
+
+        A description set here is not replaced by a generated one, and later streamed
+        responses carry it in the `session_description` event.
+
+        An administrator calling this operation is bound to the sessions it owns like
+        every other caller; the operator endpoints are the administrative view of
+        an alias''s sessions.
+
+        Anonymous widget visitors authenticate by presenting `X-Visitor-Id` instead
+        of an `Authorization` credential; the platform mints an identity holding `agent_end_user`
+        on the addressed alias, which satisfies this operation''s role requirement.
+
+        '
+      operationId: updateEndUserAliasRoutedSession
+      security:
+      - ApiKeyAuth: []
+      - OAuth2: []
+      - VisitorToken: []
+      - FederatedSignIn: []
+      parameters:
+      - $ref: '#/components/parameters/RequestTimeout'
+      - $ref: '#/components/parameters/RequestTimeoutMillis'
+      - $ref: '#/components/parameters/VisitorId'
+      - in: path
+        name: alias_key
+        description: The unique key of the alias.
+        required: true
+        schema:
+          $ref: '#/components/schemas/AgentAliasKey'
+      - in: path
+        name: session_key
+        description: The unique key of the session to update.
+        required: true
+        schema:
+          $ref: '#/components/schemas/AgentSessionKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEndUserSessionRequest'
+      responses:
+        '200':
+          description: The session after the update.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EndUserSession'
+        '400':
+          description: The request body is malformed or contains a field other than
+            `description`.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequestError'
+        '401':
+          description: "The request carries no valid credential \u2014 no `Authorization`,\
+            \ and for anonymous callers a missing, malformed, or badly signed `X-Visitor-Id`."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: The session does not belong to the caller, or permissions do
+            not allow updating it. For an anonymous visitor, also returned when the
+            session's connector no longer admits anonymous visitors. Also returned
+            when the request `Origin` is not in the connector's `allowed_origins`.
+            Origin checks apply only while the connector remains enabled; disabling
+            or deleting it preserves the other admission and ownership checks.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Alias or session not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFoundError'
+      x-fern-sdk-group-name: end_user_sessions
+      x-fern-sdk-method-name: update_alias_routed
     delete:
       tags:
       - Agent End User Sessions
@@ -15941,6 +16051,7 @@ paths:
           - fluidtopics
           - scim
           - docebo
+          - google_sites
           - web
           example: sharepoint
       - in: query
@@ -17051,8 +17162,12 @@ paths:
               schema:
                 $ref: '#/components/schemas/BadRequestError'
         '403':
-          description: Credentials are not associated with a customer, or permissions
-            do not allow querying metrics.
+          description: Credentials are not associated with a customer, permissions
+            do not allow querying metrics, or the metric reads span content (`$.span.tool_input`,
+            `$.span.tool_output`, `$.span.output_text`, `$.span.input_messages`, or
+            a field below one) in its filter, aggregation, or dimensions and the caller
+            holds none of the account-wide roles `agent_viewer`, `agent_developer`,
+            `agent_administrator`, `viewer`, `administrator`, or `owner`.
           content:
             application/json:
               schema:
@@ -31962,12 +32077,22 @@ components:
     WidgetPresentation:
       description: "The presentation configuration the widget client renders \u2014\
         \ branding, palette, welcome content, suggested prompts.\nFree-form apart\
-        \ from the required `version`; the platform stores it verbatim, serves it\
-        \ back uninterpreted, and caps its total size.\nNull-valued keys are accepted\
-        \ but are omitted from responses.\nServed to anonymous visitors by the unauthenticated\
-        \ public connector view, so widget clients must treat every value as untrusted\
-        \ data.\nSchema validation of the payload lands with the first Altera release;\
-        \ `version` is what lets clients render older payloads once the shape evolves.\n"
+        \ from the required `version` and the image checks below; the platform stores\
+        \ it verbatim, serves it back uninterpreted, and caps its total size.\nNull-valued\
+        \ keys are accepted but are omitted from responses.\nServed to anonymous visitors\
+        \ by the unauthenticated public connector view, so widget clients must treat\
+        \ every value as untrusted data.\nSchema validation of the payload lands with\
+        \ the first Altera release; `version` is what lets clients render older payloads\
+        \ once the shape evolves.\n`logo_url` and `launcher.icon_url` are validated\
+        \ when they hold a data URI, meaning a value whose scheme is `data:` in any\
+        \ letter case, once leading whitespace and all tab and newline characters\
+        \ are ignored. Such a value is accepted only if, unmodified, it starts exactly\
+        \ with `data:image/png;base64,` or `data:image/webp;base64,`, and the decoded\
+        \ image must be at most 16384 bytes and match the declared media type. Otherwise\
+        \ the create or update fails with `400`, and `field_errors` has an entry keyed\
+        \ `configuration.presentation.logo_url` or `configuration.presentation.launcher.icon_url`.\
+        \ The check runs only when a configuration is written; stored payloads are\
+        \ served unchanged.\n"
       type: object
       additionalProperties: true
       required:
@@ -31977,9 +32102,9 @@ components:
           description: 'The version of the presentation payload''s shape, chosen by
             the writer and echoed verbatim on read.
 
-            Until the first Altera release the only accepted value is `beta`, marking
-            the payload as free-form; schema-validated numbered versions arrive with
-            that release.
+            The only accepted value is `beta`, marking the payload as free-form apart
+            from the image checks on `WidgetPresentation`; schema-validated numbered
+            versions will follow.
 
             '
           type: string
@@ -34901,6 +35026,16 @@ components:
             agent's `session_description.enabled` is false.
           type: string
           example: Helping customer troubleshoot widget installation issues
+    UpdateEndUserSessionRequest:
+      description: Request to update a session as an end user. This is a partial update,
+        so a field left out of the request keeps its current value.
+      type: object
+      properties:
+        description:
+          description: A short description of the session's purpose. Pass an empty
+            string to suppress auto-generation.
+          type: string
+          example: Widget installation troubleshooting
     EndUserEventBase:
       description: Base properties shared by all end-user event types.
       type: object
@@ -37219,6 +37354,189 @@ components:
       - required:
         - base_url
         - auth
+    GoogleSitesOAuthRefreshTokenAuth:
+      type: object
+      description: 'Authenticates as the Google Workspace user who consented to the
+
+        `https://www.googleapis.com/auth/ediscovery`,
+
+        `https://www.googleapis.com/auth/devstorage.read_only` and
+
+        `https://www.googleapis.com/auth/drive.metadata.readonly` scopes, by exchanging
+        that user''s
+
+        refresh token under the OAuth client it was issued to. The Google Vault API,
+        the Cloud
+
+        Storage API and the Google Drive API must be enabled on the OAuth client''s
+        Google Cloud
+
+        project. No domain-wide delegation is involved.
+
+        '
+      properties:
+        type:
+          description: Must be "oauth_refresh_token" for user OAuth refresh token
+            authentication.
+          type: string
+          default: oauth_refresh_token
+          example: oauth_refresh_token
+        client_id:
+          description: The client ID of the Google Cloud OAuth client the user consented
+            to.
+          type: string
+          example: 123456789012-abcdefghijklmnopqrstuvwxyz012345.apps.googleusercontent.com
+        client_secret:
+          description: The OAuth client's secret. Encrypted at rest and not returned
+            in responses.
+          type: string
+          writeOnly: true
+        refresh_token:
+          description: 'The refresh token issued to `client_id` when the user consented
+            to the three scopes above.
+
+            Encrypted at rest and not returned in responses.
+
+            '
+          type: string
+          writeOnly: true
+      required:
+      - type
+      - client_id
+      - client_secret
+      - refresh_token
+      x-vectaraParents:
+      - GoogleSitesAuth
+    GoogleSitesAuth:
+      type: object
+      description: 'Credential for the Google Sites source, discriminated by `type`.
+        `oauth_refresh_token`
+
+        authenticates as a Google Workspace user with that user''s refresh token.
+        New types may be
+
+        added. Clients should ignore unknown values.
+
+        '
+      discriminator:
+        propertyName: type
+        mapping:
+          oauth_refresh_token: '#/components/schemas/GoogleSitesOAuthRefreshTokenAuth'
+      oneOf:
+      - $ref: '#/components/schemas/GoogleSitesOAuthRefreshTokenAuth'
+      required:
+      - type
+    BaseGoogleSitesSourceConfiguration:
+      description: 'Base Google Sites source configuration. Ingests the pages of the
+        listed sites through a
+
+        Google Vault export in the given matter. Each run creates one export of all
+        pages of the
+
+        listed sites, and each page becomes one PDF record carrying the page''s title,
+        creation time,
+
+        last modified time and access list, a link to the page, and the published
+        URL of its site.
+
+        Vault exports Sites pages only as PDF and has no HTML option.
+
+        Items in the export that belong to no listed site are dropped. A page changed
+        after the last
+
+        publish of its site is an unpublished draft and is skipped until the site
+        is published.
+
+        Vault keeps each export for 15 days and allows 20 exports in progress per
+        organization.
+
+
+        The source authenticates with the credential in `auth`, which must act as
+        a Google Workspace
+
+        user who holds the Vault privileges Manage Searches and Manage Exports and
+        has the matter
+
+        shared with them. The privileges can be scoped to an organizational unit,
+        as long as a user
+
+        in that unit has access to the sites.
+
+        '
+      type: object
+      properties:
+        type:
+          type: string
+          default: google_sites
+          example: google_sites
+        site_ids:
+          description: 'Google Drive file IDs of the sites to ingest, one per site.
+            The ID is the part after
+
+            `/d/` in the address of the site''s editor
+
+            (`https://sites.google.com/d/<site-id>/edit`). At least one is required.
+
+            '
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Za-z0-9_-]+$
+          example:
+          - 1Zk3hQx7Vn2Lr8Wd5Tb0Yc4Mf6Js9Pg1Ae
+        matter_id:
+          description: 'ID of the Vault matter the connector creates its exports in.
+            A matter is the Vault
+
+            workspace that holds searches and exports. Use a matter that only this
+            source uses, and
+
+            share it with the user that `auth` acts as. The ID is the part after `/matter/`
+            in the
+
+            address of the matter in Vault (`https://vault.google.com/matter/<matter-id>`).
+
+            '
+          type: string
+          pattern: ^\S+$
+          example: 1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d
+        org_wide_sites_only:
+          description: 'If true, a listed site is ingested only while it is shared
+            with the whole organization.
+
+            The pages of a listed site that is not shared that way are not ingested,
+            and the next
+
+            incremental run removes the pages that earlier runs ingested from it.
+            Off when omitted.
+
+            '
+          type: boolean
+        auth:
+          description: 'The credential the source authenticates with. On a partial
+            update (PATCH), a provided
+
+            `auth` replaces the stored credential as a whole.
+
+            '
+          $ref: '#/components/schemas/GoogleSitesAuth'
+      required:
+      - type
+    GoogleSitesSourceConfiguration:
+      description: 'Configuration for ingesting the pages of Google Sites through
+        a Google Vault export, using a
+
+        Google Workspace user''s OAuth credentials.
+
+        '
+      x-vectaraParents:
+      - PipelineSource
+      allOf:
+      - $ref: '#/components/schemas/BaseGoogleSitesSourceConfiguration'
+      - required:
+        - site_ids
+        - matter_id
+        - auth
     BaseWebSource:
       description: 'Shared configuration for all web-based sources (sitemap, crawl,
         sitemap+crawl). Contains
@@ -37560,6 +37878,7 @@ components:
           fluidtopics: '#/components/schemas/FluidtopicsSourceConfiguration'
           scim: '#/components/schemas/ScimSourceConfiguration'
           docebo: '#/components/schemas/DoceboSourceConfiguration'
+          google_sites: '#/components/schemas/GoogleSitesSourceConfiguration'
           web: '#/components/schemas/WebSourceConfiguration'
       oneOf:
       - $ref: '#/components/schemas/SharepointSourceConfiguration'
@@ -37573,6 +37892,7 @@ components:
       - $ref: '#/components/schemas/FluidtopicsSourceConfiguration'
       - $ref: '#/components/schemas/ScimSourceConfiguration'
       - $ref: '#/components/schemas/DoceboSourceConfiguration'
+      - $ref: '#/components/schemas/GoogleSitesSourceConfiguration'
       - $ref: '#/components/schemas/WebSourceConfiguration'
     CronTriggerConfiguration:
       description: Runs the pipeline on a cron schedule.
@@ -38076,6 +38396,20 @@ components:
       - UpdatePipelineSource
       allOf:
       - $ref: '#/components/schemas/BaseDoceboSourceConfiguration'
+    UpdateGoogleSitesSourceConfiguration:
+      description: 'Partial update for Google Sites source configuration. Only provided
+        fields are merged. A
+
+        provided `auth` replaces the stored credential as a whole, so rotating a secret
+        resends
+
+        every field of `auth`.
+
+        '
+      x-vectaraParents:
+      - UpdatePipelineSource
+      allOf:
+      - $ref: '#/components/schemas/BaseGoogleSitesSourceConfiguration'
     UpdateWebSourceConfiguration:
       description: 'Partial update for a `web` source configuration. Top-level fields
         are merged into the existing
@@ -38120,6 +38454,7 @@ components:
           fluidtopics: '#/components/schemas/UpdateFluidtopicsSourceConfiguration'
           scim: '#/components/schemas/UpdateScimSourceConfiguration'
           docebo: '#/components/schemas/UpdateDoceboSourceConfiguration'
+          google_sites: '#/components/schemas/UpdateGoogleSitesSourceConfiguration'
           web: '#/components/schemas/UpdateWebSourceConfiguration'
       oneOf:
       - $ref: '#/components/schemas/UpdateSharepointSourceConfiguration'
@@ -38133,6 +38468,7 @@ components:
       - $ref: '#/components/schemas/UpdateFluidtopicsSourceConfiguration'
       - $ref: '#/components/schemas/UpdateScimSourceConfiguration'
       - $ref: '#/components/schemas/UpdateDoceboSourceConfiguration'
+      - $ref: '#/components/schemas/UpdateGoogleSitesSourceConfiguration'
       - $ref: '#/components/schemas/UpdateWebSourceConfiguration'
     UpdatePipelineRequest:
       description: Request to partially update an existing pipeline. Omitted fields

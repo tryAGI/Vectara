@@ -98,6 +98,13 @@ namespace Vectara.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vectara.DoceboSourceConfiguration)}");
                 docebo = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Vectara.GoogleSitesSourceConfiguration? googleSites = default;
+            if (discriminator?.Type == global::Vectara.PipelineSourceDiscriminatorType.GoogleSites)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.GoogleSitesSourceConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.GoogleSitesSourceConfiguration> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vectara.GoogleSitesSourceConfiguration)}");
+                googleSites = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::Vectara.WebSourceConfiguration? web = default;
             if (discriminator?.Type == global::Vectara.PipelineSourceDiscriminatorType.Web)
             {
@@ -129,6 +136,8 @@ namespace Vectara.JsonConverters
                 scim,
 
                 docebo,
+
+                googleSites,
 
                 web
                 );
@@ -210,6 +219,12 @@ namespace Vectara.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.DoceboSourceConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.DoceboSourceConfiguration> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vectara.DoceboSourceConfiguration).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickDocebo(), typeInfo);
+            }
+            else if (value.IsGoogleSites)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.GoogleSitesSourceConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.GoogleSitesSourceConfiguration> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vectara.GoogleSitesSourceConfiguration).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickGoogleSites(), typeInfo);
             }
             else if (value.IsWeb)
             {
