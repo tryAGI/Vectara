@@ -42,10 +42,11 @@ namespace Vectara
 
         /// <summary>
         /// The presentation configuration the widget client renders — branding, palette, welcome content, suggested prompts.<br/>
-        /// Free-form apart from the required `version`; the platform stores it verbatim, serves it back uninterpreted, and caps its total size.<br/>
+        /// Free-form apart from the required `version` and the image checks below; the platform stores it verbatim, serves it back uninterpreted, and caps its total size.<br/>
         /// Null-valued keys are accepted but are omitted from responses.<br/>
         /// Served to anonymous visitors by the unauthenticated public connector view, so widget clients must treat every value as untrusted data.<br/>
-        /// Schema validation of the payload lands with the first Altera release; `version` is what lets clients render older payloads once the shape evolves.
+        /// Schema validation of the payload lands with the first Altera release; `version` is what lets clients render older payloads once the shape evolves.<br/>
+        /// `logo_url` and `launcher.icon_url` are validated when they hold a data URI, meaning a value whose scheme is `data:` in any letter case, once leading whitespace and all tab and newline characters are ignored. Such a value is accepted only if, unmodified, it starts exactly with `data:image/png;base64,` or `data:image/webp;base64,`, and the decoded image must be at most 16384 bytes and match the declared media type. Otherwise the create or update fails with `400`, and `field_errors` has an entry keyed `configuration.presentation.logo_url` or `configuration.presentation.launcher.icon_url`. The check runs only when a configuration is written; stored payloads are served unchanged.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("presentation")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -117,10 +118,11 @@ namespace Vectara
         /// </param>
         /// <param name="presentation">
         /// The presentation configuration the widget client renders — branding, palette, welcome content, suggested prompts.<br/>
-        /// Free-form apart from the required `version`; the platform stores it verbatim, serves it back uninterpreted, and caps its total size.<br/>
+        /// Free-form apart from the required `version` and the image checks below; the platform stores it verbatim, serves it back uninterpreted, and caps its total size.<br/>
         /// Null-valued keys are accepted but are omitted from responses.<br/>
         /// Served to anonymous visitors by the unauthenticated public connector view, so widget clients must treat every value as untrusted data.<br/>
-        /// Schema validation of the payload lands with the first Altera release; `version` is what lets clients render older payloads once the shape evolves.
+        /// Schema validation of the payload lands with the first Altera release; `version` is what lets clients render older payloads once the shape evolves.<br/>
+        /// `logo_url` and `launcher.icon_url` are validated when they hold a data URI, meaning a value whose scheme is `data:` in any letter case, once leading whitespace and all tab and newline characters are ignored. Such a value is accepted only if, unmodified, it starts exactly with `data:image/png;base64,` or `data:image/webp;base64,`, and the decoded image must be at most 16384 bytes and match the declared media type. Otherwise the create or update fails with `400`, and `field_errors` has an entry keyed `configuration.presentation.logo_url` or `configuration.presentation.launcher.icon_url`. The check runs only when a configuration is written; stored payloads are served unchanged.
         /// </param>
         /// <param name="allowedOrigins">
         /// Allowed browser origins. Entries must be unique.<br/>

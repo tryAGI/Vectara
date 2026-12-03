@@ -422,6 +422,44 @@ namespace Vectara
             : throw new global::System.InvalidOperationException($"Expected union variant 'Docebo' but the value was {ToString()}.");
 
         /// <summary>
+        /// Configuration for ingesting the pages of Google Sites through a Google Vault export, using a<br/>
+        /// Google Workspace user's OAuth credentials.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Vectara.GoogleSitesSourceConfiguration? GoogleSites { get; init; }
+#else
+        public global::Vectara.GoogleSitesSourceConfiguration? GoogleSites { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(GoogleSites))]
+#endif
+        public bool IsGoogleSites => GoogleSites != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickGoogleSites(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Vectara.GoogleSitesSourceConfiguration? value)
+        {
+            value = GoogleSites;
+            return IsGoogleSites;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.GoogleSitesSourceConfiguration PickGoogleSites() => GoogleSites is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'GoogleSites' but the value was {ToString()}.");
+
+        /// <summary>
         /// Configuration for ingesting pages from a website. Politeness, limits, and auth are configured<br/>
         /// here. The `pages_source` field selects how URLs are discovered (sitemap, crawl, or both).
         /// </summary>
@@ -714,6 +752,29 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator PipelineSource(global::Vectara.GoogleSitesSourceConfiguration value) => new PipelineSource((global::Vectara.GoogleSitesSourceConfiguration?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Vectara.GoogleSitesSourceConfiguration?(PipelineSource @this) => @this.GoogleSites;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public PipelineSource(global::Vectara.GoogleSitesSourceConfiguration? value)
+        {
+            GoogleSites = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static PipelineSource FromGoogleSites(global::Vectara.GoogleSitesSourceConfiguration? value) => new PipelineSource(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator PipelineSource(global::Vectara.WebSourceConfiguration value) => new PipelineSource((global::Vectara.WebSourceConfiguration?)value);
 
         /// <summary>
@@ -750,6 +811,7 @@ namespace Vectara
             global::Vectara.FluidtopicsSourceConfiguration? fluidtopics,
             global::Vectara.ScimSourceConfiguration? scim,
             global::Vectara.DoceboSourceConfiguration? docebo,
+            global::Vectara.GoogleSitesSourceConfiguration? googleSites,
             global::Vectara.WebSourceConfiguration? web
             )
         {
@@ -766,6 +828,7 @@ namespace Vectara
             Fluidtopics = fluidtopics;
             Scim = scim;
             Docebo = docebo;
+            GoogleSites = googleSites;
             Web = web;
         }
 
@@ -774,6 +837,7 @@ namespace Vectara
         /// </summary>
         public object? Object =>
             Web as object ??
+            GoogleSites as object ??
             Docebo as object ??
             Scim as object ??
             Fluidtopics as object ??
@@ -802,6 +866,7 @@ namespace Vectara
             Fluidtopics?.ToString() ??
             Scim?.ToString() ??
             Docebo?.ToString() ??
+            GoogleSites?.ToString() ??
             Web?.ToString()
             ;
 
@@ -810,7 +875,7 @@ namespace Vectara
         /// </summary>
         public bool Validate()
         {
-            return IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && IsFluidtopics && !IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && IsScim && !IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && IsDocebo && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && IsWeb;
+            return IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && IsScim && !IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && IsDocebo && !IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && IsGoogleSites && !IsWeb || !IsSharepoint && !IsS3 && !IsGoogleDrive && !IsBox && !IsWolkenKb && !IsWolkenForms && !IsWolkenTickets && !IsConfluence && !IsFluidtopics && !IsScim && !IsDocebo && !IsGoogleSites && IsWeb;
         }
 
         /// <summary>
@@ -828,6 +893,7 @@ namespace Vectara
             global::System.Func<global::Vectara.FluidtopicsSourceConfiguration?, TResult>? fluidtopics = null,
             global::System.Func<global::Vectara.ScimSourceConfiguration?, TResult>? scim = null,
             global::System.Func<global::Vectara.DoceboSourceConfiguration?, TResult>? docebo = null,
+            global::System.Func<global::Vectara.GoogleSitesSourceConfiguration?, TResult>? googleSites = null,
             global::System.Func<global::Vectara.WebSourceConfiguration?, TResult>? web = null,
             bool validate = true)
         {
@@ -880,9 +946,13 @@ namespace Vectara
             {
                 return docebo(__value10);
             }
-            else if (Web is { } __value11 && web != null)
+            else if (GoogleSites is { } __value11 && googleSites != null)
             {
-                return web(__value11);
+                return googleSites(__value11);
+            }
+            else if (Web is { } __value12 && web != null)
+            {
+                return web(__value12);
             }
 
             return default(TResult);
@@ -914,6 +984,8 @@ namespace Vectara
 
             global::System.Action<global::Vectara.DoceboSourceConfiguration?>? docebo = null,
 
+            global::System.Action<global::Vectara.GoogleSitesSourceConfiguration?>? googleSites = null,
+
             global::System.Action<global::Vectara.WebSourceConfiguration?>? web = null,
             bool validate = true)
         {
@@ -966,9 +1038,13 @@ namespace Vectara
             {
                 docebo?.Invoke(__value10);
             }
-            else if (Web is { } __value11)
+            else if (GoogleSites is { } __value11)
             {
-                web?.Invoke(__value11);
+                googleSites?.Invoke(__value11);
+            }
+            else if (Web is { } __value12)
+            {
+                web?.Invoke(__value12);
             }
         }
 
@@ -987,6 +1063,7 @@ namespace Vectara
             global::System.Action<global::Vectara.FluidtopicsSourceConfiguration?>? fluidtopics = null,
             global::System.Action<global::Vectara.ScimSourceConfiguration?>? scim = null,
             global::System.Action<global::Vectara.DoceboSourceConfiguration?>? docebo = null,
+            global::System.Action<global::Vectara.GoogleSitesSourceConfiguration?>? googleSites = null,
             global::System.Action<global::Vectara.WebSourceConfiguration?>? web = null,
             bool validate = true)
         {
@@ -1039,9 +1116,13 @@ namespace Vectara
             {
                 docebo?.Invoke(__value10);
             }
-            else if (Web is { } __value11)
+            else if (GoogleSites is { } __value11)
             {
-                web?.Invoke(__value11);
+                googleSites?.Invoke(__value11);
+            }
+            else if (Web is { } __value12)
+            {
+                web?.Invoke(__value12);
             }
         }
 
@@ -1074,6 +1155,8 @@ namespace Vectara
                 typeof(global::Vectara.ScimSourceConfiguration),
                 Docebo,
                 typeof(global::Vectara.DoceboSourceConfiguration),
+                GoogleSites,
+                typeof(global::Vectara.GoogleSitesSourceConfiguration),
                 Web,
                 typeof(global::Vectara.WebSourceConfiguration),
             };
@@ -1103,6 +1186,7 @@ namespace Vectara
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.FluidtopicsSourceConfiguration?>.Default.Equals(Fluidtopics, other.Fluidtopics) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.ScimSourceConfiguration?>.Default.Equals(Scim, other.Scim) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.DoceboSourceConfiguration?>.Default.Equals(Docebo, other.Docebo) &&
+                global::System.Collections.Generic.EqualityComparer<global::Vectara.GoogleSitesSourceConfiguration?>.Default.Equals(GoogleSites, other.GoogleSites) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.WebSourceConfiguration?>.Default.Equals(Web, other.Web)
                 ;
         }

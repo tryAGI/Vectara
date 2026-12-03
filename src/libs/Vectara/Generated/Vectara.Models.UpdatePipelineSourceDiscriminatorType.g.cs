@@ -31,6 +31,10 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        GoogleSites,
+        /// <summary>
+        ///
+        /// </summary>
         S3,
         /// <summary>
         ///
@@ -75,6 +79,7 @@ namespace Vectara
                 UpdatePipelineSourceDiscriminatorType.Docebo => "docebo",
                 UpdatePipelineSourceDiscriminatorType.Fluidtopics => "fluidtopics",
                 UpdatePipelineSourceDiscriminatorType.GoogleDrive => "google_drive",
+                UpdatePipelineSourceDiscriminatorType.GoogleSites => "google_sites",
                 UpdatePipelineSourceDiscriminatorType.S3 => "s3",
                 UpdatePipelineSourceDiscriminatorType.Scim => "scim",
                 UpdatePipelineSourceDiscriminatorType.Sharepoint => "sharepoint",
@@ -97,6 +102,7 @@ namespace Vectara
                 "docebo" => UpdatePipelineSourceDiscriminatorType.Docebo,
                 "fluidtopics" => UpdatePipelineSourceDiscriminatorType.Fluidtopics,
                 "google_drive" => UpdatePipelineSourceDiscriminatorType.GoogleDrive,
+                "google_sites" => UpdatePipelineSourceDiscriminatorType.GoogleSites,
                 "s3" => UpdatePipelineSourceDiscriminatorType.S3,
                 "scim" => UpdatePipelineSourceDiscriminatorType.Scim,
                 "sharepoint" => UpdatePipelineSourceDiscriminatorType.Sharepoint,

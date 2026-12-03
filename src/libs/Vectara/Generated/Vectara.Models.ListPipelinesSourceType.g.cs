@@ -31,6 +31,10 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        GoogleSites,
+        /// <summary>
+        ///
+        /// </summary>
         S3,
         /// <summary>
         ///
@@ -75,6 +79,7 @@ namespace Vectara
                 ListPipelinesSourceType.Docebo => "docebo",
                 ListPipelinesSourceType.Fluidtopics => "fluidtopics",
                 ListPipelinesSourceType.GoogleDrive => "google_drive",
+                ListPipelinesSourceType.GoogleSites => "google_sites",
                 ListPipelinesSourceType.S3 => "s3",
                 ListPipelinesSourceType.Scim => "scim",
                 ListPipelinesSourceType.Sharepoint => "sharepoint",
@@ -97,6 +102,7 @@ namespace Vectara
                 "docebo" => ListPipelinesSourceType.Docebo,
                 "fluidtopics" => ListPipelinesSourceType.Fluidtopics,
                 "google_drive" => ListPipelinesSourceType.GoogleDrive,
+                "google_sites" => ListPipelinesSourceType.GoogleSites,
                 "s3" => ListPipelinesSourceType.S3,
                 "scim" => ListPipelinesSourceType.Scim,
                 "sharepoint" => ListPipelinesSourceType.Sharepoint,

@@ -899,6 +899,7 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListEndUserSessionsResponse))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EndUserSession>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateEndUserSessionRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateEndUserSessionRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EndUserEventBase))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EndUserInputMessageEvent), TypeInfoPropertyName = "EndUserInputMessageEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EndUserInputMessageEventVariant2))]
@@ -979,6 +980,12 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScimSourceConfiguration), TypeInfoPropertyName = "ScimSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BaseDoceboSourceConfiguration))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DoceboSourceConfiguration), TypeInfoPropertyName = "DoceboSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesOAuthRefreshTokenAuth))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesAuth), TypeInfoPropertyName = "GoogleSitesAuth2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesAuthDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesAuthDiscriminatorType), TypeInfoPropertyName = "GoogleSitesAuthDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BaseGoogleSitesSourceConfiguration))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesSourceConfiguration), TypeInfoPropertyName = "GoogleSitesSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BaseWebSource))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SitemapPagesSource))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BaseCrawlPagesSource))]
@@ -1018,13 +1025,6 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreatePipelineRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateSharepointSourceConfiguration), TypeInfoPropertyName = "UpdateSharepointSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateS3SourceConfiguration), TypeInfoPropertyName = "UpdateS3SourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateGoogleDriveSourceConfiguration), TypeInfoPropertyName = "UpdateGoogleDriveSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateBoxSourceConfiguration), TypeInfoPropertyName = "UpdateBoxSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenKbSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenKbSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenFormsSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenFormsSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenTicketsSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenTicketsSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateConfluenceSourceConfiguration), TypeInfoPropertyName = "UpdateConfluenceSourceConfiguration2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateFluidtopicsSourceConfiguration), TypeInfoPropertyName = "UpdateFluidtopicsSourceConfiguration2")]
     internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1035,8 +1035,16 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateGoogleDriveSourceConfiguration), TypeInfoPropertyName = "UpdateGoogleDriveSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateBoxSourceConfiguration), TypeInfoPropertyName = "UpdateBoxSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenKbSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenKbSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenFormsSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenFormsSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWolkenTicketsSourceConfiguration), TypeInfoPropertyName = "UpdateWolkenTicketsSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateConfluenceSourceConfiguration), TypeInfoPropertyName = "UpdateConfluenceSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateFluidtopicsSourceConfiguration), TypeInfoPropertyName = "UpdateFluidtopicsSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateScimSourceConfiguration), TypeInfoPropertyName = "UpdateScimSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateDoceboSourceConfiguration), TypeInfoPropertyName = "UpdateDoceboSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateGoogleSitesSourceConfiguration), TypeInfoPropertyName = "UpdateGoogleSitesSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWebSourceConfiguration), TypeInfoPropertyName = "UpdateWebSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWebSourceConfigurationVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdatePipelineSource), TypeInfoPropertyName = "UpdatePipelineSource2")]
@@ -1481,6 +1489,9 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BaseScimSourceConfigurationIncrementalStrategy?), TypeInfoPropertyName = "NullableBaseScimSourceConfigurationIncrementalStrategy2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScimSourceConfiguration?), TypeInfoPropertyName = "NullableScimSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DoceboSourceConfiguration?), TypeInfoPropertyName = "NullableDoceboSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesAuth?), TypeInfoPropertyName = "NullableGoogleSitesAuth2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesAuthDiscriminatorType?), TypeInfoPropertyName = "NullableGoogleSitesAuthDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GoogleSitesSourceConfiguration?), TypeInfoPropertyName = "NullableGoogleSitesSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CrawlPagesSource?), TypeInfoPropertyName = "NullableCrawlPagesSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SitemapCrawlPagesSource?), TypeInfoPropertyName = "NullableSitemapCrawlPagesSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebPagesSource?), TypeInfoPropertyName = "NullableWebPagesSource2")]
@@ -1505,6 +1516,7 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateFluidtopicsSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateFluidtopicsSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateScimSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateScimSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateDoceboSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateDoceboSourceConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateGoogleSitesSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateGoogleSitesSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWebSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateWebSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdatePipelineSource?), TypeInfoPropertyName = "NullableUpdatePipelineSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdatePipelineSourceDiscriminatorType?), TypeInfoPropertyName = "NullableUpdatePipelineSourceDiscriminatorType2")]
@@ -1527,6 +1539,16 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GaugeMetricDescriptor?), TypeInfoPropertyName = "NullableGaugeMetricDescriptor2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PercentilesMetricDescriptor?), TypeInfoPropertyName = "NullablePercentilesMetricDescriptor2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DistributionMetricDescriptor?), TypeInfoPropertyName = "NullableDistributionMetricDescriptor2")]
+    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricDescriptor?), TypeInfoPropertyName = "NullableMetricDescriptor2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricDescriptorDiscriminatorType?), TypeInfoPropertyName = "NullableMetricDescriptorDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CounterMetricSeries?), TypeInfoPropertyName = "NullableCounterMetricSeries2")]
@@ -1539,16 +1561,6 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceSpanStatus?), TypeInfoPropertyName = "NullableAgentTraceSpanStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.InvokeAgentSpanAttributesOutputType?), TypeInfoPropertyName = "NullableInvokeAgentSpanAttributesOutputType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.InvokeAgentTraceSpan?), TypeInfoPropertyName = "NullableInvokeAgentTraceSpan2")]
-    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ChatTraceSpan?), TypeInfoPropertyName = "NullableChatTraceSpan2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ExecuteToolTraceSpan?), TypeInfoPropertyName = "NullableExecuteToolTraceSpan2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ThinkingTraceSpan?), TypeInfoPropertyName = "NullableThinkingTraceSpan2")]
@@ -1880,6 +1892,8 @@ namespace Vectara
             options.Converters.Add(new global::Vectara.JsonConverters.FluidtopicsSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.ScimSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.DoceboSourceConfigurationJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.GoogleSitesAuthJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.GoogleSitesSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.CrawlPagesSourceJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.SitemapCrawlPagesSourceJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.WebPagesSourceJsonConverter());
@@ -1898,6 +1912,7 @@ namespace Vectara
             options.Converters.Add(new global::Vectara.JsonConverters.UpdateFluidtopicsSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.UpdateScimSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.UpdateDoceboSourceConfigurationJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.UpdateGoogleSitesSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.UpdateWebSourceConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.UpdatePipelineSourceJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.RunStartedEventJsonConverter());
@@ -2491,6 +2506,10 @@ namespace Vectara
                     || typeToConvert == typeof(global::Vectara.BaseScimSourceConfigurationIncrementalStrategy)
 
                     || typeToConvert == typeof(global::Vectara.BaseScimSourceConfigurationIncrementalStrategy?)
+
+                    || typeToConvert == typeof(global::Vectara.GoogleSitesAuthDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.GoogleSitesAuthDiscriminatorType?)
 
                     || typeToConvert == typeof(global::Vectara.WebPagesSourceDiscriminatorType)
 
@@ -3951,6 +3970,16 @@ namespace Vectara
                 if (typeToConvert == typeof(global::Vectara.BaseScimSourceConfigurationIncrementalStrategy?))
                 {
                     return new global::Vectara.JsonConverters.BaseScimSourceConfigurationIncrementalStrategyNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.GoogleSitesAuthDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.GoogleSitesAuthDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.GoogleSitesAuthDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.GoogleSitesAuthDiscriminatorTypeNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Vectara.WebPagesSourceDiscriminatorType))

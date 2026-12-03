@@ -466,7 +466,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Credentials are not associated with a customer, or permissions do not allow querying metrics.
+                            // Credentials are not associated with a customer, permissions do not allow querying metrics, or the metric reads span content (`$.span.tool_input`, `$.span.tool_output`, `$.span.output_text`, `$.span.input_messages`, or a field below one) in its filter, aggregation, or dimensions and the caller holds none of the account-wide roles `agent_viewer`, `agent_developer`, `agent_administrator`, `viewer`, `administrator`, or `owner`.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
