@@ -23,7 +23,10 @@ namespace Vectara
         /// incremental runs read the tenant's dataflow reports since the previous run's watermark and<br/>
         /// ingest the content those reports flag as created or updated, including metadata-only changes.<br/>
         /// Such a run fails when its watermark window holds more than 1000 reports, and a full refresh<br/>
-        /// is required to resync. Content the reports flag as deleted, and content the reports flag as<br/>
+        /// is required to resync. A report the tenant rejects with HTTP 400, 404, or 410 is skipped; the<br/>
+        /// records it lists are not synced until they change again or a full refresh runs. If the window<br/>
+        /// holds two or more reports and the tenant rejects more than half of them, the run fails.<br/>
+        /// Content the reports flag as deleted, and content the reports flag as<br/>
         /// changed that the tenant no longer returns, is reported as a delete record (`operation: delete`)<br/>
         /// in the `documents` and `maps` scopes. A deletion is reported by record id, so `filters`,<br/>
         /// `locale`, `include_sources`, and `exclude_sources` do not apply to it. In the `topics` scope a<br/>
