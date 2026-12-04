@@ -36947,14 +36947,17 @@ components:
         \ run's watermark and\ningest the content those reports flag as created or\
         \ updated, including metadata-only changes.\nSuch a run fails when its watermark\
         \ window holds more than 1000 reports, and a full refresh\nis required to\
-        \ resync. Content the reports flag as deleted, and content the reports flag\
-        \ as\nchanged that the tenant no longer returns, is reported as a delete record\
-        \ (`operation: delete`)\nin the `documents` and `maps` scopes. A deletion\
-        \ is reported by record id, so `filters`,\n`locale`, `include_sources`, and\
-        \ `exclude_sources` do not apply to it. In the `topics` scope a\ndeleted map's\
-        \ topics can no longer be listed, so they are not reported. Full-refresh runs\
-        \ \u2014 and\nthe first run, which has no watermark yet \u2014 enumerate all\
-        \ content and report no deletions.\n"
+        \ resync. A report the tenant rejects with HTTP 400, 404, or 410 is skipped;\
+        \ the\nrecords it lists are not synced until they change again or a full refresh\
+        \ runs. If the window\nholds two or more reports and the tenant rejects more\
+        \ than half of them, the run fails.\nContent the reports flag as deleted,\
+        \ and content the reports flag as\nchanged that the tenant no longer returns,\
+        \ is reported as a delete record (`operation: delete`)\nin the `documents`\
+        \ and `maps` scopes. A deletion is reported by record id, so `filters`,\n\
+        `locale`, `include_sources`, and `exclude_sources` do not apply to it. In\
+        \ the `topics` scope a\ndeleted map's topics can no longer be listed, so they\
+        \ are not reported. Full-refresh runs \u2014 and\nthe first run, which has\
+        \ no watermark yet \u2014 enumerate all content and report no deletions.\n"
       type: object
       properties:
         type:
