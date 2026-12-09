@@ -23,11 +23,17 @@ namespace Vectara
         public required string Name { get; set; }
 
         /// <summary>
-        /// The key used in API requests. Keep the key secure.
+        /// The key used in API requests. Only the response that creates the key includes it, so store it securely when you create the key.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("secret_key")]
+        public string? SecretKey { get; set; }
+
+        /// <summary>
+        /// The key type prefix followed by `***`, such as `zqt_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("masked_secret_key")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required string SecretKey { get; set; }
+        public required string MaskedSecretKey { get; set; }
 
         /// <summary>
         /// Indicates whether the API key is enabled.
@@ -81,8 +87,11 @@ namespace Vectara
         /// <param name="name">
         /// The human-readable name of the API key.
         /// </param>
+        /// <param name="maskedSecretKey">
+        /// The key type prefix followed by `***`, such as `zqt_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
+        /// </param>
         /// <param name="secretKey">
-        /// The key used in API requests. Keep the key secure.
+        /// The key used in API requests. Only the response that creates the key includes it, so store it securely when you create the key.
         /// </param>
         /// <param name="enabled">
         /// Indicates whether the API key is enabled.
@@ -108,7 +117,8 @@ namespace Vectara
         public ApiKey(
             string id,
             string name,
-            string secretKey,
+            string maskedSecretKey,
+            string? secretKey,
             bool? enabled,
             global::System.Collections.Generic.IList<global::Vectara.ApiRole>? apiRoles,
             global::Vectara.ApiKeyRole? apiKeyRole,
@@ -118,7 +128,8 @@ namespace Vectara
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
-            this.SecretKey = secretKey ?? throw new global::System.ArgumentNullException(nameof(secretKey));
+            this.SecretKey = secretKey;
+            this.MaskedSecretKey = maskedSecretKey ?? throw new global::System.ArgumentNullException(nameof(maskedSecretKey));
             this.Enabled = enabled;
             this.ApiRoles = apiRoles;
             this.ApiKeyRole = apiKeyRole;

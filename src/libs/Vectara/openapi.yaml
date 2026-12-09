@@ -5981,6 +5981,7 @@ paths:
         - editor
         - viewer
         allow_any_resource: true
+        user_only: true
       - type: AgentRole
         roles:
         - agent_administrator
@@ -5988,6 +5989,7 @@ paths:
         - agent_viewer
         - agent_user
         allow_any_resource: true
+        user_only: true
       - type: PlatformRole
         roles:
         - platform_admin
@@ -6858,6 +6860,7 @@ paths:
         - editor
         - viewer
         allow_any_resource: true
+        user_only: true
       - type: AgentRole
         roles:
         - agent_administrator
@@ -6865,6 +6868,7 @@ paths:
         - agent_viewer
         - agent_user
         allow_any_resource: true
+        user_only: true
       - type: PlatformRole
         roles:
         - platform_admin
@@ -7208,6 +7212,7 @@ paths:
         - editor
         - viewer
         allow_any_resource: true
+        user_only: true
       - type: AgentRole
         roles:
         - agent_administrator
@@ -7215,6 +7220,7 @@ paths:
         - agent_viewer
         - agent_user
         allow_any_resource: true
+        user_only: true
       - type: PlatformRole
         roles:
         - platform_admin
@@ -7474,7 +7480,8 @@ paths:
       responses:
         '201':
           description: The response includes the assigned API key ID, name, secret
-            key, enabled status, API key role, and API policy.
+            key, masked secret key, enabled status, API key role, and API policy.
+            This is the only response that includes the secret key.
           content:
             application/json:
               schema:
@@ -7593,7 +7600,8 @@ paths:
       responses:
         '200':
           description: 'The response includes an `api_keys` array with the API keys,
-            and a `metadata` field with the pagination key.
+            and a `metadata` field with the pagination key. The keys carry `masked_secret_key`
+            but never `secret_key`.
 
             '
           content:
@@ -7683,8 +7691,9 @@ paths:
         example: aky_54321
       responses:
         '200':
-          description: The response includes the API key name, enabled status, API
-            key role, and API policy.
+          description: The response includes the API key name, masked secret key,
+            enabled status, API key role, and API policy. It never includes the secret
+            key.
           content:
             application/json:
               schema:
@@ -7774,7 +7783,7 @@ paths:
               $ref: '#/components/schemas/UpdateApiKeyRequest'
       responses:
         '200':
-          description: The API key.
+          description: The API key, without its secret key.
           content:
             application/json:
               schema:
@@ -7898,8 +7907,8 @@ paths:
               $ref: '#/components/schemas/CreateAppClientRequest'
       responses:
         '201':
-          description: An App Client object, used to query the Vectara API with the
-            assigned roles.
+          description: The App Client, including `client_secret`. This is the only
+            response that includes the client secret.
           content:
             application/json:
               schema:
@@ -7957,7 +7966,7 @@ paths:
           type: string
       responses:
         '200':
-          description: An array of App Clients.
+          description: An array of App Clients. The App Clients never include `client_secret`.
           content:
             application/json:
               schema:
@@ -8003,7 +8012,7 @@ paths:
           type: string
       responses:
         '200':
-          description: The App Client.
+          description: The App Client, without its client secret.
           content:
             application/json:
               schema:
@@ -8043,7 +8052,7 @@ paths:
               $ref: '#/components/schemas/UpdateAppClientRequest'
       responses:
         '200':
-          description: The App Client.
+          description: The App Client, without its client secret.
           content:
             application/json:
               schema:
@@ -23794,7 +23803,13 @@ components:
           description: The human-readable name of the API key.
           type: string
         secret_key:
-          description: The key used in API requests. Keep the key secure.
+          description: The key used in API requests. Only the response that creates
+            the key includes it, so store it securely when you create the key.
+          type: string
+        masked_secret_key:
+          description: The key type prefix followed by `***`, such as `zqt_***`. It
+            cannot authenticate requests and does not identify the key; use `id` for
+            that.
           type: string
         enabled:
           description: Indicates whether the API key is enabled.
@@ -23825,7 +23840,7 @@ components:
       required:
       - id
       - name
-      - secret_key
+      - masked_secret_key
     ListApiKeysResponse:
       description: Response containing a list of API keys for the authenticated customer.
       type: object
@@ -23899,7 +23914,9 @@ components:
           description: The client ID used with the OAuth flow.
           type: string
         client_secret:
-          description: The client secret used in API requests. Keep the secret secure.
+          description: The client secret used in API requests. Only the response that
+            creates the App Client includes it, so store it securely when you create
+            the client.
           type: string
         api_roles:
           description: The API roles attached to the App Client.
@@ -23922,7 +23939,6 @@ components:
       - id
       - name
       - client_id
-      - client_secret
     ListAppClientsResponse:
       description: Response containing a list of OAuth application clients.
       type: object
@@ -35133,8 +35149,10 @@ components:
         session is bound to reveals the matching output category via `revealed_output_types`.
 
         Revealed variants carry the same payload as their operator representations.
-        Unless `tool_calls` is revealed, client tool `tool_input` and `tool_output`
-        events omit `argument_override_paths` and `resolved_argument_overrides`.
+        Unless `tool_calls` is revealed, client tool `tool_input` events omit `argument_override_paths`.
+        Client tool `tool_output` events keep `resolved_argument_overrides`, with
+        secret values masked, so a client can show an answered call with the arguments
+        it ran with.
 
 
         `client_tool_pending` appears in the response and stream of the turn that

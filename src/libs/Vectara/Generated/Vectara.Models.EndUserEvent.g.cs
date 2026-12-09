@@ -8,7 +8,7 @@ namespace Vectara
     /// A session event visible to the end user who owns the session.<br/>
     /// The `input_message`, `agent_output`, `error`, `session_interrupted`, and `client_tool_pending` variants are always visible, as are the `tool_input` and `tool_output` variants of client tool calls.<br/>
     /// The `tool_input` and `tool_output` variants of other tools, and the `thinking` and `structured_output` variants, appear only when the widget connector the session is bound to reveals the matching output category via `revealed_output_types`.<br/>
-    /// Revealed variants carry the same payload as their operator representations. Unless `tool_calls` is revealed, client tool `tool_input` and `tool_output` events omit `argument_override_paths` and `resolved_argument_overrides`.<br/>
+    /// Revealed variants carry the same payload as their operator representations. Unless `tool_calls` is revealed, client tool `tool_input` events omit `argument_override_paths`. Client tool `tool_output` events keep `resolved_argument_overrides`, with secret values masked, so a client can show an answered call with the arguments it ran with.<br/>
     /// `client_tool_pending` appears in the response and stream of the turn that calls a client tool, but not in the session's history. It carries the call's arguments, including argument override values, with secrets unmasked.<br/>
     /// `session_interrupted` ends a turn that stopped before it finished, either at the end user's interrupt or because the platform interrupted it. A reply the agent was still writing is not saved, so a turn that ends this way can have no `agent_output`.
     /// </summary>
