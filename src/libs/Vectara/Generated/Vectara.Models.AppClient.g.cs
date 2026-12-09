@@ -36,11 +36,10 @@ namespace Vectara
         public required string ClientId { get; set; }
 
         /// <summary>
-        /// The client secret used in API requests. Keep the secret secure.
+        /// The client secret used in API requests. Only the response that creates the App Client includes it, so store it securely when you create the client.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("client_secret")]
-        [global::System.Text.Json.Serialization.JsonRequired]
-        public required string ClientSecret { get; set; }
+        public string? ClientSecret { get; set; }
 
         /// <summary>
         /// The API roles attached to the App Client.
@@ -84,11 +83,11 @@ namespace Vectara
         /// <param name="clientId">
         /// The client ID used with the OAuth flow.
         /// </param>
-        /// <param name="clientSecret">
-        /// The client secret used in API requests. Keep the secret secure.
-        /// </param>
         /// <param name="description">
         /// Description of the App Client.
+        /// </param>
+        /// <param name="clientSecret">
+        /// The client secret used in API requests. Only the response that creates the App Client includes it, so store it securely when you create the client.
         /// </param>
         /// <param name="apiRoles">
         /// The API roles attached to the App Client.
@@ -109,8 +108,8 @@ namespace Vectara
             string id,
             string name,
             string clientId,
-            string clientSecret,
             string? description,
+            string? clientSecret,
             global::System.Collections.Generic.IList<global::Vectara.ApiRole>? apiRoles,
             global::System.Collections.Generic.IList<global::Vectara.CorpusRole>? corpusRoles,
             global::System.Collections.Generic.IList<global::Vectara.AgentRole>? agentRoles,
@@ -120,7 +119,7 @@ namespace Vectara
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;
             this.ClientId = clientId ?? throw new global::System.ArgumentNullException(nameof(clientId));
-            this.ClientSecret = clientSecret ?? throw new global::System.ArgumentNullException(nameof(clientSecret));
+            this.ClientSecret = clientSecret;
             this.ApiRoles = apiRoles;
             this.CorpusRoles = corpusRoles;
             this.AgentRoles = agentRoles;
