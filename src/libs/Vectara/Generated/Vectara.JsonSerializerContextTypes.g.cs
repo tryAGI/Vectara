@@ -2918,1727 +2918,1787 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentSecrets? Type720 { get; set; }
+        public global::Vectara.AllowedUrlsAgentSecretDestinations? Type720 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ReplaceAgentSecretsRequest? Type721 { get; set; }
+        public global::Vectara.UnrestrictedAgentSecretDestinations? Type721 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateAgentSecretsRequest? Type722 { get; set; }
+        public global::Vectara.AgentSecretDestinations? Type722 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorStatus? Type723 { get; set; }
+        public global::Vectara.AgentSecretDestinationsDiscriminator? Type723 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentOutputType? Type724 { get; set; }
+        public global::Vectara.AgentSecretDestinationsDiscriminatorType? Type724 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorConfigurationBase? Type725 { get; set; }
+        public global::Vectara.TypedAgentSecretBase? Type725 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentOutputType>? Type726 { get; set; }
+        public global::Vectara.StaticAgentSecret? Type726 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SlackConnectorConfiguration? Type727 { get; set; }
+        public global::Vectara.StaticAgentSecretVariant2? Type727 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SlackConnectorConfigurationVariant2? Type728 { get; set; }
+        public global::Vectara.OAuthClientCredentialsAgentSecret? Type728 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GchatConnectorConfiguration? Type729 { get; set; }
+        public global::Vectara.OAuthClientCredentialsAgentSecretVariant2? Type729 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GchatConnectorConfigurationVariant2? Type730 { get; set; }
+        public global::Vectara.OAuthClientCredentialsAgentSecretVariant2ClientAuthMethod? Type730 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ZoomConnectorConfiguration? Type731 { get; set; }
+        public global::Vectara.TypedAgentSecret? Type731 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ZoomConnectorConfigurationVariant2? Type732 { get; set; }
+        public global::Vectara.TypedAgentSecretDiscriminator? Type732 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WidgetPresentation? Type733 { get; set; }
+        public global::Vectara.TypedAgentSecretDiscriminatorType? Type733 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WidgetSignIn? Type734 { get; set; }
+        public global::Vectara.AgentSecrets? Type734 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WidgetConnectorConfiguration? Type735 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Vectara.TypedAgentSecret>? Type735 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WidgetConnectorConfigurationVariant2? Type736 { get; set; }
+        public global::Vectara.ReplaceAgentSecretsRequest? Type736 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorConfiguration? Type737 { get; set; }
+        public global::Vectara.UpdateAgentSecretsRequest? Type737 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorConfigurationDiscriminator? Type738 { get; set; }
+        public global::Vectara.ConnectorStatus? Type738 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorConfigurationDiscriminatorType? Type739 { get; set; }
+        public global::Vectara.AgentOutputType? Type739 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConnectorWebhookStatus? Type740 { get; set; }
+        public global::Vectara.ConnectorConfigurationBase? Type740 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentConnector? Type741 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentOutputType>? Type741 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentConnectorType? Type742 { get; set; }
+        public global::Vectara.SlackConnectorConfiguration? Type742 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAgentConnectorsResponse? Type743 { get; set; }
+        public global::Vectara.SlackConnectorConfigurationVariant2? Type743 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentConnector>? Type744 { get; set; }
+        public global::Vectara.GchatConnectorConfiguration? Type744 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateAgentConnectorRequestBase? Type745 { get; set; }
+        public global::Vectara.GchatConnectorConfigurationVariant2? Type745 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateConnectorConfigurationBase? Type746 { get; set; }
+        public global::Vectara.ZoomConnectorConfiguration? Type746 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateSlackConnectorConfiguration? Type747 { get; set; }
+        public global::Vectara.ZoomConnectorConfigurationVariant2? Type747 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateSlackConnectorConfigurationVariant2? Type748 { get; set; }
+        public global::Vectara.WidgetPresentation? Type748 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateGchatConnectorConfiguration? Type749 { get; set; }
+        public global::Vectara.WidgetSignIn? Type749 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateGchatConnectorConfigurationVariant2? Type750 { get; set; }
+        public global::Vectara.WidgetConnectorConfiguration? Type750 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateZoomConnectorConfiguration? Type751 { get; set; }
+        public global::Vectara.WidgetConnectorConfigurationVariant2? Type751 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateZoomConnectorConfigurationVariant2? Type752 { get; set; }
+        public global::Vectara.ConnectorConfiguration? Type752 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateWidgetConnectorConfiguration? Type753 { get; set; }
+        public global::Vectara.ConnectorConfigurationDiscriminator? Type753 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateWidgetConnectorConfigurationVariant2? Type754 { get; set; }
+        public global::Vectara.ConnectorConfigurationDiscriminatorType? Type754 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateConnectorConfiguration? Type755 { get; set; }
+        public global::Vectara.ConnectorWebhookStatus? Type755 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateConnectorConfigurationDiscriminator? Type756 { get; set; }
+        public global::Vectara.AgentConnector? Type756 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateConnectorConfigurationDiscriminatorType? Type757 { get; set; }
+        public global::Vectara.AgentConnectorType? Type757 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateAgentConnectorRequest? Type758 { get; set; }
+        public global::Vectara.ListAgentConnectorsResponse? Type758 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateAgentConnectorRequestVariant2? Type759 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentConnector>? Type759 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateAgentConnectorRequestVariant2Type? Type760 { get; set; }
+        public global::Vectara.CreateAgentConnectorRequestBase? Type760 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWidgetConnectorConfiguration? Type761 { get; set; }
+        public global::Vectara.CreateConnectorConfigurationBase? Type761 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateConnectorConfiguration? Type762 { get; set; }
+        public global::Vectara.CreateSlackConnectorConfiguration? Type762 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateConnectorConfigurationDiscriminator? Type763 { get; set; }
+        public global::Vectara.CreateSlackConnectorConfigurationVariant2? Type763 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateConnectorConfigurationDiscriminatorType? Type764 { get; set; }
+        public global::Vectara.CreateGchatConnectorConfiguration? Type764 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateAgentConnectorRequest? Type765 { get; set; }
+        public global::Vectara.CreateGchatConnectorConfigurationVariant2? Type765 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PublicSignIn? Type766 { get; set; }
+        public global::Vectara.CreateZoomConnectorConfiguration? Type766 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PublicConnector? Type767 { get; set; }
+        public global::Vectara.CreateZoomConnectorConfigurationVariant2? Type767 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateVisitorResponse? Type768 { get; set; }
+        public global::Vectara.CreateWidgetConnectorConfiguration? Type768 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentInterface? Type769 { get; set; }
+        public global::Vectara.CreateWidgetConnectorConfigurationVariant2? Type769 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentProvider? Type770 { get; set; }
+        public global::Vectara.CreateConnectorConfiguration? Type770 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentExtension? Type771 { get; set; }
+        public global::Vectara.CreateConnectorConfigurationDiscriminator? Type771 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentCapabilities? Type772 { get; set; }
+        public global::Vectara.CreateConnectorConfigurationDiscriminatorType? Type772 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentExtension>? Type773 { get; set; }
+        public global::Vectara.CreateAgentConnectorRequest? Type773 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03ApiKeySecurityScheme? Type774 { get; set; }
+        public global::Vectara.CreateAgentConnectorRequestVariant2? Type774 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03HttpAuthSecurityScheme? Type775 { get; set; }
+        public global::Vectara.CreateAgentConnectorRequestVariant2Type? Type775 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AuthorizationCodeOAuthFlow? Type776 { get; set; }
+        public global::Vectara.UpdateWidgetConnectorConfiguration? Type776 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03ClientCredentialsOAuthFlow? Type777 { get; set; }
+        public global::Vectara.UpdateConnectorConfiguration? Type777 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03ImplicitOAuthFlow? Type778 { get; set; }
+        public global::Vectara.UpdateConnectorConfigurationDiscriminator? Type778 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03PasswordOAuthFlow? Type779 { get; set; }
+        public global::Vectara.UpdateConnectorConfigurationDiscriminatorType? Type779 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03OAuthFlows? Type780 { get; set; }
+        public global::Vectara.UpdateAgentConnectorRequest? Type780 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03OAuth2SecurityScheme? Type781 { get; set; }
+        public global::Vectara.PublicSignIn? Type781 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03OpenIdConnectSecurityScheme? Type782 { get; set; }
+        public global::Vectara.PublicConnector? Type782 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03MutualTlsSecurityScheme? Type783 { get; set; }
+        public global::Vectara.CreateVisitorResponse? Type783 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03SecurityScheme? Type784 { get; set; }
+        public global::Vectara.A2aV03AgentInterface? Type784 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentSkill? Type785 { get; set; }
+        public global::Vectara.A2aV03AgentProvider? Type785 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>>? Type786 { get; set; }
+        public global::Vectara.A2aV03AgentExtension? Type786 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentCardSignature? Type787 { get; set; }
+        public global::Vectara.A2aV03AgentCapabilities? Type787 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AgentCard? Type788 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentExtension>? Type788 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentInterface>? Type789 { get; set; }
+        public global::Vectara.A2aV03ApiKeySecurityScheme? Type789 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::Vectara.A2aV03SecurityScheme>? Type790 { get; set; }
+        public global::Vectara.A2aV03HttpAuthSecurityScheme? Type790 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentSkill>? Type791 { get; set; }
+        public global::Vectara.A2aV03AuthorizationCodeOAuthFlow? Type791 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentCardSignature>? Type792 { get; set; }
+        public global::Vectara.A2aV03ClientCredentialsOAuthFlow? Type792 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03Role? Type793 { get; set; }
+        public global::Vectara.A2aV03ImplicitOAuthFlow? Type793 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03FilePart? Type794 { get; set; }
+        public global::Vectara.A2aV03PasswordOAuthFlow? Type794 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03DataPart? Type795 { get; set; }
+        public global::Vectara.A2aV03OAuthFlows? Type795 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03Part? Type796 { get; set; }
+        public global::Vectara.A2aV03OAuth2SecurityScheme? Type796 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03Message? Type797 { get; set; }
+        public global::Vectara.A2aV03OpenIdConnectSecurityScheme? Type797 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Part>? Type798 { get; set; }
+        public global::Vectara.A2aV03MutualTlsSecurityScheme? Type798 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03AuthenticationInfo? Type799 { get; set; }
+        public global::Vectara.A2aV03SecurityScheme? Type799 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03PushNotificationConfig? Type800 { get; set; }
+        public global::Vectara.A2aV03AgentSkill? Type800 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03SendMessageConfiguration? Type801 { get; set; }
+        public global::System.Collections.Generic.IList<global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.IList<string>>>? Type801 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03SendMessageRequest? Type802 { get; set; }
+        public global::Vectara.A2aV03AgentCardSignature? Type802 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03TaskState? Type803 { get; set; }
+        public global::Vectara.A2aV03AgentCard? Type803 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03TaskStatus? Type804 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentInterface>? Type804 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03Artifact? Type805 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Vectara.A2aV03SecurityScheme>? Type805 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03Task? Type806 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentSkill>? Type806 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Artifact>? Type807 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03AgentCardSignature>? Type807 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Message>? Type808 { get; set; }
+        public global::Vectara.A2aV03Role? Type808 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03SendMessageResponse? Type809 { get; set; }
+        public global::Vectara.A2aV03FilePart? Type809 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03TaskStatusUpdateEvent? Type810 { get; set; }
+        public global::Vectara.A2aV03DataPart? Type810 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03TaskArtifactUpdateEvent? Type811 { get; set; }
+        public global::Vectara.A2aV03Part? Type811 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV03StreamResponse? Type812 { get; set; }
+        public global::Vectara.A2aV03Message? Type812 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentInterface? Type813 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Part>? Type813 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentProvider? Type814 { get; set; }
+        public global::Vectara.A2aV03AuthenticationInfo? Type814 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentExtension? Type815 { get; set; }
+        public global::Vectara.A2aV03PushNotificationConfig? Type815 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentCapabilities? Type816 { get; set; }
+        public global::Vectara.A2aV03SendMessageConfiguration? Type816 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentExtension>? Type817 { get; set; }
+        public global::Vectara.A2aV03SendMessageRequest? Type817 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentSkill? Type818 { get; set; }
+        public global::Vectara.A2aV03TaskState? Type818 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentCardSignature? Type819 { get; set; }
+        public global::Vectara.A2aV03TaskStatus? Type819 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AgentCard? Type820 { get; set; }
+        public global::Vectara.A2aV03Artifact? Type820 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentInterface>? Type821 { get; set; }
+        public global::Vectara.A2aV03Task? Type821 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentSkill>? Type822 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Artifact>? Type822 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentCardSignature>? Type823 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV03Message>? Type823 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1Role? Type824 { get; set; }
+        public global::Vectara.A2aV03SendMessageResponse? Type824 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1Part? Type825 { get; set; }
+        public global::Vectara.A2aV03TaskStatusUpdateEvent? Type825 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1Message? Type826 { get; set; }
+        public global::Vectara.A2aV03TaskArtifactUpdateEvent? Type826 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Part>? Type827 { get; set; }
+        public global::Vectara.A2aV03StreamResponse? Type827 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1AuthenticationInfo? Type828 { get; set; }
+        public global::Vectara.A2aV1AgentInterface? Type828 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1TaskPushNotificationConfig? Type829 { get; set; }
+        public global::Vectara.A2aV1AgentProvider? Type829 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1SendMessageConfiguration? Type830 { get; set; }
+        public global::Vectara.A2aV1AgentExtension? Type830 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1SendMessageRequest? Type831 { get; set; }
+        public global::Vectara.A2aV1AgentCapabilities? Type831 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1TaskState? Type832 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentExtension>? Type832 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1TaskStatus? Type833 { get; set; }
+        public global::Vectara.A2aV1AgentSkill? Type833 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1Artifact? Type834 { get; set; }
+        public global::Vectara.A2aV1AgentCardSignature? Type834 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1Task? Type835 { get; set; }
+        public global::Vectara.A2aV1AgentCard? Type835 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Artifact>? Type836 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentInterface>? Type836 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Message>? Type837 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentSkill>? Type837 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1SendMessageResponse? Type838 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1AgentCardSignature>? Type838 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1TaskStatusUpdateEvent? Type839 { get; set; }
+        public global::Vectara.A2aV1Role? Type839 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1TaskArtifactUpdateEvent? Type840 { get; set; }
+        public global::Vectara.A2aV1Part? Type840 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1StreamResponse? Type841 { get; set; }
+        public global::Vectara.A2aV1Message? Type841 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.A2aV1ListTasksResponse? Type842 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Part>? Type842 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Task>? Type843 { get; set; }
+        public global::Vectara.A2aV1AuthenticationInfo? Type843 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SingleRuleTargets? Type844 { get; set; }
+        public global::Vectara.A2aV1TaskPushNotificationConfig? Type844 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WeightedTarget? Type845 { get; set; }
+        public global::Vectara.A2aV1SendMessageConfiguration? Type845 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WeightedRuleTargets? Type846 { get; set; }
+        public global::Vectara.A2aV1SendMessageRequest? Type846 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.WeightedTarget>? Type847 { get; set; }
+        public global::Vectara.A2aV1TaskState? Type847 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RuleTargets? Type848 { get; set; }
+        public global::Vectara.A2aV1TaskStatus? Type848 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RuleTargetsDiscriminator? Type849 { get; set; }
+        public global::Vectara.A2aV1Artifact? Type849 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RuleTargetsDiscriminatorType? Type850 { get; set; }
+        public global::Vectara.A2aV1Task? Type850 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AliasRule? Type851 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Artifact>? Type851 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RoutedAliasPolicy? Type852 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Message>? Type852 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AliasRule>? Type853 { get; set; }
+        public global::Vectara.A2aV1SendMessageResponse? Type853 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AliasPolicy? Type854 { get; set; }
+        public global::Vectara.A2aV1TaskStatusUpdateEvent? Type854 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AliasPolicyDiscriminator? Type855 { get; set; }
+        public global::Vectara.A2aV1TaskArtifactUpdateEvent? Type855 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AliasPolicyDiscriminatorType? Type856 { get; set; }
+        public global::Vectara.A2aV1StreamResponse? Type856 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentAlias? Type857 { get; set; }
+        public global::Vectara.A2aV1ListTasksResponse? Type857 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAgentAliasesResponse? Type858 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.A2aV1Task>? Type858 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentAlias>? Type859 { get; set; }
+        public global::Vectara.SingleRuleTargets? Type859 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateAgentAliasRequest? Type860 { get; set; }
+        public global::Vectara.WeightedTarget? Type860 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateAgentAliasRequest? Type861 { get; set; }
+        public global::Vectara.WeightedRuleTargets? Type861 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ReplaceAliasPolicyRequest? Type862 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.WeightedTarget>? Type862 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserSession? Type863 { get; set; }
+        public global::Vectara.RuleTargets? Type863 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserSessionStatus? Type864 { get; set; }
+        public global::Vectara.RuleTargetsDiscriminator? Type864 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListEndUserSessionsResponse? Type865 { get; set; }
+        public global::Vectara.RuleTargetsDiscriminatorType? Type865 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.EndUserSession>? Type866 { get; set; }
+        public global::Vectara.AliasRule? Type866 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserSessionRequest? Type867 { get; set; }
+        public global::Vectara.RoutedAliasPolicy? Type867 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateEndUserSessionRequest? Type868 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AliasRule>? Type868 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserEventBase? Type869 { get; set; }
+        public global::Vectara.AliasPolicy? Type869 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserInputMessageEvent? Type870 { get; set; }
+        public global::Vectara.AliasPolicyDiscriminator? Type870 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserInputMessageEventVariant2? Type871 { get; set; }
+        public global::Vectara.AliasPolicyDiscriminatorType? Type871 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentOutputEvent? Type872 { get; set; }
+        public global::Vectara.AgentAlias? Type872 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentOutputEventVariant2? Type873 { get; set; }
+        public global::Vectara.ListAgentAliasesResponse? Type873 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserErrorEvent? Type874 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentAlias>? Type874 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserErrorEventVariant2? Type875 { get; set; }
+        public global::Vectara.CreateAgentAliasRequest? Type875 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserEvent? Type876 { get; set; }
+        public global::Vectara.UpdateAgentAliasRequest? Type876 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserEventDiscriminator? Type877 { get; set; }
+        public global::Vectara.ReplaceAliasPolicyRequest? Type877 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserEventDiscriminatorType? Type878 { get; set; }
+        public global::Vectara.EndUserSession? Type878 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListEndUserEventsResponse? Type879 { get; set; }
+        public global::Vectara.EndUserSessionStatus? Type879 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.EndUserEvent>? Type880 { get; set; }
+        public global::Vectara.ListEndUserSessionsResponse? Type880 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputRequestBase? Type881 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.EndUserSession>? Type881 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputMessageRequest? Type882 { get; set; }
+        public global::Vectara.CreateEndUserSessionRequest? Type882 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputMessageRequestVariant2? Type883 { get; set; }
+        public global::Vectara.UpdateEndUserSessionRequest? Type883 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInterruptRequest? Type884 { get; set; }
+        public global::Vectara.EndUserEventBase? Type884 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInterruptRequestVariant2? Type885 { get; set; }
+        public global::Vectara.EndUserInputMessageEvent? Type885 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserToolOutputRequest? Type886 { get; set; }
+        public global::Vectara.EndUserInputMessageEventVariant2? Type886 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserToolOutputRequestVariant2? Type887 { get; set; }
+        public global::Vectara.EndUserAgentOutputEvent? Type887 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputRequest? Type888 { get; set; }
+        public global::Vectara.EndUserAgentOutputEventVariant2? Type888 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputRequestDiscriminator? Type889 { get; set; }
+        public global::Vectara.EndUserErrorEvent? Type889 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateEndUserInputRequestDiscriminatorType? Type890 { get; set; }
+        public global::Vectara.EndUserErrorEventVariant2? Type890 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserMultipartInputEvent? Type891 { get; set; }
+        public global::Vectara.EndUserEvent? Type891 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentResponse? Type892 { get; set; }
+        public global::Vectara.EndUserEventDiscriminator? Type892 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentStreamedResponse? Type893 { get; set; }
+        public global::Vectara.EndUserEventDiscriminatorType? Type893 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentStreamedResponseDiscriminator? Type894 { get; set; }
+        public global::Vectara.ListEndUserEventsResponse? Type894 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.EndUserAgentStreamedResponseDiscriminatorType? Type895 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.EndUserEvent>? Type895 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.TrustedTokenIssuer? Type896 { get; set; }
+        public global::Vectara.CreateEndUserInputRequestBase? Type896 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTrustedTokenIssuersResponse? Type897 { get; set; }
+        public global::Vectara.CreateEndUserInputMessageRequest? Type897 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.TrustedTokenIssuer>? Type898 { get; set; }
+        public global::Vectara.CreateEndUserInputMessageRequestVariant2? Type898 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateTrustedTokenIssuerRequest? Type899 { get; set; }
+        public global::Vectara.CreateEndUserInterruptRequest? Type899 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ReplaceTrustedTokenIssuerRequest? Type900 { get; set; }
+        public global::Vectara.CreateEndUserInterruptRequestVariant2? Type900 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineStatus? Type901 { get; set; }
+        public global::Vectara.CreateEndUserToolOutputRequest? Type901 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AclAccessLevel? Type902 { get; set; }
+        public global::Vectara.CreateEndUserToolOutputRequestVariant2? Type902 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AclMetadata? Type903 { get; set; }
+        public global::Vectara.CreateEndUserInputRequest? Type903 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SourceRecordMetadata? Type904 { get; set; }
+        public global::Vectara.CreateEndUserInputRequestDiscriminator? Type904 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseSharepointSourceConfiguration? Type905 { get; set; }
+        public global::Vectara.CreateEndUserInputRequestDiscriminatorType? Type905 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SharepointSourceConfiguration? Type906 { get; set; }
+        public global::Vectara.EndUserMultipartInputEvent? Type906 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseS3SourceConfiguration? Type907 { get; set; }
+        public global::Vectara.EndUserAgentResponse? Type907 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.S3SourceConfiguration? Type908 { get; set; }
+        public global::Vectara.EndUserAgentStreamedResponse? Type908 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SharedGoogleDriveScope? Type909 { get; set; }
+        public global::Vectara.EndUserAgentStreamedResponseDiscriminator? Type909 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MyGoogleDriveScope? Type910 { get; set; }
+        public global::Vectara.EndUserAgentStreamedResponseDiscriminatorType? Type910 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleDriveScope? Type911 { get; set; }
+        public global::Vectara.TrustedTokenIssuer? Type911 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleDriveScopeDiscriminator? Type912 { get; set; }
+        public global::Vectara.ListTrustedTokenIssuersResponse? Type912 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleDriveScopeDiscriminatorType? Type913 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.TrustedTokenIssuer>? Type913 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseGoogleDriveSourceConfiguration? Type914 { get; set; }
+        public global::Vectara.CreateTrustedTokenIssuerRequest? Type914 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.GoogleDriveScope>? Type915 { get; set; }
+        public global::Vectara.ReplaceTrustedTokenIssuerRequest? Type915 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleDriveSourceConfiguration? Type916 { get; set; }
+        public global::Vectara.PipelineStatus? Type916 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BoxCcgAuth? Type917 { get; set; }
+        public global::Vectara.AclAccessLevel? Type917 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseBoxSourceConfiguration? Type918 { get; set; }
+        public global::Vectara.AclMetadata? Type918 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BoxSourceConfiguration? Type919 { get; set; }
+        public global::Vectara.SourceRecordMetadata? Type919 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WolkenArticleStatus? Type920 { get; set; }
+        public global::Vectara.BaseSharepointSourceConfiguration? Type920 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWolkenKbSourceConfiguration? Type921 { get; set; }
+        public global::Vectara.SharepointSourceConfiguration? Type921 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWolkenKbSourceConfigurationKbApi? Type922 { get; set; }
+        public global::Vectara.BaseS3SourceConfiguration? Type922 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.WolkenArticleStatus>? Type923 { get; set; }
+        public global::Vectara.S3SourceConfiguration? Type923 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWolkenKbSourceConfigurationUpdateUpperBoundOperator? Type924 { get; set; }
+        public global::Vectara.SharedGoogleDriveScope? Type924 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WolkenKbSourceConfiguration? Type925 { get; set; }
+        public global::Vectara.MyGoogleDriveScope? Type925 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWolkenFormsSourceConfiguration? Type926 { get; set; }
+        public global::Vectara.GoogleDriveScope? Type926 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WolkenFormsSourceConfiguration? Type927 { get; set; }
+        public global::Vectara.GoogleDriveScopeDiscriminator? Type927 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WolkenTicketRequestType? Type928 { get; set; }
+        public global::Vectara.GoogleDriveScopeDiscriminatorType? Type928 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWolkenTicketsSourceConfiguration? Type929 { get; set; }
+        public global::Vectara.BaseGoogleDriveSourceConfiguration? Type929 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.WolkenTicketRequestType>? Type930 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.GoogleDriveScope>? Type930 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<int>? Type931 { get; set; }
+        public global::Vectara.GoogleDriveSourceConfiguration? Type931 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WolkenTicketsSourceConfiguration? Type932 { get; set; }
+        public global::Vectara.BoxCcgAuth? Type932 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConfluenceAttachmentsConfiguration? Type933 { get; set; }
+        public global::Vectara.BaseBoxSourceConfiguration? Type933 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConfluenceEmbeddedImagesConfiguration? Type934 { get; set; }
+        public global::Vectara.BoxSourceConfiguration? Type934 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConfluenceEmbeddedImagesConfigurationHandling? Type935 { get; set; }
+        public global::Vectara.WolkenArticleStatus? Type935 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseConfluenceSourceConfiguration? Type936 { get; set; }
+        public global::Vectara.BaseWolkenKbSourceConfiguration? Type936 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseConfluenceSourceConfigurationDeployment? Type937 { get; set; }
+        public global::Vectara.BaseWolkenKbSourceConfigurationKbApi? Type937 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConfluenceSourceConfiguration? Type938 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.WolkenArticleStatus>? Type938 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.FluidtopicsDocumentFetchMode? Type939 { get; set; }
+        public global::Vectara.BaseWolkenKbSourceConfigurationUpdateUpperBoundOperator? Type939 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseFluidtopicsSourceConfiguration? Type940 { get; set; }
+        public global::Vectara.WolkenKbSourceConfiguration? Type940 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseFluidtopicsSourceConfigurationContentScope? Type941 { get; set; }
+        public global::Vectara.BaseWolkenFormsSourceConfiguration? Type941 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::Vectara.FluidtopicsDocumentFetchMode>? Type942 { get; set; }
+        public global::Vectara.WolkenFormsSourceConfiguration? Type942 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.FluidtopicsSourceConfiguration? Type943 { get; set; }
+        public global::Vectara.WolkenTicketRequestType? Type943 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseScimSourceConfiguration? Type944 { get; set; }
+        public global::Vectara.BaseWolkenTicketsSourceConfiguration? Type944 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseScimSourceConfigurationIncrementalStrategy? Type945 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.WolkenTicketRequestType>? Type945 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ScimSourceConfiguration? Type946 { get; set; }
+        public global::System.Collections.Generic.IList<int>? Type946 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseDoceboSourceConfiguration? Type947 { get; set; }
+        public global::Vectara.WolkenTicketsSourceConfiguration? Type947 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DoceboSourceConfiguration? Type948 { get; set; }
+        public global::Vectara.ConfluenceAttachmentsConfiguration? Type948 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleSitesOAuthRefreshTokenAuth? Type949 { get; set; }
+        public global::Vectara.ConfluenceEmbeddedImagesConfiguration? Type949 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleSitesAuth? Type950 { get; set; }
+        public global::Vectara.ConfluenceEmbeddedImagesConfigurationHandling? Type950 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleSitesAuthDiscriminator? Type951 { get; set; }
+        public global::Vectara.BaseConfluenceSourceConfiguration? Type951 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleSitesAuthDiscriminatorType? Type952 { get; set; }
+        public global::Vectara.BaseConfluenceSourceConfigurationDeployment? Type952 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseGoogleSitesSourceConfiguration? Type953 { get; set; }
+        public global::Vectara.ConfluenceSourceConfiguration? Type953 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GoogleSitesSourceConfiguration? Type954 { get; set; }
+        public global::Vectara.FluidtopicsDocumentFetchMode? Type954 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseWebSource? Type955 { get; set; }
+        public global::Vectara.BaseFluidtopicsSourceConfiguration? Type955 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SitemapPagesSource? Type956 { get; set; }
+        public global::Vectara.BaseFluidtopicsSourceConfigurationContentScope? Type956 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.BaseCrawlPagesSource? Type957 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::Vectara.FluidtopicsDocumentFetchMode>? Type957 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CrawlPagesSource? Type958 { get; set; }
+        public global::Vectara.FluidtopicsSourceConfiguration? Type958 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CrawlPagesSourceVariant2? Type959 { get; set; }
+        public global::Vectara.BaseScimSourceConfiguration? Type959 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SitemapCrawlPagesSource? Type960 { get; set; }
+        public global::Vectara.BaseScimSourceConfigurationIncrementalStrategy? Type960 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SitemapCrawlPagesSourceVariant2? Type961 { get; set; }
+        public global::Vectara.ScimSourceConfiguration? Type961 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WebPagesSource? Type962 { get; set; }
+        public global::Vectara.BaseDoceboSourceConfiguration? Type962 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WebPagesSourceDiscriminator? Type963 { get; set; }
+        public global::Vectara.DoceboSourceConfiguration? Type963 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WebPagesSourceDiscriminatorType? Type964 { get; set; }
+        public global::Vectara.GoogleSitesOAuthRefreshTokenAuth? Type964 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WebSourceConfiguration? Type965 { get; set; }
+        public global::Vectara.GoogleSitesAuth? Type965 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WebSourceConfigurationVariant2? Type966 { get; set; }
+        public global::Vectara.GoogleSitesAuthDiscriminator? Type966 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineSource? Type967 { get; set; }
+        public global::Vectara.GoogleSitesAuthDiscriminatorType? Type967 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineSourceDiscriminator? Type968 { get; set; }
+        public global::Vectara.BaseGoogleSitesSourceConfiguration? Type968 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineSourceDiscriminatorType? Type969 { get; set; }
+        public global::Vectara.GoogleSitesSourceConfiguration? Type969 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CronTriggerConfiguration? Type970 { get; set; }
+        public global::Vectara.BaseWebSource? Type970 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.IntervalTriggerConfiguration? Type971 { get; set; }
+        public global::Vectara.SitemapPagesSource? Type971 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ManualTriggerConfiguration? Type972 { get; set; }
+        public global::Vectara.BaseCrawlPagesSource? Type972 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTrigger? Type973 { get; set; }
+        public global::Vectara.CrawlPagesSource? Type973 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTriggerDiscriminator? Type974 { get; set; }
+        public global::Vectara.CrawlPagesSourceVariant2? Type974 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTriggerDiscriminatorType? Type975 { get; set; }
+        public global::Vectara.SitemapCrawlPagesSource? Type975 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ConditionVerification? Type976 { get; set; }
+        public global::Vectara.SitemapCrawlPagesSourceVariant2? Type976 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentVerification? Type977 { get; set; }
+        public global::Vectara.WebPagesSource? Type977 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineVerification? Type978 { get; set; }
+        public global::Vectara.WebPagesSourceDiscriminator? Type978 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineVerificationDiscriminator? Type979 { get; set; }
+        public global::Vectara.WebPagesSourceDiscriminatorType? Type979 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineVerificationDiscriminatorType? Type980 { get; set; }
+        public global::Vectara.WebSourceConfiguration? Type980 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTransformConfiguration? Type981 { get; set; }
+        public global::Vectara.WebSourceConfigurationVariant2? Type981 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTransform? Type982 { get; set; }
+        public global::Vectara.PipelineSource? Type982 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTransformDiscriminator? Type983 { get; set; }
+        public global::Vectara.PipelineSourceDiscriminator? Type983 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineTransformDiscriminatorType? Type984 { get; set; }
+        public global::Vectara.PipelineSourceDiscriminatorType? Type984 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineSyncMode? Type985 { get; set; }
+        public global::Vectara.CronTriggerConfiguration? Type985 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineProcessingOptions? Type986 { get; set; }
+        public global::Vectara.IntervalTriggerConfiguration? Type986 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineWatermark? Type987 { get; set; }
+        public global::Vectara.ManualTriggerConfiguration? Type987 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.Pipeline? Type988 { get; set; }
+        public global::Vectara.PipelineTrigger? Type988 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListPipelinesResponse? Type989 { get; set; }
+        public global::Vectara.PipelineTriggerDiscriminator? Type989 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.Pipeline>? Type990 { get; set; }
+        public global::Vectara.PipelineTriggerDiscriminatorType? Type990 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreatePipelineRequest? Type991 { get; set; }
+        public global::Vectara.ConditionVerification? Type991 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateSharepointSourceConfiguration? Type992 { get; set; }
+        public global::Vectara.AgentVerification? Type992 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateS3SourceConfiguration? Type993 { get; set; }
+        public global::Vectara.PipelineVerification? Type993 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateGoogleDriveSourceConfiguration? Type994 { get; set; }
+        public global::Vectara.PipelineVerificationDiscriminator? Type994 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateBoxSourceConfiguration? Type995 { get; set; }
+        public global::Vectara.PipelineVerificationDiscriminatorType? Type995 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWolkenKbSourceConfiguration? Type996 { get; set; }
+        public global::Vectara.AgentTransformConfiguration? Type996 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWolkenFormsSourceConfiguration? Type997 { get; set; }
+        public global::Vectara.PipelineTransform? Type997 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWolkenTicketsSourceConfiguration? Type998 { get; set; }
+        public global::Vectara.PipelineTransformDiscriminator? Type998 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateConfluenceSourceConfiguration? Type999 { get; set; }
+        public global::Vectara.PipelineTransformDiscriminatorType? Type999 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateFluidtopicsSourceConfiguration? Type1000 { get; set; }
+        public global::Vectara.PipelineSyncMode? Type1000 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateScimSourceConfiguration? Type1001 { get; set; }
+        public global::Vectara.PipelineProcessingOptions? Type1001 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateDoceboSourceConfiguration? Type1002 { get; set; }
+        public global::Vectara.PipelineWatermark? Type1002 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateGoogleSitesSourceConfiguration? Type1003 { get; set; }
+        public global::Vectara.Pipeline? Type1003 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWebSourceConfiguration? Type1004 { get; set; }
+        public global::Vectara.ListPipelinesResponse? Type1004 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateWebSourceConfigurationVariant2? Type1005 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.Pipeline>? Type1005 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdatePipelineSource? Type1006 { get; set; }
+        public global::Vectara.CreatePipelineRequest? Type1006 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdatePipelineSourceDiscriminator? Type1007 { get; set; }
+        public global::Vectara.UpdateSharepointSourceConfiguration? Type1007 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdatePipelineSourceDiscriminatorType? Type1008 { get; set; }
+        public global::Vectara.UpdateS3SourceConfiguration? Type1008 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdatePipelineRequest? Type1009 { get; set; }
+        public global::Vectara.UpdateGoogleDriveSourceConfiguration? Type1009 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunStatus? Type1010 { get; set; }
+        public global::Vectara.UpdateBoxSourceConfiguration? Type1010 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunTriggerType? Type1011 { get; set; }
+        public global::Vectara.UpdateWolkenKbSourceConfiguration? Type1011 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRun? Type1012 { get; set; }
+        public global::Vectara.UpdateWolkenFormsSourceConfiguration? Type1012 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DeadLetterStatus? Type1013 { get; set; }
+        public global::Vectara.UpdateWolkenTicketsSourceConfiguration? Type1013 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DeadLetterOrigin? Type1014 { get; set; }
+        public global::Vectara.UpdateConfluenceSourceConfiguration? Type1014 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineDeadLetterEntry? Type1015 { get; set; }
+        public global::Vectara.UpdateFluidtopicsSourceConfiguration? Type1015 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListPipelineDeadLetterEntriesResponse? Type1016 { get; set; }
+        public global::Vectara.UpdateScimSourceConfiguration? Type1016 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PipelineDeadLetterEntry>? Type1017 { get; set; }
+        public global::Vectara.UpdateDoceboSourceConfiguration? Type1017 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreatePipelineDeadLetterEntryRequest? Type1018 { get; set; }
+        public global::Vectara.UpdateGoogleSitesSourceConfiguration? Type1018 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ProcessPipelineDeadLetterEntriesRequest? Type1019 { get; set; }
+        public global::Vectara.UpdateWebSourceConfiguration? Type1019 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListPipelineRunsResponse? Type1020 { get; set; }
+        public global::Vectara.UpdateWebSourceConfigurationVariant2? Type1020 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PipelineRun>? Type1021 { get; set; }
+        public global::Vectara.UpdatePipelineSource? Type1021 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunEventType? Type1022 { get; set; }
+        public global::Vectara.UpdatePipelineSourceDiscriminator? Type1022 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.SortOrder? Type1023 { get; set; }
+        public global::Vectara.UpdatePipelineSourceDiscriminatorType? Type1023 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunEventBase? Type1024 { get; set; }
+        public global::Vectara.UpdatePipelineRequest? Type1024 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RunStartedEvent? Type1025 { get; set; }
+        public global::Vectara.PipelineRunStatus? Type1025 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RunStartedEventVariant2? Type1026 { get; set; }
+        public global::Vectara.PipelineRunTriggerType? Type1026 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RunCompletedEventStatus? Type1027 { get; set; }
+        public global::Vectara.PipelineRun? Type1027 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RunCompletedEvent? Type1028 { get; set; }
+        public global::Vectara.DeadLetterStatus? Type1028 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RunCompletedEventVariant2? Type1029 { get; set; }
+        public global::Vectara.DeadLetterOrigin? Type1029 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RecordProcessingEventStatus? Type1030 { get; set; }
+        public global::Vectara.PipelineDeadLetterEntry? Type1030 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RecordProcessingEvent? Type1031 { get; set; }
+        public global::Vectara.ListPipelineDeadLetterEntriesResponse? Type1031 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.RecordProcessingEventVariant2? Type1032 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.PipelineDeadLetterEntry>? Type1032 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WatermarkAdvancedEvent? Type1033 { get; set; }
+        public global::Vectara.CreatePipelineDeadLetterEntryRequest? Type1033 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.WatermarkAdvancedEventVariant2? Type1034 { get; set; }
+        public global::Vectara.ProcessPipelineDeadLetterEntriesRequest? Type1034 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunEvent? Type1035 { get; set; }
+        public global::Vectara.ListPipelineRunsResponse? Type1035 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunEventDiscriminator? Type1036 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.PipelineRun>? Type1036 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PipelineRunEventDiscriminatorType? Type1037 { get; set; }
+        public global::Vectara.PipelineRunEventType? Type1037 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListPipelineRunEventsResponse? Type1038 { get; set; }
+        public global::Vectara.SortOrder? Type1038 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PipelineRunEvent>? Type1039 { get; set; }
+        public global::Vectara.PipelineRunEventBase? Type1039 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricOrigin? Type1040 { get; set; }
+        public global::Vectara.RunStartedEvent? Type1040 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricDescriptorBase? Type1041 { get; set; }
+        public global::Vectara.RunStartedEventVariant2? Type1041 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CounterMetricDescriptor? Type1042 { get; set; }
+        public global::Vectara.RunCompletedEventStatus? Type1042 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CounterMetricDescriptorVariant2? Type1043 { get; set; }
+        public global::Vectara.RunCompletedEvent? Type1043 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GaugeMetricDescriptor? Type1044 { get; set; }
+        public global::Vectara.RunCompletedEventVariant2? Type1044 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GaugeMetricDescriptorVariant2? Type1045 { get; set; }
+        public global::Vectara.RecordProcessingEventStatus? Type1045 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentileEntry? Type1046 { get; set; }
+        public global::Vectara.RecordProcessingEvent? Type1046 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentilesMetricDescriptor? Type1047 { get; set; }
+        public global::Vectara.RecordProcessingEventVariant2? Type1047 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentilesMetricDescriptorVariant2? Type1048 { get; set; }
+        public global::Vectara.WatermarkAdvancedEvent? Type1048 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PercentileEntry>? Type1049 { get; set; }
+        public global::Vectara.WatermarkAdvancedEventVariant2? Type1049 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionBinDescriptor? Type1050 { get; set; }
+        public global::Vectara.PipelineRunEvent? Type1050 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionMetricDescriptor? Type1051 { get; set; }
+        public global::Vectara.PipelineRunEventDiscriminator? Type1051 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionMetricDescriptorVariant2? Type1052 { get; set; }
+        public global::Vectara.PipelineRunEventDiscriminatorType? Type1052 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.DistributionBinDescriptor>? Type1053 { get; set; }
+        public global::Vectara.ListPipelineRunEventsResponse? Type1053 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricDescriptor? Type1054 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.PipelineRunEvent>? Type1054 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricDescriptorDiscriminator? Type1055 { get; set; }
+        public global::Vectara.MetricOrigin? Type1055 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricDescriptorDiscriminatorType? Type1056 { get; set; }
+        public global::Vectara.MetricDescriptorBase? Type1056 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListMetricsResponse? Type1057 { get; set; }
+        public global::Vectara.CounterMetricDescriptor? Type1057 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.MetricDescriptor>? Type1058 { get; set; }
+        public global::Vectara.CounterMetricDescriptorVariant2? Type1058 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricSeriesBase? Type1059 { get; set; }
+        public global::Vectara.GaugeMetricDescriptor? Type1059 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ScalarMetricPoint? Type1060 { get; set; }
+        public global::Vectara.GaugeMetricDescriptorVariant2? Type1060 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CounterMetricSeries? Type1061 { get; set; }
+        public global::Vectara.PercentileEntry? Type1061 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CounterMetricSeriesVariant2? Type1062 { get; set; }
+        public global::Vectara.PercentilesMetricDescriptor? Type1062 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.ScalarMetricPoint>? Type1063 { get; set; }
+        public global::Vectara.PercentilesMetricDescriptorVariant2? Type1063 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GaugeMetricSeries? Type1064 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.PercentileEntry>? Type1064 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GaugeMetricSeriesVariant2? Type1065 { get; set; }
+        public global::Vectara.DistributionBinDescriptor? Type1065 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentilesMetricPoint? Type1066 { get; set; }
+        public global::Vectara.DistributionMetricDescriptor? Type1066 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentilesMetricSeries? Type1067 { get; set; }
+        public global::Vectara.DistributionMetricDescriptorVariant2? Type1067 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.PercentilesMetricSeriesVariant2? Type1068 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.DistributionBinDescriptor>? Type1068 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PercentilesMetricPoint>? Type1069 { get; set; }
+        public global::Vectara.MetricDescriptor? Type1069 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.HistogramBin? Type1070 { get; set; }
+        public global::Vectara.MetricDescriptorDiscriminator? Type1070 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionMetricPoint? Type1071 { get; set; }
+        public global::Vectara.MetricDescriptorDiscriminatorType? Type1071 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.HistogramBin>? Type1072 { get; set; }
+        public global::Vectara.ListMetricsResponse? Type1072 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionMetricSeries? Type1073 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.MetricDescriptor>? Type1073 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DistributionMetricSeriesVariant2? Type1074 { get; set; }
+        public global::Vectara.MetricSeriesBase? Type1074 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.DistributionMetricPoint>? Type1075 { get; set; }
+        public global::Vectara.ScalarMetricPoint? Type1075 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricSeries? Type1076 { get; set; }
+        public global::Vectara.CounterMetricSeries? Type1076 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricSeriesDiscriminator? Type1077 { get; set; }
+        public global::Vectara.CounterMetricSeriesVariant2? Type1077 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.MetricSeriesDiscriminatorType? Type1078 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.ScalarMetricPoint>? Type1078 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTrace? Type1079 { get; set; }
+        public global::Vectara.GaugeMetricSeries? Type1079 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceStatus? Type1080 { get; set; }
+        public global::Vectara.GaugeMetricSeriesVariant2? Type1080 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAgentTracesResponse? Type1081 { get; set; }
+        public global::Vectara.PercentilesMetricPoint? Type1081 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentTrace>? Type1082 { get; set; }
+        public global::Vectara.PercentilesMetricSeries? Type1082 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceSpanStatus? Type1083 { get; set; }
+        public global::Vectara.PercentilesMetricSeriesVariant2? Type1083 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceSpanBase? Type1084 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.PercentilesMetricPoint>? Type1084 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceInputFile? Type1085 { get; set; }
+        public global::Vectara.HistogramBin? Type1085 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.InvokeAgentSpanAttributes? Type1086 { get; set; }
+        public global::Vectara.DistributionMetricPoint? Type1086 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.InvokeAgentSpanAttributesOutputType? Type1087 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.HistogramBin>? Type1087 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentTraceInputFile>? Type1088 { get; set; }
+        public global::Vectara.DistributionMetricSeries? Type1088 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.InvokeAgentSpanContent? Type1089 { get; set; }
+        public global::Vectara.DistributionMetricSeriesVariant2? Type1089 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.InvokeAgentTraceSpan? Type1090 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.DistributionMetricPoint>? Type1090 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.InvokeAgentTraceSpanVariant2? Type1091 { get; set; }
+        public global::Vectara.MetricSeries? Type1091 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ChatSpanAttributes? Type1092 { get; set; }
+        public global::Vectara.MetricSeriesDiscriminator? Type1092 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ChatTraceSpan? Type1093 { get; set; }
+        public global::Vectara.MetricSeriesDiscriminatorType? Type1093 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ChatTraceSpanVariant2? Type1094 { get; set; }
+        public global::Vectara.AgentTrace? Type1094 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ExecuteToolSpanAttributes? Type1095 { get; set; }
+        public global::Vectara.AgentTraceStatus? Type1095 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ExecuteToolSpanContent? Type1096 { get; set; }
+        public global::Vectara.ListAgentTracesResponse? Type1096 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ExecuteToolTraceSpan? Type1097 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentTrace>? Type1097 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ExecuteToolTraceSpanVariant2? Type1098 { get; set; }
+        public global::Vectara.AgentTraceSpanStatus? Type1098 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ThinkingSpanContent? Type1099 { get; set; }
+        public global::Vectara.AgentTraceSpanBase? Type1099 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ThinkingTraceSpan? Type1100 { get; set; }
+        public global::Vectara.AgentTraceInputFile? Type1100 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ThinkingTraceSpanVariant2? Type1101 { get; set; }
+        public global::Vectara.InvokeAgentSpanAttributes? Type1101 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.OutputSpanContent? Type1102 { get; set; }
+        public global::Vectara.InvokeAgentSpanAttributesOutputType? Type1102 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.OutputTraceSpan? Type1103 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentTraceInputFile>? Type1103 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.OutputTraceSpanVariant2? Type1104 { get; set; }
+        public global::Vectara.InvokeAgentSpanContent? Type1104 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.StepTransitionSpanAttributes? Type1105 { get; set; }
+        public global::Vectara.InvokeAgentTraceSpan? Type1105 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.StepTransitionTraceSpan? Type1106 { get; set; }
+        public global::Vectara.InvokeAgentTraceSpanVariant2? Type1106 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.StepTransitionTraceSpanVariant2? Type1107 { get; set; }
+        public global::Vectara.ChatSpanAttributes? Type1107 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ImageReadSpanAttributes? Type1108 { get; set; }
+        public global::Vectara.ChatTraceSpan? Type1108 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ImageReadTraceSpan? Type1109 { get; set; }
+        public global::Vectara.ChatTraceSpanVariant2? Type1109 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ImageReadTraceSpanVariant2? Type1110 { get; set; }
+        public global::Vectara.ExecuteToolSpanAttributes? Type1110 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CompactionSpanAttributes? Type1111 { get; set; }
+        public global::Vectara.ExecuteToolSpanContent? Type1111 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CompactionTraceSpan? Type1112 { get; set; }
+        public global::Vectara.ExecuteToolTraceSpan? Type1112 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CompactionTraceSpanVariant2? Type1113 { get; set; }
+        public global::Vectara.ExecuteToolTraceSpanVariant2? Type1113 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceSpan? Type1114 { get; set; }
+        public global::Vectara.ThinkingSpanContent? Type1114 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceSpanDiscriminator? Type1115 { get; set; }
+        public global::Vectara.ThinkingTraceSpan? Type1115 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AgentTraceSpanDiscriminatorOperation? Type1116 { get; set; }
+        public global::Vectara.ThinkingTraceSpanVariant2? Type1116 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAgentTraceSpansResponse? Type1117 { get; set; }
+        public global::Vectara.OutputSpanContent? Type1117 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.AgentTraceSpan>? Type1118 { get; set; }
+        public global::Vectara.OutputTraceSpan? Type1118 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.Glossary? Type1119 { get; set; }
+        public global::Vectara.OutputTraceSpanVariant2? Type1119 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListGlossariesResponse? Type1120 { get; set; }
+        public global::Vectara.StepTransitionSpanAttributes? Type1120 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.Glossary>? Type1121 { get; set; }
+        public global::Vectara.StepTransitionTraceSpan? Type1121 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateGlossaryRequest? Type1122 { get; set; }
+        public global::Vectara.StepTransitionTraceSpanVariant2? Type1122 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpdateGlossaryRequest? Type1123 { get; set; }
+        public global::Vectara.ImageReadSpanAttributes? Type1123 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GlossaryEntry? Type1124 { get; set; }
+        public global::Vectara.ImageReadTraceSpan? Type1124 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GlossaryEntriesResponse? Type1125 { get; set; }
+        public global::Vectara.ImageReadTraceSpanVariant2? Type1125 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.GlossaryEntry>? Type1126 { get; set; }
+        public global::Vectara.CompactionSpanAttributes? Type1126 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.UpsertGlossaryEntriesRequest? Type1127 { get; set; }
+        public global::Vectara.CompactionTraceSpan? Type1127 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.DeleteGlossaryEntriesRequest? Type1128 { get; set; }
+        public global::Vectara.CompactionTraceSpanVariant2? Type1128 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GetOAuthTokenRequest? Type1129 { get; set; }
+        public global::Vectara.AgentTraceSpan? Type1129 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateCorpusDocumentWaitFor? Type1130 { get; set; }
+        public global::Vectara.AgentTraceSpanDiscriminator? Type1130 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.JobState>? Type1131 { get; set; }
+        public global::Vectara.AgentTraceSpanDiscriminatorOperation? Type1131 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListToolServersType? Type1132 { get; set; }
+        public global::Vectara.ListAgentTraceSpansResponse? Type1132 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListToolsType? Type1133 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.AgentTraceSpan>? Type1133 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListInstructionsType? Type1134 { get; set; }
+        public global::Vectara.Glossary? Type1134 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListSessionArtifactsSortBy? Type1135 { get; set; }
+        public global::Vectara.ListGlossariesResponse? Type1135 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListSessionArtifactsOrderBy? Type1136 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.Glossary>? Type1136 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAgentConnectorsType? Type1137 { get; set; }
+        public global::Vectara.CreateGlossaryRequest? Type1137 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAliasRoutedSessionArtifactsSortBy? Type1138 { get; set; }
+        public global::Vectara.UpdateGlossaryRequest? Type1138 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListAliasRoutedSessionArtifactsOrderBy? Type1139 { get; set; }
+        public global::Vectara.GlossaryEntry? Type1139 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListPipelinesSourceType? Type1140 { get; set; }
+        public global::Vectara.GlossaryEntriesResponse? Type1140 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Vectara.PipelineRunEventType>? Type1141 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.GlossaryEntry>? Type1141 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTracesStatus? Type1142 { get; set; }
+        public global::Vectara.UpsertGlossaryEntriesRequest? Type1142 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTracesErrorType? Type1143 { get; set; }
+        public global::Vectara.DeleteGlossaryEntriesRequest? Type1143 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTracesOperation? Type1144 { get; set; }
+        public global::Vectara.GetOAuthTokenRequest? Type1144 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTracesToolErrorType? Type1145 { get; set; }
+        public global::Vectara.CreateCorpusDocumentWaitFor? Type1145 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ListTraceSpansOperation? Type1146 { get; set; }
+        public global::System.Collections.Generic.IList<global::Vectara.JobState>? Type1146 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.AllOf<global::Vectara.User, global::Vectara.CreateUserResponse2>? Type1147 { get; set; }
+        public global::Vectara.ListToolServersType? Type1147 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.CreateUserResponse2? Type1148 { get; set; }
+        public global::Vectara.ListToolsType? Type1148 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.ResetUserPasswordResponse? Type1149 { get; set; }
+        public global::Vectara.ListInstructionsType? Type1149 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Vectara.GetTokenResponse? Type1150 { get; set; }
+        public global::Vectara.ListSessionArtifactsSortBy? Type1150 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListSessionArtifactsOrderBy? Type1151 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListAgentConnectorsType? Type1152 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListAliasRoutedSessionArtifactsSortBy? Type1153 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListAliasRoutedSessionArtifactsOrderBy? Type1154 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListPipelinesSourceType? Type1155 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::System.Collections.Generic.IList<global::Vectara.PipelineRunEventType>? Type1156 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListTracesStatus? Type1157 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListTracesErrorType? Type1158 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListTracesOperation? Type1159 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListTracesToolErrorType? Type1160 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ListTraceSpansOperation? Type1161 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.AllOf<global::Vectara.User, global::Vectara.CreateUserResponse2>? Type1162 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.CreateUserResponse2? Type1163 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.ResetUserPasswordResponse? Type1164 { get; set; }
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.GetTokenResponse? Type1165 { get; set; }
 
         /// <summary>
         ///

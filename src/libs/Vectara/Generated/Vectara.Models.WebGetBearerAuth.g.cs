@@ -19,7 +19,7 @@ namespace Vectara
         public required string Type { get; set; } = "bearer";
 
         /// <summary>
-        /// The bearer token. May be an EagerReference to an agent secret.
+        /// The bearer token, or a `{"$ref": "agent.secrets.&lt;name&gt;"}` reference to an agent secret. A typed secret is sent only to a URL its `destinations` allow, and the request then does not follow redirects. The secret is masked wherever the response repeats it, including in an artifact.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("token")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>))]
@@ -40,7 +40,7 @@ namespace Vectara
         /// Example: bearer
         /// </param>
         /// <param name="token">
-        /// The bearer token. May be an EagerReference to an agent secret.
+        /// The bearer token, or a `{"$ref": "agent.secrets.&lt;name&gt;"}` reference to an agent secret. A typed secret is sent only to a URL its `destinations` allow, and the request then does not follow redirects. The secret is masked wherever the response repeats it, including in an artifact.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

@@ -128,7 +128,8 @@ namespace Vectara
 
         /// <summary>
         /// OAuth 2.0 client-credentials grant.<br/>
-        /// The platform fetches an access token from the token endpoint and caches it until it expires.
+        /// The platform fetches an access token from the token endpoint and caches it until it expires.<br/>
+        /// Deprecated: replaced by an agent's `oauth_client_credentials` typed secret referenced from `WebGetBearerAuth.token`, which sends the access token only to the secret's `destinations` and never gives the client secret to the tool.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Vectara.WebGetOAuthClientCredentialsAuth? OauthClientCredentials { get; init; }

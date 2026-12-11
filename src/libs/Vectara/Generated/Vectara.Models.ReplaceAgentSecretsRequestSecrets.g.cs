@@ -4,7 +4,7 @@
 namespace Vectara
 {
     /// <summary>
-    /// Map of secret name to plaintext value.<br/>
+    /// Map of plain secret name to plaintext value.<br/>
     /// Example: {"jira_api_token":"ATATT3xFf..."}
     /// </summary>
     public sealed partial class ReplaceAgentSecretsRequestSecrets

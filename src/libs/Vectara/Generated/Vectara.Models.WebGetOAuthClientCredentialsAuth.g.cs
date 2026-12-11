@@ -5,8 +5,10 @@ namespace Vectara
 {
     /// <summary>
     /// OAuth 2.0 client-credentials grant.<br/>
-    /// The platform fetches an access token from the token endpoint and caches it until it expires.
+    /// The platform fetches an access token from the token endpoint and caches it until it expires.<br/>
+    /// Deprecated: replaced by an agent's `oauth_client_credentials` typed secret referenced from `WebGetBearerAuth.token`, which sends the access token only to the secret's `destinations` and never gives the client secret to the tool.
     /// </summary>
+    [global::System.Obsolete("This model marked as deprecated.")]
     public sealed partial class WebGetOAuthClientCredentialsAuth
     {
         /// <summary>
@@ -17,6 +19,7 @@ namespace Vectara
         /// <example>oauth_client_credentials</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("type")]
         [global::System.Text.Json.Serialization.JsonRequired]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public required string Type { get; set; } = "oauth_client_credentials";
 
         /// <summary>
@@ -25,6 +28,7 @@ namespace Vectara
         [global::System.Text.Json.Serialization.JsonPropertyName("client_id")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>))]
         [global::System.Text.Json.Serialization.JsonRequired]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public required global::Vectara.OneOf<string, global::Vectara.EagerReference> ClientId { get; set; }
 
         /// <summary>
@@ -33,6 +37,7 @@ namespace Vectara
         [global::System.Text.Json.Serialization.JsonPropertyName("client_secret")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>))]
         [global::System.Text.Json.Serialization.JsonRequired]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public required global::Vectara.OneOf<string, global::Vectara.EagerReference> ClientSecret { get; set; }
 
         /// <summary>
@@ -41,6 +46,7 @@ namespace Vectara
         /// <example>https://auth.example.com/oauth2/token</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("token_endpoint")]
         [global::System.Text.Json.Serialization.JsonRequired]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public required string TokenEndpoint { get; set; }
 
         /// <summary>
@@ -48,6 +54,7 @@ namespace Vectara
         /// </summary>
         /// <example>[read:items]</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("scopes")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public global::System.Collections.Generic.IList<string>? Scopes { get; set; }
 
         /// <summary>
@@ -57,6 +64,7 @@ namespace Vectara
         /// </summary>
         /// <example>https://sts.example.com</example>
         [global::System.Text.Json.Serialization.JsonPropertyName("audience")]
+        [global::System.Obsolete("This property marked as deprecated.")]
         public string? Audience { get; set; }
 
         /// <summary>
