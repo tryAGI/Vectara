@@ -10713,6 +10713,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotFoundError'
+        '422':
+          description: An outstanding call's arguments cannot be resolved against
+            the session, for example a `$ref` to session data that no longer exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       x-fern-sdk-group-name: agent_events
       x-fern-sdk-method-name: list_outstanding_client_tool_calls
   /v2/agents/{agent_key}/sessions/{session_key}/events/{event_id}:
@@ -14323,6 +14330,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotFoundError'
+        '422':
+          description: An outstanding call's arguments cannot be resolved against
+            the session, for example a `$ref` to session data that no longer exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       x-fern-sdk-group-name: agent_aliases_sessions
       x-fern-sdk-method-name: list_outstanding_client_tool_calls
   /v2/agent_aliases/{alias_key}/sessions/{session_key}/events/{event_id}:
@@ -15672,6 +15686,13 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/NotFoundError'
+        '422':
+          description: An outstanding call's arguments cannot be resolved against
+            the session, for example a `$ref` to session data that no longer exists.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
       x-fern-sdk-group-name: end_user_events
       x-fern-sdk-method-name: list_outstanding_client_tool_calls_alias_routed
   /v2/trusted_token_issuers:
@@ -24301,8 +24322,18 @@ components:
           type: string
           format: date-time
         input_schema:
-          description: The schema that defines the expected input structure for the
-            tool.
+          description: 'The schema that defines the expected input structure for the
+            tool. A property marked `x-vectara-credential: true` holds a
+
+            credential. Besides a plain value, it accepts a typed agent secret, referenced
+            from the tool configuration''s `argument_override`
+
+            with `{"$ref": "agent.secrets.<name>"}`, which the tool sends only to
+            the secret''s `destinations`. A typed secret referenced from
+
+            any other property fails the tool call.
+
+            '
           type: object
           additionalProperties: true
         output_schema:
@@ -25353,7 +25384,11 @@ components:
           default: bearer
           example: bearer
         token:
-          description: The bearer token. May be an EagerReference to an agent secret.
+          description: 'The bearer token, or a `{"$ref": "agent.secrets.<name>"}`
+            reference to an agent secret. A typed secret is sent only to a URL its
+            `destinations` allow, and the request then does not follow redirects.
+            The secret is masked wherever the response repeats it, including in an
+            artifact.'
           oneOf:
           - type: string
           - $ref: '#/components/schemas/EagerReference'
@@ -25374,7 +25409,11 @@ components:
           description: The header name to set (e.g. `X-API-Key`).
           type: string
         value:
-          description: The header value. May be an EagerReference to an agent secret.
+          description: 'The header value, or a `{"$ref": "agent.secrets.<name>"}`
+            reference to an agent secret. A typed secret is sent only to a URL its
+            `destinations` allow, and the request then does not follow redirects.
+            The secret is masked wherever the response repeats it, including in an
+            artifact.'
           oneOf:
           - type: string
           - $ref: '#/components/schemas/EagerReference'
@@ -25388,7 +25427,12 @@ components:
       description: 'OAuth 2.0 client-credentials grant.
 
         The platform fetches an access token from the token endpoint and caches it
-        until it expires.'
+        until it expires.
+
+        Deprecated: replaced by an agent''s `oauth_client_credentials` typed secret
+        referenced from `WebGetBearerAuth.token`, which sends the access token only
+        to the secret''s `destinations` and never gives the client secret to the tool.'
+      deprecated: true
       type: object
       properties:
         type:
@@ -31779,56 +31823,343 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AgentRole'
-    AgentSecrets:
-      description: 'Agent-scoped secrets for the agent. On read, values are masked
-        (`****`). Plaintext is never returned.
+    AllowedUrlsAgentSecretDestinations:
+      description: 'A tool sends the secret only to a URL whose scheme, host and port
+        equal those of one of `urls` and whose path is that URL''s
 
-        Reference values from a tool''s `argument_override` via `{"$ref": "agent.secrets.<name>"}`.
+        path or continues it after a `/`; any other target fails the tool call before
+        anything is sent.
+
+        '
+      type: object
+      properties:
+        type:
+          description: Discriminator selecting the kind of destinations. Always `allowed_urls`.
+          type: string
+          default: allowed_urls
+          example: allowed_urls
+        urls:
+          description: The URLs a tool may send the secret to. Each must be an absolute
+            `https` URL; `http` is accepted only for a loopback host.
+          type: array
+          minItems: 1
+          maxItems: 32
+          items:
+            type: string
+            format: uri
+            maxLength: 2048
+          example:
+          - https://kube.example.com
+      required:
+      - type
+      - urls
+    UnrestrictedAgentSecretDestinations:
+      description: A tool may send the secret to any URL it calls.
+      type: object
+      properties:
+        type:
+          description: Discriminator selecting the kind of destinations. Always `unrestricted`.
+          type: string
+          default: unrestricted
+          example: unrestricted
+      required:
+      - type
+    AgentSecretDestinations:
+      description: 'Where a tool may send a typed secret''s value or token. `allowed_urls`
+        limits it to the listed URLs. `unrestricted` lets a tool
+
+        send it to any URL it calls, so anyone who can edit the agent''s tool configurations
+        or plain secrets can choose where it goes.
+
+        Like every field of a typed secret, it changes only when the secret is replaced
+        as a whole with its plaintext. New `type`
+
+        values may be added; clients should treat a `type` they do not recognize as
+        opaque.
+
+        '
+      type: object
+      discriminator:
+        propertyName: type
+        mapping:
+          allowed_urls: '#/components/schemas/AllowedUrlsAgentSecretDestinations'
+          unrestricted: '#/components/schemas/UnrestrictedAgentSecretDestinations'
+      oneOf:
+      - $ref: '#/components/schemas/AllowedUrlsAgentSecretDestinations'
+      - $ref: '#/components/schemas/UnrestrictedAgentSecretDestinations'
+      required:
+      - type
+    TypedAgentSecretBase:
+      description: Fields every typed secret carries.
+      type: object
+      properties:
+        destinations:
+          $ref: '#/components/schemas/AgentSecretDestinations'
+      required:
+      - destinations
+    StaticAgentSecret:
+      description: 'A fixed value, such as an API key or a bearer token. Every write
+        replaces the secret as a whole, so it must carry the plaintext
+
+        `value`; the masked `****` a read returns is rejected with `400`.
+
+        '
+      allOf:
+      - $ref: '#/components/schemas/TypedAgentSecretBase'
+      - type: object
+        properties:
+          type:
+            description: Discriminator selecting the kind of typed secret. Always
+              `static`.
+            type: string
+            default: static
+            example: static
+          value:
+            description: The secret value. Masked as `****` on read.
+            type: string
+            minLength: 1
+            maxLength: 4096
+            example: ATATT3xFf...
+        required:
+        - type
+        - value
+    OAuthClientCredentialsAgentSecret:
+      description: 'An OAuth 2.0 client registered with an identity provider. The
+        platform obtains access tokens with the client credentials grant
+
+        at `token_endpoint`, and verifies each token against the signing keys `issuer`
+        publishes to learn the principal it was issued to:
+
+        its subject, scopes and groups. A tool that acts on the principal sees it.
+        A token that fails verification still reaches the
+
+        tool, with an unverified principal, which holds no scopes or groups, so the
+        tool allows nothing that requires a scope or a group.
+
+        Every write replaces the secret as a whole, so it must carry the plaintext
+        `client_secret`; the masked `****` a read returns is rejected with `400`.
+
+        '
+      allOf:
+      - $ref: '#/components/schemas/TypedAgentSecretBase'
+      - type: object
+        properties:
+          type:
+            description: Discriminator selecting the kind of typed secret. Always
+              `oauth_client_credentials`.
+            type: string
+            default: oauth_client_credentials
+            example: oauth_client_credentials
+          client_id:
+            description: The OAuth 2.0 client ID.
+            type: string
+            minLength: 1
+            maxLength: 1024
+            example: devops-agent
+          client_secret:
+            description: The OAuth 2.0 client secret. Masked as `****` on read.
+            type: string
+            minLength: 1
+            maxLength: 4096
+            example: s3cr3t...
+          token_endpoint:
+            description: 'The identity provider''s token endpoint, where the platform
+              exchanges the client credentials for an access token. Must be an
+
+              absolute `https` URL; `http` is accepted only for a loopback host.
+
+              '
+            type: string
+            format: uri
+            example: https://auth.example.com/oauth2/token
+          issuer:
+            description: 'The identity provider''s issuer URL. An access token is
+              verified against the keys published at the `jwks_uri` of
+
+              `<issuer>/.well-known/openid-configuration`, and only when its `iss`
+              claim equals this value; a token that fails
+
+              verification still reaches the tool, with an unverified principal. Must
+              be an absolute `https` URL; `http` is accepted
+
+              only for a loopback host.
+
+              '
+            type: string
+            format: uri
+            example: https://auth.example.com
+          scopes:
+            description: The OAuth 2.0 scopes requested with each access token. When
+              omitted or empty, no `scope` parameter is sent and the identity provider
+              grants the client's default scopes.
+            type: array
+            maxItems: 64
+            items:
+              type: string
+              minLength: 1
+              maxLength: 256
+            example:
+            - kube.reveal.env_values
+          audience:
+            description: Sent as the OAuth `audience` form parameter. A token is verified
+              only when its `aud` claim contains this value; otherwise the tool still
+              receives it, with an unverified principal. When omitted or empty, no
+              `audience` parameter is sent and the `aud` claim is not checked.
+            type: string
+            maxLength: 2048
+            example: https://kube.example.com
+          client_auth_method:
+            description: How the client ID and secret are presented to the token endpoint,
+              named after the OAuth `token_endpoint_auth_method` registry. `client_secret_basic`
+              sends them in an HTTP Basic `Authorization` header. `client_secret_post`
+              sends them as form fields.
+            type: string
+            enum:
+            - client_secret_basic
+            - client_secret_post
+            default: client_secret_basic
+            example: client_secret_basic
+        required:
+        - type
+        - client_id
+        - client_secret
+        - token_endpoint
+        - issuer
+    TypedAgentSecret:
+      type: object
+      description: 'A secret with a declared kind and the destinations a tool may
+        send it to. A `static` secret is a fixed value, and an
+
+        `oauth_client_credentials` secret is a credential: when a tool call references
+        it, the platform obtains a token with the credential
+
+        and passes the tool the token, never the credential. New `type` values may
+        be added; clients should ignore secrets with a `type`
+
+        they do not recognize.
+
+        '
+      x-vectara-base-schema: '#/TypedAgentSecretBase'
+      discriminator:
+        propertyName: type
+        mapping:
+          static: '#/components/schemas/StaticAgentSecret'
+          oauth_client_credentials: '#/components/schemas/OAuthClientCredentialsAgentSecret'
+      oneOf:
+      - $ref: '#/components/schemas/StaticAgentSecret'
+      - $ref: '#/components/schemas/OAuthClientCredentialsAgentSecret'
+      required:
+      - type
+    AgentSecrets:
+      description: 'Agent-scoped secrets for the agent. On read, plain secret values,
+        a `static` secret''s `value` and an `oauth_client_credentials`
+
+        secret''s `client_secret` are masked (`****`). Plaintext is never returned.
+        Reference a secret from a tool''s `argument_override`
+
+        via `{"$ref": "agent.secrets.<name>"}`. A plain secret resolves to its value
+        in any field, and the tool may send it to any URL
+
+        it calls. A typed secret resolves only in a built-in tool''s credential field
+        (the Kubernetes tools'' `cluster_credential`,
+
+        `web_get`''s `auth.token` and `auth.value`, and the GitHub, Slack, Box, Confluence
+        and Jira token fields): a `static` secret to its
+
+        value, and an `oauth_client_credentials` secret to an access token obtained
+        with its credential, which the tool never receives.
+
+        The tool sends it only to the secret''s `destinations`. Any other reference
+        to a typed secret fails the tool call.
 
         '
       type: object
       properties:
         secrets:
-          description: Map of secret name to masked value.
+          description: Map of plain secret name to masked value. A plain secret is
+            a string with no declared kind and no destinations, so a tool may send
+            it to any URL it calls.
           type: object
           additionalProperties:
             type: string
           example:
             jira_api_token: '****'
             slack_webhook: '****'
+        typed_secrets:
+          description: Map of secret name to typed secret. `value` and `client_secret`
+            are masked, and the remaining fields are returned as stored.
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/TypedAgentSecret'
+          example:
+            kube_cluster_credential:
+              type: oauth_client_credentials
+              client_id: devops-agent
+              client_secret: '****'
+              token_endpoint: https://auth.example.com/oauth2/token
+              issuer: https://auth.example.com
+              destinations:
+                type: allowed_urls
+                urls:
+                - https://kube.example.com
       required:
       - secrets
+      - typed_secrets
     ReplaceAgentSecretsRequest:
       description: 'Request body that replaces the agent''s secrets. The submitted
-        map fully replaces the stored set. Names not in the request are removed.
+        `secrets` and `typed_secrets` together fully replace the stored set;
 
+        an omitted `typed_secrets` counts as empty. Names in neither map are removed.
         Secrets are stored encrypted at rest.
 
         '
       type: object
       properties:
         secrets:
-          description: Map of secret name to plaintext value.
+          description: Map of plain secret name to plaintext value.
           type: object
           additionalProperties:
             type: string
             maxLength: 4096
           example:
             jira_api_token: ATATT3xFf...
+        typed_secrets:
+          description: Map of secret name to typed secret. A name in both `secrets`
+            and `typed_secrets` is rejected with `400`.
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/TypedAgentSecret'
+          example:
+            kube_cluster_credential:
+              type: oauth_client_credentials
+              client_id: devops-agent
+              client_secret: s3cr3t...
+              token_endpoint: https://auth.example.com/oauth2/token
+              issuer: https://auth.example.com
+              destinations:
+                type: allowed_urls
+                urls:
+                - https://kube.example.com
       required:
       - secrets
     UpdateAgentSecretsRequest:
       description: 'Request body that updates the agent''s secrets. Names present
-        in the map are added or replaced. Names absent from the map are left unchanged.
+        in `secrets` or `typed_secrets` are added or replaced, and a name
 
-        A name mapped to `null` is removed. Secrets are stored encrypted at rest.
+        may switch between a plain and a typed secret. Names absent from both maps
+        are left unchanged. To remove a secret of either
+
+        kind, map its name to `null` in `secrets`. Secrets are stored encrypted at
+        rest.
 
         '
       type: object
       properties:
         secrets:
-          description: 'Map of secret name to plaintext value (or `null` to remove).
-            Names not in the map are left unchanged.
+          description: 'Map of secret name to plaintext value, or `null` to remove
+            the stored secret of that name, plain or typed. Names not in the
+
+            map are left unchanged.
 
             '
           type: object
@@ -31839,6 +32170,30 @@ components:
           example:
             jira_api_token: ATATT3xFf...
             old_token_to_remove: null
+        typed_secrets:
+          description: 'Map of secret name to typed secret. A typed secret replaces
+            the stored secret of that name as a whole. Values cannot be
+
+            `null`; to remove a typed secret, map its name to `null` in `secrets`.
+            A name in both `secrets` and `typed_secrets` is
+
+            rejected with `400`.
+
+            '
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/TypedAgentSecret'
+          example:
+            kube_cluster_credential:
+              type: oauth_client_credentials
+              client_id: devops-agent
+              client_secret: s3cr3t...
+              token_endpoint: https://auth.example.com/oauth2/token
+              issuer: https://auth.example.com
+              destinations:
+                type: allowed_urls
+                urls:
+                - https://kube.example.com
       required:
       - secrets
     AgentAliasKey:

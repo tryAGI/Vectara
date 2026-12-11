@@ -4,7 +4,7 @@
 namespace Vectara
 {
     /// <summary>
-    /// Map of secret name to masked value.<br/>
+    /// Map of plain secret name to masked value. A plain secret is a string with no declared kind and no destinations, so a tool may send it to any URL it calls.<br/>
     /// Example: {"jira_api_token":"****","slack_webhook":"****"}
     /// </summary>
     public sealed partial class AgentSecretsSecrets

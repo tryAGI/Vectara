@@ -26,7 +26,7 @@ namespace Vectara
         public required string Header { get; set; }
 
         /// <summary>
-        /// The header value. May be an EagerReference to an agent secret.
+        /// The header value, or a `{"$ref": "agent.secrets.&lt;name&gt;"}` reference to an agent secret. A typed secret is sent only to a URL its `destinations` allow, and the request then does not follow redirects. The secret is masked wherever the response repeats it, including in an artifact.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("value")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>))]
@@ -50,7 +50,7 @@ namespace Vectara
         /// The header name to set (e.g. `X-API-Key`).
         /// </param>
         /// <param name="value">
-        /// The header value. May be an EagerReference to an agent secret.
+        /// The header value, or a `{"$ref": "agent.secrets.&lt;name&gt;"}` reference to an agent secret. A typed secret is sent only to a URL its `destinations` allow, and the request then does not follow redirects. The secret is masked wherever the response repeats it, including in an artifact.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
