@@ -34553,8 +34553,12 @@ components:
           default: allowed_urls
           example: allowed_urls
         urls:
-          description: The URLs a tool may send the secret to. Each must be an absolute
-            `https` URL; `http` is accepted only for a loopback host.
+          description: 'The URLs a tool may send the secret to. Each must be an absolute
+            `https` URL; `http` is accepted only for a loopback host or
+
+            a URL under this deployment''s own API base URL.
+
+            '
           type: array
           minItems: 1
           maxItems: 32

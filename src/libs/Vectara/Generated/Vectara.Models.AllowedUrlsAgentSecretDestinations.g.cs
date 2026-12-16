@@ -21,7 +21,8 @@ namespace Vectara
         public required string Type { get; set; } = "allowed_urls";
 
         /// <summary>
-        /// The URLs a tool may send the secret to. Each must be an absolute `https` URL; `http` is accepted only for a loopback host.<br/>
+        /// The URLs a tool may send the secret to. Each must be an absolute `https` URL; `http` is accepted only for a loopback host or<br/>
+        /// a URL under this deployment's own API base URL.<br/>
         /// Example: [https://kube.example.com]
         /// </summary>
         /// <example>[https://kube.example.com]</example>
@@ -44,7 +45,8 @@ namespace Vectara
         /// Example: allowed_urls
         /// </param>
         /// <param name="urls">
-        /// The URLs a tool may send the secret to. Each must be an absolute `https` URL; `http` is accepted only for a loopback host.<br/>
+        /// The URLs a tool may send the secret to. Each must be an absolute `https` URL; `http` is accepted only for a loopback host or<br/>
+        /// a URL under this deployment's own API base URL.<br/>
         /// Example: [https://kube.example.com]
         /// </param>
 #if NET7_0_OR_GREATER
