@@ -4,7 +4,7 @@
 namespace Vectara
 {
     /// <summary>
-    /// Request to create a new lambda tool. Lambda tools are user-defined functions that run in a secure, sandboxed environment with Python 3.12.<br/>
+    /// Request to create a new lambda tool. Lambda tools are user-defined functions that run in a secure, sandboxed Python environment.<br/>
     /// Input and output schemas are automatically discovered from function parameter type annotations in your code.<br/>
     /// When `tool_configurations` is set, each configured tool is callable from the lambda tool's code as a<br/>
     /// function on the built-in `tool` module. `$ref` values in those configurations resolve against the hosting agent<br/>
@@ -50,7 +50,7 @@ namespace Vectara
         public required string Description { get; set; }
 
         /// <summary>
-        /// The programming language. Currently only 'python' (Python 3.12) is supported.<br/>
+        /// The programming language.<br/>
         /// Default Value: python<br/>
         /// Example: python
         /// </summary>
@@ -60,8 +60,12 @@ namespace Vectara
         public global::Vectara.CreateLambdaToolRequestLanguage? Language { get; set; }
 
         /// <summary>
-        /// The Python 3.12 code for the function.<br/>
+        /// The Python code for the function.<br/>
         /// **Required**: Must define a `process()` entry point function. Use type annotations on parameters for automatic schema discovery.<br/>
+        /// **Validation**: The code is validated against the platform's Python environment before the tool is created. Code that fails validation,<br/>
+        /// including code that imports a package the environment does not provide, is rejected with `400`. The response's `field_errors` names the error under `body.code`.<br/>
+        /// If validation is temporarily unavailable, the tool is still created, with `function_definition.validation_status` `pending`: the code runs as stored, and an error in it<br/>
+        /// surfaces when the tool runs.<br/>
         /// **Parameters**: Passed as keyword arguments matched to the function signature.<br/>
         /// **Return types**: Can return any JSON-serializable type (strings, numbers, booleans, lists, or objects).<br/>
         /// **Parameter Descriptions**: Use docstrings to provide descriptions for parameters (Google, NumPy, ReST, and Epydoc styles are supported). The platform extracts these descriptions and includes them in the input schema. This gives agents better context about how to use each parameter.<br/>
@@ -209,8 +213,12 @@ namespace Vectara
         /// Example: Calculate a customer score based on order history and revenue. Returns a score between 0-100.
         /// </param>
         /// <param name="code">
-        /// The Python 3.12 code for the function.<br/>
+        /// The Python code for the function.<br/>
         /// **Required**: Must define a `process()` entry point function. Use type annotations on parameters for automatic schema discovery.<br/>
+        /// **Validation**: The code is validated against the platform's Python environment before the tool is created. Code that fails validation,<br/>
+        /// including code that imports a package the environment does not provide, is rejected with `400`. The response's `field_errors` names the error under `body.code`.<br/>
+        /// If validation is temporarily unavailable, the tool is still created, with `function_definition.validation_status` `pending`: the code runs as stored, and an error in it<br/>
+        /// surfaces when the tool runs.<br/>
         /// **Parameters**: Passed as keyword arguments matched to the function signature.<br/>
         /// **Return types**: Can return any JSON-serializable type (strings, numbers, booleans, lists, or objects).<br/>
         /// **Parameter Descriptions**: Use docstrings to provide descriptions for parameters (Google, NumPy, ReST, and Epydoc styles are supported). The platform extracts these descriptions and includes them in the input schema. This gives agents better context about how to use each parameter.<br/>
@@ -309,7 +317,7 @@ namespace Vectara
         /// Example: Customer Score Calculator
         /// </param>
         /// <param name="language">
-        /// The programming language. Currently only 'python' (Python 3.12) is supported.<br/>
+        /// The programming language.<br/>
         /// Default Value: python<br/>
         /// Example: python
         /// </param>

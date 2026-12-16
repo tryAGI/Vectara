@@ -28,6 +28,15 @@ namespace Vectara
         public string? Description { get; set; }
 
         /// <summary>
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </summary>
+        /// <example>0oa1b2c3d4e5f6g7h8i9</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("audience")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Audience { get; set; }
+
+        /// <summary>
         /// The HTTPS URL of the issuer's JSON Web Key Set.<br/>
         /// Example: https://acme.okta.com/oauth2/default/v1/keys
         /// </summary>
@@ -68,6 +77,10 @@ namespace Vectara
         /// The human-readable name of the trusted issuer.<br/>
         /// Example: Acme Okta production
         /// </param>
+        /// <param name="audience">
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </param>
         /// <param name="jwksUri">
         /// The HTTPS URL of the issuer's JSON Web Key Set.<br/>
         /// Example: https://acme.okta.com/oauth2/default/v1/keys
@@ -92,6 +105,7 @@ namespace Vectara
 #endif
         public ReplaceTrustedTokenIssuerRequest(
             string name,
+            string audience,
             string jwksUri,
             string? description,
             bool? enabled,
@@ -99,6 +113,7 @@ namespace Vectara
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;
+            this.Audience = audience ?? throw new global::System.ArgumentNullException(nameof(audience));
             this.JwksUri = jwksUri ?? throw new global::System.ArgumentNullException(nameof(jwksUri));
             this.Enabled = enabled;
             this.Claims = claims;

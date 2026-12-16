@@ -201,8 +201,7 @@ namespace Vectara
 
         /// <summary>
         /// A user-defined function that can be executed as a tool by agents.<br/>
-        /// Lambda tools run in a secure, sandboxed environment with resource limits.<br/>
-        /// Currently supports Python 3.12 with a curated set of libraries.
+        /// Lambda tools run in a secure, sandboxed Python environment with resource limits and a curated set of libraries.
         /// </summary>
 #if NET6_0_OR_GREATER
         public global::Vectara.LambdaTool? Lambda { get; init; }

@@ -4,7 +4,7 @@
 namespace Vectara
 {
     /// <summary>
-    /// The programming language of the function. Currently only Python 3.12 is supported.<br/>
+    /// The programming language of the function.<br/>
     /// Example: python
     /// </summary>
     public enum FunctionDefinitionLanguage

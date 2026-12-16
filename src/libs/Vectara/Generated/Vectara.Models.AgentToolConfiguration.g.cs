@@ -167,6 +167,44 @@ namespace Vectara
             : throw new global::System.InvalidOperationException($"Expected union variant 'CorporaSearch' but the value was {ToString()}.");
 
         /// <summary>
+        /// A reusable configuration for the `simulator_action` tool, through which an agent answers the simulation driving its session.<br/>
+        /// It takes no `argument_override`: the call is the agent's decision, so hardcoding any of its arguments would answer for the agent.
+        /// </summary>
+#if NET6_0_OR_GREATER
+        public global::Vectara.SimulatorActionToolConfiguration? SimulatorAction { get; init; }
+#else
+        public global::Vectara.SimulatorActionToolConfiguration? SimulatorAction { get; }
+#endif
+
+        /// <summary>
+        ///
+        /// </summary>
+#if NET6_0_OR_GREATER
+        [global::System.Diagnostics.CodeAnalysis.MemberNotNullWhen(true, nameof(SimulatorAction))]
+#endif
+        public bool IsSimulatorAction => SimulatorAction != null;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public bool TryPickSimulatorAction(
+#if NET6_0_OR_GREATER
+            [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)]
+#endif
+            out global::Vectara.SimulatorActionToolConfiguration? value)
+        {
+            value = SimulatorAction;
+            return IsSimulatorAction;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public global::Vectara.SimulatorActionToolConfiguration PickSimulatorAction() => SimulatorAction is { } value
+            ? value
+            : throw new global::System.InvalidOperationException($"Expected union variant 'SimulatorAction' but the value was {ToString()}.");
+
+        /// <summary>
         /// A reusable configuration for a web search tool that stores predefined search parameters and settings.
         /// </summary>
 #if NET6_0_OR_GREATER
@@ -632,6 +670,29 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        public static implicit operator AgentToolConfiguration(global::Vectara.SimulatorActionToolConfiguration value) => new AgentToolConfiguration((global::Vectara.SimulatorActionToolConfiguration?)value);
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static implicit operator global::Vectara.SimulatorActionToolConfiguration?(AgentToolConfiguration @this) => @this.SimulatorAction;
+
+        /// <summary>
+        ///
+        /// </summary>
+        public AgentToolConfiguration(global::Vectara.SimulatorActionToolConfiguration? value)
+        {
+            SimulatorAction = value;
+        }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public static AgentToolConfiguration FromSimulatorAction(global::Vectara.SimulatorActionToolConfiguration? value) => new AgentToolConfiguration(value);
+
+        /// <summary>
+        ///
+        /// </summary>
         public static implicit operator AgentToolConfiguration(global::Vectara.WebSearchToolConfiguration value) => new AgentToolConfiguration((global::Vectara.WebSearchToolConfiguration?)value);
 
         /// <summary>
@@ -868,6 +929,7 @@ namespace Vectara
             global::Vectara.DynamicVectaraToolConfiguration? dynamicVectara,
             global::Vectara.McpToolConfiguration? mcp,
             global::Vectara.CorporaSearchToolConfiguration? corporaSearch,
+            global::Vectara.SimulatorActionToolConfiguration? simulatorAction,
             global::Vectara.WebSearchToolConfiguration? webSearch,
             global::Vectara.WebGetToolConfiguration? webGet,
             global::Vectara.LambdaToolConfiguration? lambda,
@@ -886,6 +948,7 @@ namespace Vectara
             DynamicVectara = dynamicVectara;
             Mcp = mcp;
             CorporaSearch = corporaSearch;
+            SimulatorAction = simulatorAction;
             WebSearch = webSearch;
             WebGet = webGet;
             Lambda = lambda;
@@ -912,6 +975,7 @@ namespace Vectara
             Lambda as object ??
             WebGet as object ??
             WebSearch as object ??
+            SimulatorAction as object ??
             CorporaSearch as object ??
             Mcp as object ??
             DynamicVectara as object ??
@@ -926,6 +990,7 @@ namespace Vectara
             DynamicVectara?.ToString() ??
             Mcp?.ToString() ??
             CorporaSearch?.ToString() ??
+            SimulatorAction?.ToString() ??
             WebSearch?.ToString() ??
             WebGet?.ToString() ??
             Lambda?.ToString() ??
@@ -943,7 +1008,7 @@ namespace Vectara
         /// </summary>
         public bool Validate()
         {
-            return IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && IsGetDocumentText;
+            return IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && IsArtifactGrep && !IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && IsImageRead && !IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && IsDocumentConversion && !IsGetDocumentText || !IsReference && !IsDynamicVectara && !IsMcp && !IsCorporaSearch && !IsSimulatorAction && !IsWebSearch && !IsWebGet && !IsLambda && !IsClient && !IsSubAgent && !IsArtifactRead && !IsArtifactGrep && !IsImageRead && !IsDocumentConversion && IsGetDocumentText;
         }
 
         /// <summary>
@@ -954,6 +1019,7 @@ namespace Vectara
             global::System.Func<global::Vectara.DynamicVectaraToolConfiguration?, TResult>? dynamicVectara = null,
             global::System.Func<global::Vectara.McpToolConfiguration?, TResult>? mcp = null,
             global::System.Func<global::Vectara.CorporaSearchToolConfiguration?, TResult>? corporaSearch = null,
+            global::System.Func<global::Vectara.SimulatorActionToolConfiguration?, TResult>? simulatorAction = null,
             global::System.Func<global::Vectara.WebSearchToolConfiguration?, TResult>? webSearch = null,
             global::System.Func<global::Vectara.WebGetToolConfiguration?, TResult>? webGet = null,
             global::System.Func<global::Vectara.LambdaToolConfiguration?, TResult>? lambda = null,
@@ -987,45 +1053,49 @@ namespace Vectara
             {
                 return corporaSearch(__value3);
             }
-            else if (WebSearch is { } __value4 && webSearch != null)
+            else if (SimulatorAction is { } __value4 && simulatorAction != null)
             {
-                return webSearch(__value4);
+                return simulatorAction(__value4);
             }
-            else if (WebGet is { } __value5 && webGet != null)
+            else if (WebSearch is { } __value5 && webSearch != null)
             {
-                return webGet(__value5);
+                return webSearch(__value5);
             }
-            else if (Lambda is { } __value6 && lambda != null)
+            else if (WebGet is { } __value6 && webGet != null)
             {
-                return lambda(__value6);
+                return webGet(__value6);
             }
-            else if (Client is { } __value7 && client != null)
+            else if (Lambda is { } __value7 && lambda != null)
             {
-                return client(__value7);
+                return lambda(__value7);
             }
-            else if (SubAgent is { } __value8 && subAgent != null)
+            else if (Client is { } __value8 && client != null)
             {
-                return subAgent(__value8);
+                return client(__value8);
             }
-            else if (ArtifactRead is { } __value9 && artifactRead != null)
+            else if (SubAgent is { } __value9 && subAgent != null)
             {
-                return artifactRead(__value9);
+                return subAgent(__value9);
             }
-            else if (ArtifactGrep is { } __value10 && artifactGrep != null)
+            else if (ArtifactRead is { } __value10 && artifactRead != null)
             {
-                return artifactGrep(__value10);
+                return artifactRead(__value10);
             }
-            else if (ImageRead is { } __value11 && imageRead != null)
+            else if (ArtifactGrep is { } __value11 && artifactGrep != null)
             {
-                return imageRead(__value11);
+                return artifactGrep(__value11);
             }
-            else if (DocumentConversion is { } __value12 && documentConversion != null)
+            else if (ImageRead is { } __value12 && imageRead != null)
             {
-                return documentConversion(__value12);
+                return imageRead(__value12);
             }
-            else if (GetDocumentText is { } __value13 && getDocumentText != null)
+            else if (DocumentConversion is { } __value13 && documentConversion != null)
             {
-                return getDocumentText(__value13);
+                return documentConversion(__value13);
+            }
+            else if (GetDocumentText is { } __value14 && getDocumentText != null)
+            {
+                return getDocumentText(__value14);
             }
 
             return default(TResult);
@@ -1043,6 +1113,8 @@ namespace Vectara
 
             global::System.Action<global::Vectara.CorporaSearchToolConfiguration?>? corporaSearch = null,
 
+            global::System.Action<global::Vectara.SimulatorActionToolConfiguration?>? simulatorAction = null,
+
             global::System.Action<global::Vectara.WebSearchToolConfiguration?>? webSearch = null,
 
             global::System.Action<global::Vectara.WebGetToolConfiguration?>? webGet = null,
@@ -1085,45 +1157,49 @@ namespace Vectara
             {
                 corporaSearch?.Invoke(__value3);
             }
-            else if (WebSearch is { } __value4)
+            else if (SimulatorAction is { } __value4)
             {
-                webSearch?.Invoke(__value4);
+                simulatorAction?.Invoke(__value4);
             }
-            else if (WebGet is { } __value5)
+            else if (WebSearch is { } __value5)
             {
-                webGet?.Invoke(__value5);
+                webSearch?.Invoke(__value5);
             }
-            else if (Lambda is { } __value6)
+            else if (WebGet is { } __value6)
             {
-                lambda?.Invoke(__value6);
+                webGet?.Invoke(__value6);
             }
-            else if (Client is { } __value7)
+            else if (Lambda is { } __value7)
             {
-                client?.Invoke(__value7);
+                lambda?.Invoke(__value7);
             }
-            else if (SubAgent is { } __value8)
+            else if (Client is { } __value8)
             {
-                subAgent?.Invoke(__value8);
+                client?.Invoke(__value8);
             }
-            else if (ArtifactRead is { } __value9)
+            else if (SubAgent is { } __value9)
             {
-                artifactRead?.Invoke(__value9);
+                subAgent?.Invoke(__value9);
             }
-            else if (ArtifactGrep is { } __value10)
+            else if (ArtifactRead is { } __value10)
             {
-                artifactGrep?.Invoke(__value10);
+                artifactRead?.Invoke(__value10);
             }
-            else if (ImageRead is { } __value11)
+            else if (ArtifactGrep is { } __value11)
             {
-                imageRead?.Invoke(__value11);
+                artifactGrep?.Invoke(__value11);
             }
-            else if (DocumentConversion is { } __value12)
+            else if (ImageRead is { } __value12)
             {
-                documentConversion?.Invoke(__value12);
+                imageRead?.Invoke(__value12);
             }
-            else if (GetDocumentText is { } __value13)
+            else if (DocumentConversion is { } __value13)
             {
-                getDocumentText?.Invoke(__value13);
+                documentConversion?.Invoke(__value13);
+            }
+            else if (GetDocumentText is { } __value14)
+            {
+                getDocumentText?.Invoke(__value14);
             }
         }
 
@@ -1135,6 +1211,7 @@ namespace Vectara
             global::System.Action<global::Vectara.DynamicVectaraToolConfiguration?>? dynamicVectara = null,
             global::System.Action<global::Vectara.McpToolConfiguration?>? mcp = null,
             global::System.Action<global::Vectara.CorporaSearchToolConfiguration?>? corporaSearch = null,
+            global::System.Action<global::Vectara.SimulatorActionToolConfiguration?>? simulatorAction = null,
             global::System.Action<global::Vectara.WebSearchToolConfiguration?>? webSearch = null,
             global::System.Action<global::Vectara.WebGetToolConfiguration?>? webGet = null,
             global::System.Action<global::Vectara.LambdaToolConfiguration?>? lambda = null,
@@ -1168,45 +1245,49 @@ namespace Vectara
             {
                 corporaSearch?.Invoke(__value3);
             }
-            else if (WebSearch is { } __value4)
+            else if (SimulatorAction is { } __value4)
             {
-                webSearch?.Invoke(__value4);
+                simulatorAction?.Invoke(__value4);
             }
-            else if (WebGet is { } __value5)
+            else if (WebSearch is { } __value5)
             {
-                webGet?.Invoke(__value5);
+                webSearch?.Invoke(__value5);
             }
-            else if (Lambda is { } __value6)
+            else if (WebGet is { } __value6)
             {
-                lambda?.Invoke(__value6);
+                webGet?.Invoke(__value6);
             }
-            else if (Client is { } __value7)
+            else if (Lambda is { } __value7)
             {
-                client?.Invoke(__value7);
+                lambda?.Invoke(__value7);
             }
-            else if (SubAgent is { } __value8)
+            else if (Client is { } __value8)
             {
-                subAgent?.Invoke(__value8);
+                client?.Invoke(__value8);
             }
-            else if (ArtifactRead is { } __value9)
+            else if (SubAgent is { } __value9)
             {
-                artifactRead?.Invoke(__value9);
+                subAgent?.Invoke(__value9);
             }
-            else if (ArtifactGrep is { } __value10)
+            else if (ArtifactRead is { } __value10)
             {
-                artifactGrep?.Invoke(__value10);
+                artifactRead?.Invoke(__value10);
             }
-            else if (ImageRead is { } __value11)
+            else if (ArtifactGrep is { } __value11)
             {
-                imageRead?.Invoke(__value11);
+                artifactGrep?.Invoke(__value11);
             }
-            else if (DocumentConversion is { } __value12)
+            else if (ImageRead is { } __value12)
             {
-                documentConversion?.Invoke(__value12);
+                imageRead?.Invoke(__value12);
             }
-            else if (GetDocumentText is { } __value13)
+            else if (DocumentConversion is { } __value13)
             {
-                getDocumentText?.Invoke(__value13);
+                documentConversion?.Invoke(__value13);
+            }
+            else if (GetDocumentText is { } __value14)
+            {
+                getDocumentText?.Invoke(__value14);
             }
         }
 
@@ -1225,6 +1306,8 @@ namespace Vectara
                 typeof(global::Vectara.McpToolConfiguration),
                 CorporaSearch,
                 typeof(global::Vectara.CorporaSearchToolConfiguration),
+                SimulatorAction,
+                typeof(global::Vectara.SimulatorActionToolConfiguration),
                 WebSearch,
                 typeof(global::Vectara.WebSearchToolConfiguration),
                 WebGet,
@@ -1265,6 +1348,7 @@ namespace Vectara
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.DynamicVectaraToolConfiguration?>.Default.Equals(DynamicVectara, other.DynamicVectara) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.McpToolConfiguration?>.Default.Equals(Mcp, other.Mcp) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.CorporaSearchToolConfiguration?>.Default.Equals(CorporaSearch, other.CorporaSearch) &&
+                global::System.Collections.Generic.EqualityComparer<global::Vectara.SimulatorActionToolConfiguration?>.Default.Equals(SimulatorAction, other.SimulatorAction) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.WebSearchToolConfiguration?>.Default.Equals(WebSearch, other.WebSearch) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.WebGetToolConfiguration?>.Default.Equals(WebGet, other.WebGet) &&
                 global::System.Collections.Generic.EqualityComparer<global::Vectara.LambdaToolConfiguration?>.Default.Equals(Lambda, other.Lambda) &&

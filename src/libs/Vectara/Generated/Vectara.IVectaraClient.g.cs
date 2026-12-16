@@ -162,6 +162,16 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        public EvaluationRunsClient EvaluationRuns { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public EvaluationsClient Evaluations { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
         public FactualConsistencyClient FactualConsistency { get; }
 
         /// <summary>
@@ -233,6 +243,16 @@ namespace Vectara
         ///
         /// </summary>
         public RerankersClient Rerankers { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public ScenariosClient Scenarios { get; }
+
+        /// <summary>
+        ///
+        /// </summary>
+        public SimulationsClient Simulations { get; }
 
         /// <summary>
         ///
