@@ -55,6 +55,10 @@ namespace Vectara
         /// <summary>
         ///
         /// </summary>
+        SimulatorAction,
+        /// <summary>
+        ///
+        /// </summary>
         SubAgent,
         /// <summary>
         ///
@@ -89,6 +93,7 @@ namespace Vectara
                 AgentToolConfigurationDiscriminatorType.Lambda => "lambda",
                 AgentToolConfigurationDiscriminatorType.Mcp => "mcp",
                 AgentToolConfigurationDiscriminatorType.Reference => "reference",
+                AgentToolConfigurationDiscriminatorType.SimulatorAction => "simulator_action",
                 AgentToolConfigurationDiscriminatorType.SubAgent => "sub_agent",
                 AgentToolConfigurationDiscriminatorType.WebGet => "web_get",
                 AgentToolConfigurationDiscriminatorType.WebSearch => "web_search",
@@ -113,6 +118,7 @@ namespace Vectara
                 "lambda" => AgentToolConfigurationDiscriminatorType.Lambda,
                 "mcp" => AgentToolConfigurationDiscriminatorType.Mcp,
                 "reference" => AgentToolConfigurationDiscriminatorType.Reference,
+                "simulator_action" => AgentToolConfigurationDiscriminatorType.SimulatorAction,
                 "sub_agent" => AgentToolConfigurationDiscriminatorType.SubAgent,
                 "web_get" => AgentToolConfigurationDiscriminatorType.WebGet,
                 "web_search" => AgentToolConfigurationDiscriminatorType.WebSearch,

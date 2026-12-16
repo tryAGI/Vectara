@@ -5,7 +5,7 @@ namespace Vectara
 {
     /// <summary>
     /// A customer identity provider whose signed tokens the platform accepts as end-user credentials.<br/>
-    /// The registration is a trust anchor: the issuer URL and the JWKS the platform verifies signatures against.<br/>
+    /// The registration is a trust anchor: the issuer URL, the audience its tokens are issued to, and the JWKS the platform verifies signatures against.<br/>
     /// What a verified token grants is declared on the widget connector that references this registration by id.
     /// </summary>
     public sealed partial class TrustedTokenIssuer
@@ -45,6 +45,15 @@ namespace Vectara
         [global::System.Text.Json.Serialization.JsonPropertyName("issuer")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required string Issuer { get; set; }
+
+        /// <summary>
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Absent when no audience is registered. Set it with `replaceTrustedTokenIssuer` (`PUT /v2/trusted_token_issuers/{trusted_token_issuer_id}`).<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </summary>
+        /// <example>0oa1b2c3d4e5f6g7h8i9</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("audience")]
+        public string? Audience { get; set; }
 
         /// <summary>
         /// The HTTPS URL of the issuer's JSON Web Key Set.<br/>
@@ -180,6 +189,11 @@ namespace Vectara
         /// A detailed description of what this trust registration is for.<br/>
         /// Example: Lets Acme portal users chat with the support agent.
         /// </param>
+        /// <param name="audience">
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Absent when no audience is registered. Set it with `replaceTrustedTokenIssuer` (`PUT /v2/trusted_token_issuers/{trusted_token_issuer_id}`).<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </param>
         /// <param name="lastJwksFetchAt">
         /// Timestamp of the most recent successful fetch of the issuer's JWKS. Absent until the first successful fetch.<br/>
         /// Example: 2026-08-12T10:30:00Z
@@ -208,6 +222,7 @@ namespace Vectara
             global::System.Collections.Generic.IList<string> claims,
             global::System.DateTime createdAt,
             string? description,
+            string? audience,
             global::System.DateTime? lastJwksFetchAt,
             int? jwksKeyCount,
             string? jwksFetchError,
@@ -217,6 +232,7 @@ namespace Vectara
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Description = description;
             this.Issuer = issuer ?? throw new global::System.ArgumentNullException(nameof(issuer));
+            this.Audience = audience;
             this.JwksUri = jwksUri ?? throw new global::System.ArgumentNullException(nameof(jwksUri));
             this.Enabled = enabled;
             this.Claims = claims ?? throw new global::System.ArgumentNullException(nameof(claims));

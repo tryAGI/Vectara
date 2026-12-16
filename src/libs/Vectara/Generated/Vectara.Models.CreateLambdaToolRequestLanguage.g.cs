@@ -4,7 +4,7 @@
 namespace Vectara
 {
     /// <summary>
-    /// The programming language. Currently only 'python' (Python 3.12) is supported.<br/>
+    /// The programming language.<br/>
     /// Default Value: python<br/>
     /// Example: python
     /// </summary>

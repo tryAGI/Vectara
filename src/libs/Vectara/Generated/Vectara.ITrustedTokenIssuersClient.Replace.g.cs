@@ -72,6 +72,10 @@ namespace Vectara
         /// A detailed description of what this trust registration is for.<br/>
         /// Example: Lets Acme portal users chat with the support agent.
         /// </param>
+        /// <param name="audience">
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </param>
         /// <param name="jwksUri">
         /// The HTTPS URL of the issuer's JSON Web Key Set.<br/>
         /// Example: https://acme.okta.com/oauth2/default/v1/keys
@@ -93,6 +97,7 @@ namespace Vectara
         global::System.Threading.Tasks.Task<global::Vectara.TrustedTokenIssuer> ReplaceAsync(
             string trustedTokenIssuerId,
             string name,
+            string audience,
             string jwksUri,
             int? requestTimeout = default,
             int? requestTimeoutMillis = default,

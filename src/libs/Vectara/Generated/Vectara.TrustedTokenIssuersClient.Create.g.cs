@@ -613,6 +613,10 @@ namespace Vectara
         /// A customer may register an issuer once; a duplicate registration returns `409`.<br/>
         /// Example: https://acme.okta.com/oauth2/default
         /// </param>
+        /// <param name="audience">
+        /// The value the identity provider's tokens carry in the `aud` claim, such as the OAuth client id or API identifier the tokens are issued to.<br/>
+        /// Example: 0oa1b2c3d4e5f6g7h8i9
+        /// </param>
         /// <param name="jwksUri">
         /// The HTTPS URL of the issuer's JSON Web Key Set.<br/>
         /// Example: https://acme.okta.com/oauth2/default/v1/keys
@@ -634,6 +638,7 @@ namespace Vectara
         public async global::System.Threading.Tasks.Task<global::Vectara.TrustedTokenIssuer> CreateAsync(
             string name,
             string issuer,
+            string audience,
             string jwksUri,
             int? requestTimeout = default,
             int? requestTimeoutMillis = default,
@@ -648,6 +653,7 @@ namespace Vectara
                 Name = name,
                 Description = description,
                 Issuer = issuer,
+                Audience = audience,
                 JwksUri = jwksUri,
                 Enabled = enabled,
                 Claims = claims,

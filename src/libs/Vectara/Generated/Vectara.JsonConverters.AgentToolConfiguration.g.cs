@@ -49,6 +49,13 @@ namespace Vectara.JsonConverters
                                throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vectara.CorporaSearchToolConfiguration)}");
                 corporaSearch = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
             }
+            global::Vectara.SimulatorActionToolConfiguration? simulatorAction = default;
+            if (discriminator?.Type == global::Vectara.AgentToolConfigurationDiscriminatorType.SimulatorAction)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.SimulatorActionToolConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.SimulatorActionToolConfiguration> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {nameof(global::Vectara.SimulatorActionToolConfiguration)}");
+                simulatorAction = global::System.Text.Json.JsonSerializer.Deserialize(ref reader, typeInfo);
+            }
             global::Vectara.WebSearchToolConfiguration? webSearch = default;
             if (discriminator?.Type == global::Vectara.AgentToolConfigurationDiscriminatorType.WebSearch)
             {
@@ -130,6 +137,8 @@ namespace Vectara.JsonConverters
 
                 corporaSearch,
 
+                simulatorAction,
+
                 webSearch,
 
                 webGet,
@@ -186,6 +195,12 @@ namespace Vectara.JsonConverters
                 var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.CorporaSearchToolConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.CorporaSearchToolConfiguration> ??
                                throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vectara.CorporaSearchToolConfiguration).Name}");
                 global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickCorporaSearch(), typeInfo);
+            }
+            else if (value.IsSimulatorAction)
+            {
+                var typeInfo = typeInfoResolver.GetTypeInfo(typeof(global::Vectara.SimulatorActionToolConfiguration), options) as global::System.Text.Json.Serialization.Metadata.JsonTypeInfo<global::Vectara.SimulatorActionToolConfiguration> ??
+                               throw new global::System.InvalidOperationException($"Cannot get type info for {typeof(global::Vectara.SimulatorActionToolConfiguration).Name}");
+                global::System.Text.Json.JsonSerializer.Serialize(writer, value.PickSimulatorAction(), typeInfo);
             }
             else if (value.IsWebSearch)
             {

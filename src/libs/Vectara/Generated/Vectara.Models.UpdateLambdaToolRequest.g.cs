@@ -47,6 +47,9 @@ namespace Vectara
         /// <summary>
         /// Updated code for the lambda function. Use function parameter type annotations for automatic schema discovery.<br/>
         /// Object parameters must use `TypedDict`; validation rejects bare `dict` and `Dict[K, V]` parameters.<br/>
+        /// The code is validated against the platform's Python environment before it is stored. Code that fails validation, including code that imports a<br/>
+        /// package the environment does not provide, is rejected with `400`, and the stored code is left unchanged. The response's `field_errors` names the error under `body.code`.<br/>
+        /// If validation is temporarily unavailable, the request fails with `503`, the tool is left unchanged, and the request can be retried later.<br/>
         /// See the `code` field on `CreateLambdaToolRequest` for full details and examples.<br/>
         /// Example: def process(value: float) -&gt; dict:<br/>
         ///     return {"result": value * 2}
@@ -102,6 +105,9 @@ namespace Vectara
         /// <param name="code">
         /// Updated code for the lambda function. Use function parameter type annotations for automatic schema discovery.<br/>
         /// Object parameters must use `TypedDict`; validation rejects bare `dict` and `Dict[K, V]` parameters.<br/>
+        /// The code is validated against the platform's Python environment before it is stored. Code that fails validation, including code that imports a<br/>
+        /// package the environment does not provide, is rejected with `400`, and the stored code is left unchanged. The response's `field_errors` names the error under `body.code`.<br/>
+        /// If validation is temporarily unavailable, the request fails with `503`, the tool is left unchanged, and the request can be retried later.<br/>
         /// See the `code` field on `CreateLambdaToolRequest` for full details and examples.<br/>
         /// Example: def process(value: float) -&gt; dict:<br/>
         ///     return {"result": value * 2}

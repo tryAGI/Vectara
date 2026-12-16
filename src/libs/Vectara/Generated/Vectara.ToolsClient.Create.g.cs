@@ -410,7 +410,7 @@ namespace Vectara
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The request is malformed or contains an invalid configuration.
+                            // The request is malformed or contains an invalid configuration, or a lambda's `code` fails validation, including an import of a package the environment does not provide.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;

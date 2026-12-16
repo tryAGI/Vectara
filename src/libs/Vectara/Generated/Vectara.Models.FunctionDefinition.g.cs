@@ -6,11 +6,12 @@ namespace Vectara
     /// <summary>
     /// Definition of a function to be executed as a tool in a sandboxed environment.<br/>
     /// **Python Environment:**<br/>
-    /// - Python version: 3.12<br/>
-    /// - Execution: isolated, with no network access<br/>
-    /// - **Preinstalled packages**: the standard library plus data and document packages including `numpy`, `pandas`, `python-calamine`, `openpyxl`, `xlrd`, `xlsxwriter`, `python-pptx`, and `python-docx`. Import `python-calamine` as `python_calamine`, `python-pptx` as `pptx`, and `python-docx` as `docx`.<br/>
+    /// - Python version: 3.12 or later, chosen by the platform<br/>
+    /// - Execution: isolated, with no network access; starting threads or processes is not supported and may fail<br/>
+    /// - **Preinstalled packages**: the standard library plus `numpy`, `pandas`, `openpyxl`, `xlrd`, `xlsxwriter`, `python-docx`, `python-pptx`, `lxml`, and `pillow`. Import `python-docx` as `docx`, `python-pptx` as `pptx`, and `pillow` as `PIL`.<br/>
     /// - Memory: fixed by the execution environment and not configurable per function<br/>
-    /// - Execution timeout: 30 seconds (configurable up to 300 seconds)<br/>
+    /// - Validation: code is validated when the tool is created and whenever its code is updated; stored code that is not updated keeps running, unchanged, in the environment it was stored for, including code stored with `function_definition.validation_status` `pending`<br/>
+    /// - Execution timeout: 30 seconds (configurable up to 21600 seconds)<br/>
     /// - File system access: a writable temporary workspace, discarded after each execution<br/>
     /// - No custom package installation supported<br/>
     /// **Type Annotations:**<br/>
@@ -25,7 +26,7 @@ namespace Vectara
     public sealed partial class FunctionDefinition
     {
         /// <summary>
-        /// The programming language of the function. Currently only Python 3.12 is supported.<br/>
+        /// The programming language of the function.<br/>
         /// Example: python
         /// </summary>
         /// <example>python</example>
@@ -101,7 +102,7 @@ namespace Vectara
         ///     }
         /// </param>
         /// <param name="language">
-        /// The programming language of the function. Currently only Python 3.12 is supported.<br/>
+        /// The programming language of the function.<br/>
         /// Example: python
         /// </param>
         /// <param name="validationStatus">

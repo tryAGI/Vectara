@@ -14,7 +14,7 @@ namespace Vectara
     public sealed partial class TestLambdaToolRequest
     {
         /// <summary>
-        /// The programming language. Currently only 'python' (Python 3.12) is supported.<br/>
+        /// The programming language.<br/>
         /// Default Value: python<br/>
         /// Example: python
         /// </summary>
@@ -24,7 +24,7 @@ namespace Vectara
         public global::Vectara.TestLambdaToolRequestLanguage? Language { get; set; }
 
         /// <summary>
-        /// The Python 3.12 code for the function. Must define a `process()` entry point.<br/>
+        /// The Python code for the function. Must define a `process()` entry point.<br/>
         /// Object parameters must use `TypedDict`; validation rejects bare `dict` and `Dict[K, V]` parameters.<br/>
         /// See the `code` field on `CreateLambdaToolRequest` for full details and examples.<br/>
         /// Example: def process(order_count: int, total_revenue: float) -&gt; dict:<br/>
@@ -95,7 +95,7 @@ namespace Vectara
         /// Initializes a new instance of the <see cref="TestLambdaToolRequest" /> class.
         /// </summary>
         /// <param name="code">
-        /// The Python 3.12 code for the function. Must define a `process()` entry point.<br/>
+        /// The Python code for the function. Must define a `process()` entry point.<br/>
         /// Object parameters must use `TypedDict`; validation rejects bare `dict` and `Dict[K, V]` parameters.<br/>
         /// See the `code` field on `CreateLambdaToolRequest` for full details and examples.<br/>
         /// Example: def process(order_count: int, total_revenue: float) -&gt; dict:<br/>
@@ -107,7 +107,7 @@ namespace Vectara
         /// Example: {"order_count":10,"total_revenue":500}
         /// </param>
         /// <param name="language">
-        /// The programming language. Currently only 'python' (Python 3.12) is supported.<br/>
+        /// The programming language.<br/>
         /// Default Value: python<br/>
         /// Example: python
         /// </param>

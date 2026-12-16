@@ -409,6 +409,8 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentCorporaSearchQueryConfiguration))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CorporaSearchToolConfiguration), TypeInfoPropertyName = "CorporaSearchToolConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CorporaSearchToolConfigurationVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulatorActionToolConfiguration), TypeInfoPropertyName = "SimulatorActionToolConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulatorActionToolConfigurationVariant2))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebSearchToolParameters))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebSearchToolParametersProvider), TypeInfoPropertyName = "WebSearchToolParametersProvider2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebSearchToolConfiguration), TypeInfoPropertyName = "WebSearchToolConfiguration2")]
@@ -515,8 +517,6 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolResponseExecutionValidationResults))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestToolHeartbeatEvent))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolResultEvent))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolStreamedResponse), TypeInfoPropertyName = "TestLambdaToolStreamedResponse2")]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolStreamedResponseDiscriminator))]
     internal sealed partial class SourceGenerationContextChunk0 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -527,6 +527,8 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolStreamedResponse), TypeInfoPropertyName = "TestLambdaToolStreamedResponse2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolStreamedResponseDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.TestLambdaToolStreamedResponseDiscriminatorType), TypeInfoPropertyName = "TestLambdaToolStreamedResponseDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateMcpToolRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateLambdaToolRequest))]
@@ -1025,8 +1027,6 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineTriggerDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineTriggerDiscriminatorType), TypeInfoPropertyName = "PipelineTriggerDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ConditionVerification))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentVerification))]
-    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineVerification), TypeInfoPropertyName = "PipelineVerification2")]
     internal sealed partial class SourceGenerationContextChunk1 : global::System.Text.Json.Serialization.JsonSerializerContext
     {
     }
@@ -1037,6 +1037,8 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
         DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
     )]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentVerification))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineVerification), TypeInfoPropertyName = "PipelineVerification2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineVerificationDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.PipelineVerificationDiscriminatorType), TypeInfoPropertyName = "PipelineVerificationDiscriminatorType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTransformConfiguration))]
@@ -1137,6 +1139,46 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricSeries), TypeInfoPropertyName = "MetricSeries2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricSeriesDiscriminator))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricSeriesDiscriminatorType), TypeInfoPropertyName = "MetricSeriesDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioDeterministicCondition))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSemanticCondition))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioCondition), TypeInfoPropertyName = "ScenarioCondition2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioConditionDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioConditionDiscriminatorType), TypeInfoPropertyName = "ScenarioConditionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNextBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioGoto), TypeInfoPropertyName = "ScenarioGoto2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioGotoVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioStop), TypeInfoPropertyName = "ScenarioStop2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioStopVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNext), TypeInfoPropertyName = "ScenarioNext2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNextDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNextDiscriminatorType), TypeInfoPropertyName = "ScenarioNextDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInputBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.ScenarioNext>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioExactInput), TypeInfoPropertyName = "ScenarioExactInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioExactInputVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSimulatedInput), TypeInfoPropertyName = "ScenarioSimulatedInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSimulatedInputVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInput), TypeInfoPropertyName = "ScenarioInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInputDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInputDiscriminatorType), TypeInfoPropertyName = "ScenarioInputDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Scenario))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.ScenarioInput>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListScenariosResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Scenario>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateScenarioRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateScenarioRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationStatus), TypeInfoPropertyName = "SimulationStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationPathVia), TypeInfoPropertyName = "SimulationPathVia2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationPathStep))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationFailure))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationFailureCode), TypeInfoPropertyName = "SimulationFailureCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Simulation))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.SimulationPathStep>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListSimulationsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Simulation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationAgentConfig))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateSimulationRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CancelSimulationRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTrace))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceStatus), TypeInfoPropertyName = "AgentTraceStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListAgentTracesResponse))]
@@ -1187,6 +1229,97 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.GlossaryEntry>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpsertGlossaryEntriesRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DeleteGlossaryEntriesRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioKeysSelection))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioMetadataSelection))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSelection), TypeInfoPropertyName = "ScenarioSelection2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSelectionDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSelectionDiscriminatorType), TypeInfoPropertyName = "ScenarioSelectionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.KeysFilter))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetadataFilter))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DateFilter))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionFilter), TypeInfoPropertyName = "SessionFilter2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionFilterDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionFilterDiscriminatorType), TypeInfoPropertyName = "SessionFilterDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulateSettings))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluatorBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.BinaryOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.NumberRange))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.NumberOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Label))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.LabelSelector))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.LabelsOutput))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Label>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Output), TypeInfoPropertyName = "Output2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.OutputDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.OutputDiscriminatorType), TypeInfoPropertyName = "OutputDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentCriterion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentEvaluator), TypeInfoPropertyName = "AgentEvaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentEvaluatorVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.AgentCriterion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UserFnCriterion))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UserFnEvaluator), TypeInfoPropertyName = "UserFnEvaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UserFnEvaluatorVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.UserFnCriterion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evaluator), TypeInfoPropertyName = "Evaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluatorDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluatorDiscriminatorType), TypeInfoPropertyName = "EvaluatorDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AspectMember))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationAspect))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.AspectMember>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationReference))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunLimits))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationBase))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Evaluator>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationAspect>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationReference>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evaluation), TypeInfoPropertyName = "Evaluation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListEvaluationsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Evaluation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateEvaluationRequest), TypeInfoPropertyName = "CreateEvaluationRequest2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateEvaluationRequestVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateEvaluationRequest), TypeInfoPropertyName = "UpdateEvaluationRequest2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateEvaluationRequestVariant2))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunStatus), TypeInfoPropertyName = "EvaluationRunStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunEndReason))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunEndReasonCode), TypeInfoPropertyName = "EvaluationRunEndReasonCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunAgent))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunAgents))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.EvaluationRunAgent>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunPlanCounts))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunPlanEvaluator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.EvaluationRunPlanCounts>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunMissingExpected))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunPlan))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.EvaluationRunPlanEvaluator>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationRunMissingExpected>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunProgress))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunUsage))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRun))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, int>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListEvaluationRunsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationRun>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateEvaluationRunRequest))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunResultState), TypeInfoPropertyName = "EvaluationRunResultState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunFailure))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunFailureCode), TypeInfoPropertyName = "EvaluationRunFailureCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CriterionResultStatus), TypeInfoPropertyName = "CriterionResultStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EventEvidence))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evidence), TypeInfoPropertyName = "Evidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvidenceDiscriminator))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvidenceDiscriminatorType), TypeInfoPropertyName = "EvidenceDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CriterionResult))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.Evidence>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluatorResult))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.CriterionResult>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunNotAsked))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunNotAskedReason), TypeInfoPropertyName = "EvaluationRunNotAskedReason2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationPoint))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunResult))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Vectara.EvaluatorResult>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationRunNotAsked>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListEvaluationRunResultsResponse))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.EvaluationRunResult>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.GetOAuthTokenRequest))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateCorpusDocumentWaitFor), TypeInfoPropertyName = "CreateCorpusDocumentWaitFor2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Vectara.JobState>))]
@@ -1318,6 +1451,7 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.McpToolConfiguration?), TypeInfoPropertyName = "NullableMcpToolConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.OneOf<string, global::Vectara.EagerReference>?), TypeInfoPropertyName = "NullableOneOfStringEagerReference2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CorporaSearchToolConfiguration?), TypeInfoPropertyName = "NullableCorporaSearchToolConfiguration2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulatorActionToolConfiguration?), TypeInfoPropertyName = "NullableSimulatorActionToolConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebSearchToolParametersProvider?), TypeInfoPropertyName = "NullableWebSearchToolParametersProvider2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebSearchToolConfiguration?), TypeInfoPropertyName = "NullableWebSearchToolConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.WebGetHeaderValue?), TypeInfoPropertyName = "NullableWebGetHeaderValue2")]
@@ -1407,6 +1541,16 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ThinkingEvent?), TypeInfoPropertyName = "NullableThinkingEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentOutputEvent?), TypeInfoPropertyName = "NullableAgentOutputEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.StructuredOutputEvent?), TypeInfoPropertyName = "NullableStructuredOutputEvent2")]
+    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
+    {
+    }
+
+    /// <summary>
+    ///
+    /// </summary>
+    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
+        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
+    )]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ContextLimitExceededEvent?), TypeInfoPropertyName = "NullableContextLimitExceededEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.StepTransitionLimitExceededEvent?), TypeInfoPropertyName = "NullableStepTransitionLimitExceededEvent2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionInterruptedEvent?), TypeInfoPropertyName = "NullableSessionInterruptedEvent2")]
@@ -1541,16 +1685,6 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateScimSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateScimSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateDoceboSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateDoceboSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateGoogleSitesSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateGoogleSitesSourceConfiguration2")]
-    internal sealed partial class SourceGenerationContextChunk2 : global::System.Text.Json.Serialization.JsonSerializerContext
-    {
-    }
-
-    /// <summary>
-    ///
-    /// </summary>
-    [global::System.Text.Json.Serialization.JsonSourceGenerationOptions(
-        DefaultIgnoreCondition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull
-    )]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateWebSourceConfiguration?), TypeInfoPropertyName = "NullableUpdateWebSourceConfiguration2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdatePipelineSource?), TypeInfoPropertyName = "NullableUpdatePipelineSource2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdatePipelineSourceDiscriminatorType?), TypeInfoPropertyName = "NullableUpdatePipelineSourceDiscriminatorType2")]
@@ -1581,6 +1715,19 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.DistributionMetricSeries?), TypeInfoPropertyName = "NullableDistributionMetricSeries2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricSeries?), TypeInfoPropertyName = "NullableMetricSeries2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.MetricSeriesDiscriminatorType?), TypeInfoPropertyName = "NullableMetricSeriesDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioCondition?), TypeInfoPropertyName = "NullableScenarioCondition2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioConditionDiscriminatorType?), TypeInfoPropertyName = "NullableScenarioConditionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioGoto?), TypeInfoPropertyName = "NullableScenarioGoto2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioStop?), TypeInfoPropertyName = "NullableScenarioStop2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNext?), TypeInfoPropertyName = "NullableScenarioNext2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioNextDiscriminatorType?), TypeInfoPropertyName = "NullableScenarioNextDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioExactInput?), TypeInfoPropertyName = "NullableScenarioExactInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSimulatedInput?), TypeInfoPropertyName = "NullableScenarioSimulatedInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInput?), TypeInfoPropertyName = "NullableScenarioInput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioInputDiscriminatorType?), TypeInfoPropertyName = "NullableScenarioInputDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationStatus?), TypeInfoPropertyName = "NullableSimulationStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationPathVia?), TypeInfoPropertyName = "NullableSimulationPathVia2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SimulationFailureCode?), TypeInfoPropertyName = "NullableSimulationFailureCode2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceStatus?), TypeInfoPropertyName = "NullableAgentTraceStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceSpanStatus?), TypeInfoPropertyName = "NullableAgentTraceSpanStatus2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.InvokeAgentSpanAttributesOutputType?), TypeInfoPropertyName = "NullableInvokeAgentSpanAttributesOutputType2")]
@@ -1594,6 +1741,27 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CompactionTraceSpan?), TypeInfoPropertyName = "NullableCompactionTraceSpan2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceSpan?), TypeInfoPropertyName = "NullableAgentTraceSpan2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentTraceSpanDiscriminatorOperation?), TypeInfoPropertyName = "NullableAgentTraceSpanDiscriminatorOperation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSelection?), TypeInfoPropertyName = "NullableScenarioSelection2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ScenarioSelectionDiscriminatorType?), TypeInfoPropertyName = "NullableScenarioSelectionDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionFilter?), TypeInfoPropertyName = "NullableSessionFilter2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.SessionFilterDiscriminatorType?), TypeInfoPropertyName = "NullableSessionFilterDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Output?), TypeInfoPropertyName = "NullableOutput2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.OutputDiscriminatorType?), TypeInfoPropertyName = "NullableOutputDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.AgentEvaluator?), TypeInfoPropertyName = "NullableAgentEvaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UserFnEvaluator?), TypeInfoPropertyName = "NullableUserFnEvaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evaluator?), TypeInfoPropertyName = "NullableEvaluator2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluatorDiscriminatorType?), TypeInfoPropertyName = "NullableEvaluatorDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evaluation?), TypeInfoPropertyName = "NullableEvaluation2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateEvaluationRequest?), TypeInfoPropertyName = "NullableCreateEvaluationRequest2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.UpdateEvaluationRequest?), TypeInfoPropertyName = "NullableUpdateEvaluationRequest2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunStatus?), TypeInfoPropertyName = "NullableEvaluationRunStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunEndReasonCode?), TypeInfoPropertyName = "NullableEvaluationRunEndReasonCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunResultState?), TypeInfoPropertyName = "NullableEvaluationRunResultState2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunFailureCode?), TypeInfoPropertyName = "NullableEvaluationRunFailureCode2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CriterionResultStatus?), TypeInfoPropertyName = "NullableCriterionResultStatus2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.Evidence?), TypeInfoPropertyName = "NullableEvidence2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvidenceDiscriminatorType?), TypeInfoPropertyName = "NullableEvidenceDiscriminatorType2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.EvaluationRunNotAskedReason?), TypeInfoPropertyName = "NullableEvaluationRunNotAskedReason2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.CreateCorpusDocumentWaitFor?), TypeInfoPropertyName = "NullableCreateCorpusDocumentWaitFor2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListToolServersType?), TypeInfoPropertyName = "NullableListToolServersType2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Vectara.ListToolsType?), TypeInfoPropertyName = "NullableListToolsType2")]
@@ -1722,11 +1890,28 @@ namespace Vectara
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.PercentilesMetricPoint>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.HistogramBin>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.DistributionMetricPoint>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.ScenarioNext>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Scenario>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.SimulationPathStep>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Simulation>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.AgentTrace>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.AgentTraceInputFile>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.AgentTraceSpan>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Glossary>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.GlossaryEntry>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Label>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.AgentCriterion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.UserFnCriterion>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.AspectMember>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Evaluator>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationAspect>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationReference>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Evaluation>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationRunMissingExpected>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationRun>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.Evidence>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationRunNotAsked>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.EvaluationRunResult>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.JobState>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.List<global::Vectara.PipelineRunEventType>))]
     internal sealed partial class SourceGenerationContextChunk3 : global::System.Text.Json.Serialization.JsonSerializerContext
@@ -1807,6 +1992,7 @@ namespace Vectara
             options.Converters.Add(new global::Vectara.JsonConverters.DynamicVectaraToolConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.McpToolConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.CorporaSearchToolConfigurationJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.SimulatorActionToolConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.WebSearchToolConfigurationJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.WebGetHeaderValueJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.WebGetAuthJsonConverter());
@@ -1958,6 +2144,13 @@ namespace Vectara
             options.Converters.Add(new global::Vectara.JsonConverters.PercentilesMetricSeriesJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.DistributionMetricSeriesJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.MetricSeriesJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioConditionJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioGotoJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioStopJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioNextJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioExactInputJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioSimulatedInputJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioInputJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.InvokeAgentTraceSpanJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.ChatTraceSpanJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.ExecuteToolTraceSpanJsonConverter());
@@ -1967,6 +2160,16 @@ namespace Vectara
             options.Converters.Add(new global::Vectara.JsonConverters.ImageReadTraceSpanJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.CompactionTraceSpanJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.AgentTraceSpanJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.ScenarioSelectionJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.SessionFilterJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.OutputJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.AgentEvaluatorJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.UserFnEvaluatorJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.EvaluatorJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.EvaluationJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.CreateEvaluationRequestJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.UpdateEvaluationRequestJsonConverter());
+            options.Converters.Add(new global::Vectara.JsonConverters.EvidenceJsonConverter());
             options.Converters.Add(new global::Vectara.JsonConverters.AllOfJsonConverter<global::Vectara.SearchCorpus, global::Vectara.SearchParameters>());
             options.Converters.Add(new global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>());
             options.Converters.Add(new global::Vectara.JsonConverters.OneOfJsonConverter<string, global::Vectara.EagerReference>());
@@ -2631,6 +2834,30 @@ namespace Vectara
 
                     || typeToConvert == typeof(global::Vectara.MetricSeriesDiscriminatorType?)
 
+                    || typeToConvert == typeof(global::Vectara.ScenarioConditionDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioConditionDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioNextDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioNextDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioInputDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioInputDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationStatus)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationStatus?)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationPathVia)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationPathVia?)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationFailureCode)
+
+                    || typeToConvert == typeof(global::Vectara.SimulationFailureCode?)
+
                     || typeToConvert == typeof(global::Vectara.AgentTraceStatus)
 
                     || typeToConvert == typeof(global::Vectara.AgentTraceStatus?)
@@ -2646,6 +2873,50 @@ namespace Vectara
                     || typeToConvert == typeof(global::Vectara.AgentTraceSpanDiscriminatorOperation)
 
                     || typeToConvert == typeof(global::Vectara.AgentTraceSpanDiscriminatorOperation?)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioSelectionDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.ScenarioSelectionDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.SessionFilterDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.SessionFilterDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.OutputDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.OutputDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluatorDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluatorDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunStatus)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunStatus?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunEndReasonCode)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunEndReasonCode?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunResultState)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunResultState?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunFailureCode)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunFailureCode?)
+
+                    || typeToConvert == typeof(global::Vectara.CriterionResultStatus)
+
+                    || typeToConvert == typeof(global::Vectara.CriterionResultStatus?)
+
+                    || typeToConvert == typeof(global::Vectara.EvidenceDiscriminatorType)
+
+                    || typeToConvert == typeof(global::Vectara.EvidenceDiscriminatorType?)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunNotAskedReason)
+
+                    || typeToConvert == typeof(global::Vectara.EvaluationRunNotAskedReason?)
 
                     || typeToConvert == typeof(global::Vectara.CreateCorpusDocumentWaitFor)
 
@@ -4252,6 +4523,66 @@ namespace Vectara
                     return new global::Vectara.JsonConverters.MetricSeriesDiscriminatorTypeNullableJsonConverter();
                 }
 
+                if (typeToConvert == typeof(global::Vectara.ScenarioConditionDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioConditionDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioConditionDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioConditionDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioNextDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioNextDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioNextDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioNextDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioInputDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioInputDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioInputDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioInputDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationStatus))
+                {
+                    return new global::Vectara.JsonConverters.SimulationStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationStatus?))
+                {
+                    return new global::Vectara.JsonConverters.SimulationStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationPathVia))
+                {
+                    return new global::Vectara.JsonConverters.SimulationPathViaJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationPathVia?))
+                {
+                    return new global::Vectara.JsonConverters.SimulationPathViaNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationFailureCode))
+                {
+                    return new global::Vectara.JsonConverters.SimulationFailureCodeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SimulationFailureCode?))
+                {
+                    return new global::Vectara.JsonConverters.SimulationFailureCodeNullableJsonConverter();
+                }
+
                 if (typeToConvert == typeof(global::Vectara.AgentTraceStatus))
                 {
                     return new global::Vectara.JsonConverters.AgentTraceStatusJsonConverter();
@@ -4290,6 +4621,116 @@ namespace Vectara
                 if (typeToConvert == typeof(global::Vectara.AgentTraceSpanDiscriminatorOperation?))
                 {
                     return new global::Vectara.JsonConverters.AgentTraceSpanDiscriminatorOperationNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioSelectionDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioSelectionDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.ScenarioSelectionDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.ScenarioSelectionDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SessionFilterDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.SessionFilterDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.SessionFilterDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.SessionFilterDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.OutputDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.OutputDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.OutputDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.OutputDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluatorDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.EvaluatorDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluatorDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluatorDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunStatus))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunStatus?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunEndReasonCode))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunEndReasonCodeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunEndReasonCode?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunEndReasonCodeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunResultState))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunResultStateJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunResultState?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunResultStateNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunFailureCode))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunFailureCodeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunFailureCode?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunFailureCodeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.CriterionResultStatus))
+                {
+                    return new global::Vectara.JsonConverters.CriterionResultStatusJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.CriterionResultStatus?))
+                {
+                    return new global::Vectara.JsonConverters.CriterionResultStatusNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvidenceDiscriminatorType))
+                {
+                    return new global::Vectara.JsonConverters.EvidenceDiscriminatorTypeJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvidenceDiscriminatorType?))
+                {
+                    return new global::Vectara.JsonConverters.EvidenceDiscriminatorTypeNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunNotAskedReason))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunNotAskedReasonJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Vectara.EvaluationRunNotAskedReason?))
+                {
+                    return new global::Vectara.JsonConverters.EvaluationRunNotAskedReasonNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Vectara.CreateCorpusDocumentWaitFor))
