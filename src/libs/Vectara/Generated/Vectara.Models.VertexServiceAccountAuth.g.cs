@@ -29,7 +29,7 @@ namespace Vectara
         public required string KeyJson { get; set; }
 
         /// <summary>
-        /// GCP project ID<br/>
+        /// GCP project ID or project number<br/>
         /// Example: my-project-id
         /// </summary>
         /// <example>my-project-id</example>
@@ -65,7 +65,7 @@ namespace Vectara
         /// Example: {"type":"service_account","project_id":"my-project",...}
         /// </param>
         /// <param name="project">
-        /// GCP project ID<br/>
+        /// GCP project ID or project number<br/>
         /// Example: my-project-id
         /// </param>
         /// <param name="region">

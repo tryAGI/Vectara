@@ -10004,7 +10004,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/BadRequestError'
         '403':
-          description: Permissions do not allow creating sessions for this agent.
+          description: The agent is disabled, or permissions do not allow creating
+            sessions for this agent.
           content:
             application/json:
               schema:
@@ -10443,6 +10444,8 @@ paths:
                 $ref: '#/components/schemas/BadRequestError'
         '403':
           description: Permissions do not allow creating input events in this session.
+            Also returned when the agent is disabled and the input is not of type
+            `interrupt`, `notice` or `handover`.
           content:
             application/json:
               schema:
@@ -11198,8 +11201,11 @@ paths:
       description: Returns the raw bytes of an artifact. Unlike `getSessionArtifact`,
         which returns a JSON wrapper with base64-encoded data, this endpoint returns
         the file content as the response body. The response uses the artifact's own
-        `Content-Type`. Use this endpoint to dereference an artifact URL as a binary
-        download, for example with A2A `FilePart.fileWithUri`.
+        `Content-Type`, with `X-Content-Type-Options` set to `nosniff` and, except
+        for PDFs, a sandboxing `Content-Security-Policy`. HTML, SVG, XML and JavaScript
+        artifacts are sent as attachments, so browsers download them rather than render
+        them. Use this endpoint to dereference an artifact URL as a binary download,
+        for example with A2A `FilePart.fileWithUri`.
       operationId: getSessionArtifactContent
       parameters:
       - $ref: '#/components/parameters/RequestTimeout'
@@ -13858,7 +13864,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/BadRequestError'
         '403':
-          description: Permissions do not allow creating sessions via this alias.
+          description: The agent the alias resolves to is disabled, or permissions
+            do not allow creating sessions via this alias.
           content:
             application/json:
               schema:
@@ -14210,6 +14217,8 @@ paths:
                 $ref: '#/components/schemas/BadRequestError'
         '403':
           description: Permissions do not allow submitting input to this session.
+            Also returned when the agent is disabled and the input is not of type
+            `interrupt`, `notice` or `handover`.
           content:
             application/json:
               schema:
@@ -14862,7 +14871,8 @@ paths:
           description: Permissions do not allow creating sessions for this alias.
             For an anonymous visitor, also returned when the connector named in the
             request body does not admit anonymous visitors. Also returned when the
-            request `Origin` is not in the connector's `allowed_origins`.
+            request `Origin` is not in the connector's `allowed_origins`, or when
+            the agent the alias resolves to is disabled.
           content:
             application/json:
               schema:
@@ -15397,7 +15407,8 @@ paths:
             the session's connector no longer admits anonymous visitors. Also returned
             when the request `Origin` is not in the connector's `allowed_origins`.
             Origin checks apply only while the connector remains enabled; disabling
-            or deleting it preserves the other admission and ownership checks.
+            or deleting it preserves the other admission and ownership checks. Also
+            returned when the agent is disabled and the input is not of type `interrupt`.
           content:
             application/json:
               schema:
@@ -24377,6 +24388,7 @@ components:
         region:
           description: AWS region for Bedrock
           type: string
+          pattern: ^[a-z]{2,4}(-[a-z]+)+-[0-9]+$
           example: us-east-1
       required:
       - type
@@ -24401,6 +24413,7 @@ components:
         region:
           description: AWS region for Bedrock
           type: string
+          pattern: ^[a-z]{2,4}(-[a-z]+)+-[0-9]+$
           example: us-east-1
       required:
       - type
@@ -24422,12 +24435,14 @@ components:
           type: string
           example: '{"type":"service_account","project_id":"my-project",...}'
         project:
-          description: GCP project ID
+          description: GCP project ID or project number
           type: string
+          pattern: ^[a-z0-9][a-z0-9.:-]*$
           example: my-project-id
         region:
           description: GCP region for Vertex AI
           type: string
+          pattern: ^(global|us|eu|[a-z]+-[a-z]+[0-9]+)$
           example: us-central1
       required:
       - type
@@ -24450,12 +24465,14 @@ components:
           type: string
           example: ya29.c.Kp...
         project:
-          description: GCP project ID
+          description: GCP project ID or project number
           type: string
+          pattern: ^[a-z0-9][a-z0-9.:-]*$
           example: my-project-id
         region:
           description: GCP region for Vertex AI
           type: string
+          pattern: ^(global|us|eu|[a-z]+-[a-z]+[0-9]+)$
           example: us-central1
       required:
       - type
@@ -27548,8 +27565,9 @@ components:
             until this budget (plus a safety margin) has elapsed, so an in-flight
             command is never cut short by session expiry. For `lambda` tools, this
             also bounds the function's execution, taking precedence over the tool's
-            `execution_configuration`. When unset, no timeout applies and the tool's
-            own limits, if any, govern how long a call may run.
+            `execution_configuration`. For `sandbox_exec_20261217`, a program runs
+            for at most 300 seconds, whatever this value. When unset, no timeout applies
+            and the tool's own limits, if any, govern how long a call may run.
           type: integer
           minimum: 1
           maximum: 21600
@@ -31608,7 +31626,15 @@ components:
             version: 1.2.0
             owner: support-team
         enabled:
-          description: Whether the agent is currently enabled and available for use.
+          description: 'Whether the agent is currently enabled and available for use.
+            A disabled agent does no new work: creating a session or a conversation
+            on it, directly or through an alias, returns `403`, and so does an input
+            of type `input_message`, `compact` or `tool_output` sent to one of its
+            sessions. Its scheduled executions fail. An input of type `interrupt`,
+            `notice` or `handover` is still accepted, and the agent, its sessions
+            and their events can still be read.
+
+            '
           type: boolean
           default: true
           example: true

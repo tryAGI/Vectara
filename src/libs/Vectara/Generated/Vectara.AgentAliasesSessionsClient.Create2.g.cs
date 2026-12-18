@@ -436,7 +436,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Permissions do not allow creating sessions via this alias.
+                            // The agent the alias resolves to is disabled, or permissions do not allow creating sessions via this alias.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

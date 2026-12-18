@@ -29,7 +29,7 @@ namespace Vectara
         public required string AccessToken { get; set; }
 
         /// <summary>
-        /// GCP project ID<br/>
+        /// GCP project ID or project number<br/>
         /// Example: my-project-id
         /// </summary>
         /// <example>my-project-id</example>
@@ -65,7 +65,7 @@ namespace Vectara
         /// Example: ya29.c.Kp...
         /// </param>
         /// <param name="project">
-        /// GCP project ID<br/>
+        /// GCP project ID or project number<br/>
         /// Example: my-project-id
         /// </param>
         /// <param name="region">

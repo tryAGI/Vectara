@@ -97,7 +97,7 @@ namespace Vectara
         public object? Metadata { get; set; }
 
         /// <summary>
-        /// Whether the agent is currently enabled and available for use.<br/>
+        /// Whether the agent is currently enabled and available for use. A disabled agent does no new work: creating a session or a conversation on it, directly or through an alias, returns `403`, and so does an input of type `input_message`, `compact` or `tool_output` sent to one of its sessions. Its scheduled executions fail. An input of type `interrupt`, `notice` or `handover` is still accepted, and the agent, its sessions and their events can still be read.<br/>
         /// Default Value: true<br/>
         /// Example: true
         /// </summary>
@@ -193,7 +193,7 @@ namespace Vectara
         /// See AgentStep for full step documentation.
         /// </param>
         /// <param name="enabled">
-        /// Whether the agent is currently enabled and available for use.<br/>
+        /// Whether the agent is currently enabled and available for use. A disabled agent does no new work: creating a session or a conversation on it, directly or through an alias, returns `403`, and so does an input of type `input_message`, `compact` or `tool_output` sent to one of its sessions. Its scheduled executions fail. An input of type `interrupt`, `notice` or `handover` is still accepted, and the agent, its sessions and their events can still be read.<br/>
         /// Default Value: true<br/>
         /// Example: true
         /// </param>
