@@ -407,7 +407,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Permissions do not allow submitting input to this session.
+                            // Permissions do not allow submitting input to this session. Also returned when the agent is disabled and the input is not of type `interrupt`, `notice` or `handover`.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

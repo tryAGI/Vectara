@@ -530,7 +530,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Permissions do not allow creating sessions for this alias. For an anonymous visitor, also returned when the connector named in the request body does not admit anonymous visitors. Also returned when the request `Origin` is not in the connector's `allowed_origins`.
+                            // Permissions do not allow creating sessions for this alias. For an anonymous visitor, also returned when the connector named in the request body does not admit anonymous visitors. Also returned when the request `Origin` is not in the connector's `allowed_origins`, or when the agent the alias resolves to is disabled.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

@@ -470,7 +470,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Permissions do not allow creating sessions for this agent.
+                            // The agent is disabled, or permissions do not allow creating sessions for this agent.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;

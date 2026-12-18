@@ -6,7 +6,7 @@ namespace Vectara
     {
         /// <summary>
         /// Get session artifact raw bytes<br/>
-        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
+        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`, with `X-Content-Type-Options` set to `nosniff` and, except for PDFs, a sandboxing `Content-Security-Policy`. HTML, SVG, XML and JavaScript artifacts are sent as attachments, so browsers download them rather than render them. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -34,7 +34,7 @@ namespace Vectara
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get session artifact raw bytes<br/>
-        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
+        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`, with `X-Content-Type-Options` set to `nosniff` and, except for PDFs, a sandboxing `Content-Security-Policy`. HTML, SVG, XML and JavaScript artifacts are sent as attachments, so browsers download them rather than render them. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -62,7 +62,7 @@ namespace Vectara
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get session artifact raw bytes<br/>
-        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
+        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`, with `X-Content-Type-Options` set to `nosniff` and, except for PDFs, a sandboxing `Content-Security-Policy`. HTML, SVG, XML and JavaScript artifacts are sent as attachments, so browsers download them rather than render them. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -91,7 +91,7 @@ namespace Vectara
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Get session artifact raw bytes<br/>
-        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
+        /// Returns the raw bytes of an artifact. Unlike `getSessionArtifact`, which returns a JSON wrapper with base64-encoded data, this endpoint returns the file content as the response body. The response uses the artifact's own `Content-Type`, with `X-Content-Type-Options` set to `nosniff` and, except for PDFs, a sandboxing `Content-Security-Policy`. HTML, SVG, XML and JavaScript artifacts are sent as attachments, so browsers download them rather than render them. Use this endpoint to dereference an artifact URL as a binary download, for example with A2A `FilePart.fileWithUri`.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
