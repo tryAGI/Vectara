@@ -397,7 +397,7 @@ namespace Vectara
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // Invalid request body.
+                            // Invalid request body, or the tool server could not be reached or rejected authentication with the updated settings. The tool server is unchanged.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;

@@ -4,12 +4,11 @@
 namespace Vectara
 {
     /// <summary>
-    /// Request to create a session as an end user. The owning principal comes from the caller's authenticated identity; ownership binds to the addressed alias.<br/>
-    /// The session binds to the connector named by `connector_id`, which fixes the session's widget behavior for its lifetime:<br/>
-    /// the widget's `session_tti_minutes` sets the idle lifetime, and event reads through the session use the widget's `revealed_output_types`.<br/>
-    /// The named connector must be enabled, belong to the addressed alias, and front an end-user surface (a widget connector), or the request is rejected with `400`.<br/>
-    /// For an anonymous caller, the named connector must admit anonymous visitors (`public_access`), or the request is rejected with `403`. The visitor id is customer-scoped, so it need not have been minted through the named connector:<br/>
-    /// widget connectors on the same alias that admit anonymous visitors form one anonymous trust boundary, since naming any of them grants exactly what minting through it directly would grant.
+    /// Request to create a session or conversation as an end user. The session or conversation belongs to the authenticated caller and is accessed through the alias it was created on.<br/>
+    /// `connector_id` names the widget connector whose settings apply: `session_tti_minutes` sets how long a session can stay idle, and `revealed_output_types` sets which additional event types the end user can see.<br/>
+    /// The connector must be enabled and created on the addressed alias. Otherwise the request returns `400`, or `404` for an anonymous visitor.<br/>
+    /// Anonymous visitors can use the connector only when its `public_access` is `true`. Otherwise the request returns `403`.<br/>
+    /// A visitor ID is valid for all of the customer's widget connectors that admit anonymous visitors.
     /// </summary>
     public sealed partial class CreateEndUserSessionRequest
     {

@@ -532,7 +532,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Alias not found.
+                            // Alias not found. Anonymous visitors receive a `200` with an empty list instead.
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;

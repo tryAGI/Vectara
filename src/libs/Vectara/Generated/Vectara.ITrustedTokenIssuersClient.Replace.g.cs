@@ -8,7 +8,8 @@ namespace Vectara
         /// Replace trusted token issuer<br/>
         /// Replaces a trusted token issuer registration in full.<br/>
         /// The `issuer` is immutable and is not part of the request.<br/>
-        /// Disabling the registration refuses every future sign-in immediately.
+        /// Disabling the registration refuses new sign-ins and later requests from end users already signed in with this issuer's tokens.<br/>
+        /// Changes might not take effect immediately.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -32,7 +33,8 @@ namespace Vectara
         /// Replace trusted token issuer<br/>
         /// Replaces a trusted token issuer registration in full.<br/>
         /// The `issuer` is immutable and is not part of the request.<br/>
-        /// Disabling the registration refuses every future sign-in immediately.
+        /// Disabling the registration refuses new sign-ins and later requests from end users already signed in with this issuer's tokens.<br/>
+        /// Changes might not take effect immediately.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -56,7 +58,8 @@ namespace Vectara
         /// Replace trusted token issuer<br/>
         /// Replaces a trusted token issuer registration in full.<br/>
         /// The `issuer` is immutable and is not part of the request.<br/>
-        /// Disabling the registration refuses every future sign-in immediately.
+        /// Disabling the registration refuses new sign-ins and later requests from end users already signed in with this issuer's tokens.<br/>
+        /// Changes might not take effect immediately.
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -81,7 +84,7 @@ namespace Vectara
         /// Example: https://acme.okta.com/oauth2/default/v1/keys
         /// </param>
         /// <param name="enabled">
-        /// Whether the registration accepts tokens. Disabling refuses every future sign-in immediately.<br/>
+        /// Whether the registration accepts tokens. Disabling refuses new sign-ins and later requests from end users already signed in with this issuer's tokens. Changes might not take effect immediately.<br/>
         /// Default Value: true<br/>
         /// Example: true
         /// </param>

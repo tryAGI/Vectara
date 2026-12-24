@@ -26,7 +26,8 @@ namespace Vectara
         /// The username for the user.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("username")]
-        public string? Username { get; set; }
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Username { get; set; }
 
         /// <summary>
         /// Indicates whether the user is enabled or disabled.
@@ -136,7 +137,7 @@ namespace Vectara
         public User(
             string id,
             string email,
-            string? username,
+            string username,
             bool? enabled,
             string? description,
             global::System.DateTime? createdAt,
@@ -149,7 +150,7 @@ namespace Vectara
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Email = email ?? throw new global::System.ArgumentNullException(nameof(email));
-            this.Username = username;
+            this.Username = username ?? throw new global::System.ArgumentNullException(nameof(username));
             this.Enabled = enabled;
             this.Description = description;
             this.CreatedAt = createdAt;

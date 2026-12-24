@@ -50,6 +50,15 @@ namespace Vectara
         public global::System.Collections.Generic.IList<global::Vectara.AgentRole>? AgentRoles { get; set; }
 
         /// <summary>
+        /// When the key stops working. Defaults to the deployment's default lifetime for the key's role after creation;<br/>
+        /// an expiry past the deployment's maximum lifetime is refused.<br/>
+        /// Example: 2027-03-16T00:00:00Z
+        /// </summary>
+        /// <example>2027-03-16T00:00:00Z</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expires_at")]
+        public global::System.DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -73,6 +82,11 @@ namespace Vectara
         /// <param name="agentRoles">
         /// Agent-specific role assignments for this API key.
         /// </param>
+        /// <param name="expiresAt">
+        /// When the key stops working. Defaults to the deployment's default lifetime for the key's role after creation;<br/>
+        /// an expiry past the deployment's maximum lifetime is refused.<br/>
+        /// Example: 2027-03-16T00:00:00Z
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -81,13 +95,15 @@ namespace Vectara
             global::System.Collections.Generic.IList<global::Vectara.ApiRole>? apiRoles,
             global::Vectara.ApiKeyRole? apiKeyRole,
             global::System.Collections.Generic.IList<global::Vectara.CorpusRole>? corpusRoles,
-            global::System.Collections.Generic.IList<global::Vectara.AgentRole>? agentRoles)
+            global::System.Collections.Generic.IList<global::Vectara.AgentRole>? agentRoles,
+            global::System.DateTime? expiresAt)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.ApiRoles = apiRoles;
             this.ApiKeyRole = apiKeyRole;
             this.CorpusRoles = corpusRoles;
             this.AgentRoles = agentRoles;
+            this.ExpiresAt = expiresAt;
         }
 
         /// <summary>

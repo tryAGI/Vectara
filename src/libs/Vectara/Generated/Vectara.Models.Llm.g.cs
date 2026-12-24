@@ -78,13 +78,13 @@ namespace Vectara
         public string? Model { get; set; }
 
         /// <summary>
-        /// The API endpoint URI configured for this LLM.
+        /// The API endpoint URI configured for this LLM. Omitted when `ownership` is `platform`. `GET /v2/llms` also omits it unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("uri")]
         public string? Uri { get; set; }
 
         /// <summary>
-        /// Additional HTTP headers configured for requests to the LLM API. Not applicable to `vertex-ai`.
+        /// Additional HTTP headers configured for requests to the LLM API. Not applicable to `vertex-ai`. Omitted when `ownership` is `platform`. `GET /v2/llms` also omits it unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("headers")]
         public global::System.Collections.Generic.Dictionary<string, string>? Headers { get; set; }
@@ -152,10 +152,10 @@ namespace Vectara
         /// Provider-specific model identifier (e.g. `gpt-4o`, `claude-3-5-sonnet-20241022`, `gemini-2.5-flash`).
         /// </param>
         /// <param name="uri">
-        /// The API endpoint URI configured for this LLM.
+        /// The API endpoint URI configured for this LLM. Omitted when `ownership` is `platform`. `GET /v2/llms` also omits it unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </param>
         /// <param name="headers">
-        /// Additional HTTP headers configured for requests to the LLM API. Not applicable to `vertex-ai`.
+        /// Additional HTTP headers configured for requests to the LLM API. Not applicable to `vertex-ai`. Omitted when `ownership` is `platform`. `GET /v2/llms` also omits it unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </param>
         /// <param name="idleTimeoutSeconds">
         /// The maximum time in seconds that the platform waits for the model to send data before it closes the stale connection. During streaming, this is the SSE idle timeout. If no new server-sent events arrive within this window, the stream closes with an error. For non-streaming requests, where the model sends the entire response at once, this is the maximum time to wait for that response. If unset, the platform uses its default read timeout for the provider. On update, omit the field to keep the configured value, or send an explicit null to clear it.<br/>

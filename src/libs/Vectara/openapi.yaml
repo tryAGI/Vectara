@@ -5673,7 +5673,10 @@ paths:
       description: Lists LLMs that you can use with query and chat endpoints. A query
         does not specify the LLM directly. Instead, it uses a `generation_preset_name`.
         The `generation_preset_name` in generation parameters corresponds to the `name`
-        property of the generation presets that `/v2/generation_presets` lists.
+        property of the generation presets that `/v2/generation_presets` lists. Each
+        LLM's `uri`, `headers` and `auth` are omitted when its `ownership` is `platform`,
+        and for every LLM unless the caller has the `administrator` or `owner` role
+        (the roles `GET /v2/llms/{llm_id}` requires).
       operationId: listLLMs
       parameters:
       - $ref: '#/components/parameters/RequestTimeout'
@@ -5796,6 +5799,9 @@ paths:
 
         Use this endpoint to verify model configurations and confirm connectivity
         details.
+
+
+        When `ownership` is `platform`, the response omits `uri`, `headers` and `auth`.
 
 
         ## Authentication methods
@@ -7425,6 +7431,38 @@ paths:
                 $ref: '#/components/schemas/NotFoundError'
       x-fern-sdk-group-name: users
       x-fern-sdk-method-name: resetPassword
+  /v2/user_preferences/corpus_settings/{corpus_key}:
+    parameters:
+    - name: corpus_key
+      in: path
+      required: true
+      description: The key of the corpus the settings are for. The corpus does not
+        have to exist.
+      schema:
+        $ref: '#/components/schemas/CorpusKey'
+  /v2/user_preferences/{preference_key}:
+    parameters:
+    - name: preference_key
+      in: path
+      required: true
+      description: 'The key of the preference. One of:
+
+        * `console_config`: the Console''s settings for the user (whether the onboarding
+        survey is done, code-sample options).
+
+        * `recent_corpora`: the corpora the user opened most recently in the Console.
+        It is read back rewritten, without corpora that no longer exist; see `UserPreference.value`.
+
+
+        The user''s settings for each corpus are under `/v2/user_preferences/corpus_settings/{corpus_key}`.
+
+
+        More keys may be added; treat the list as open. Any other key is not found.
+
+        '
+      schema:
+        type: string
+        example: console_config
   /v2/api_keys:
     post:
       tags:
@@ -8368,7 +8406,9 @@ paths:
               schema:
                 $ref: '#/components/schemas/ToolServer'
         '400':
-          description: Invalid request body.
+          description: Invalid request body, or the tool server could not be reached
+            or rejected authentication with the updated settings. The tool server
+            is unchanged.
           content:
             application/json:
               schema:
@@ -14856,6 +14896,7 @@ paths:
         '400':
           description: The request body's `connector_id` does not name an enabled
             widget connector on the addressed alias, or the addressed alias is disabled.
+            For an anonymous visitor, both cases return `404` instead.
           content:
             application/json:
               schema:
@@ -14872,13 +14913,17 @@ paths:
             For an anonymous visitor, also returned when the connector named in the
             request body does not admit anonymous visitors. Also returned when the
             request `Origin` is not in the connector's `allowed_origins`, or when
-            the agent the alias resolves to is disabled.
+            the agent the alias resolves to is disabled. For a caller signed in with
+            a trusted token issuer's token, also returned when the issuer's registration
+            is disabled, or when the alias is disabled or does not exist.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
         '404':
-          description: Alias not found.
+          description: Alias not found. For an anonymous visitor, also returned when
+            the alias is disabled, or when `connector_id` does not name an enabled
+            widget connector on the alias.
           content:
             application/json:
               schema:
@@ -14985,7 +15030,8 @@ paths:
           type: string
       responses:
         '200':
-          description: The caller's own sessions.
+          description: The caller's own sessions. For an anonymous visitor, the list
+            is empty when the alias does not exist.
           content:
             application/json:
               schema:
@@ -15004,7 +15050,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '404':
-          description: Alias not found.
+          description: Alias not found. Anonymous visitors receive a `200` with an
+            empty list instead.
           content:
             application/json:
               schema:
@@ -15903,7 +15950,10 @@ paths:
 
         The `issuer` is immutable and is not part of the request.
 
-        Disabling the registration refuses every future sign-in immediately.
+        Disabling the registration refuses new sign-ins and later requests from end
+        users already signed in with this issuer''s tokens.
+
+        Changes might not take effect immediately.
 
         '
       operationId: replaceTrustedTokenIssuer
@@ -15961,7 +16011,8 @@ paths:
         - owner
       description: 'Deletes a trusted token issuer registration.
 
-        Every future sign-in with the issuer''s tokens is refused immediately.
+        New sign-ins and later requests that use the issuer''s tokens are refused.
+        Changes might not take effect immediately.
 
         A registration a widget connector''s `end_user_sign_in` references cannot
         be deleted; the widget is updated or deleted first.
@@ -24611,12 +24662,17 @@ components:
             `gemini-2.5-flash`).
           type: string
         uri:
-          description: The API endpoint URI configured for this LLM.
+          description: The API endpoint URI configured for this LLM. Omitted when
+            `ownership` is `platform`. `GET /v2/llms` also omits it unless the caller
+            has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}`
+            requires).
           type: string
           format: uri
         headers:
           description: Additional HTTP headers configured for requests to the LLM
-            API. Not applicable to `vertex-ai`.
+            API. Not applicable to `vertex-ai`. Omitted when `ownership` is `platform`.
+            `GET /v2/llms` also omits it unless the caller has the `administrator`
+            or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
           type: object
           additionalProperties:
             type: string
@@ -24631,6 +24687,11 @@ components:
 
             To rotate credentials, submit a new `auth` object via PATCH. Omit `auth`
             to keep the existing credentials.
+
+            Responses omit this field when `ownership` is `platform`, and `GET /v2/llms`
+            omits it unless the caller has the `administrator` or `owner` role
+
+            (the roles `GET /v2/llms/{llm_id}` requires).
 
             '
           $ref: '#/components/schemas/LLMAuth'
@@ -26398,6 +26459,7 @@ components:
       required:
       - id
       - email
+      - username
     ListUsersResponse:
       description: Response containing a list of user accounts.
       type: object
@@ -26515,9 +26577,9 @@ components:
             the key includes it, so store it securely when you create the key.
           type: string
         masked_secret_key:
-          description: The key type prefix followed by `***`, such as `zqt_***`. It
-            cannot authenticate requests and does not identify the key; use `id` for
-            that.
+          description: The key type prefix followed by `***`, such as `vk1q_***`.
+            It cannot authenticate requests and does not identify the key; use `id`
+            for that.
           type: string
         enabled:
           description: Indicates whether the API key is enabled.
@@ -26545,6 +26607,12 @@ components:
             $ref: '#/components/schemas/AgentRole'
         api_policy:
           $ref: '#/components/schemas/ApiPolicy'
+        expires_at:
+          description: When the key stops working. Absent only for a key created before
+            keys expired, until it is given a deadline.
+          type: string
+          format: date-time
+          example: '2027-03-16T00:00:00Z'
       required:
       - id
       - name
@@ -26594,6 +26662,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/AgentRole'
+        expires_at:
+          description: 'When the key stops working. Defaults to the deployment''s
+            default lifetime for the key''s role after creation;
+
+            an expiry past the deployment''s maximum lifetime is refused.
+
+            '
+          type: string
+          format: date-time
+          example: '2027-03-16T00:00:00Z'
       required:
       - name
     UpdateApiKeyRequest:
@@ -26892,8 +26970,10 @@ components:
         transport:
           $ref: '#/components/schemas/ToolServerTransport'
         auth:
-          $ref: '#/components/schemas/RemoteAuth'
           description: Authentication configuration for connecting to the tool server.
+            Set to null to remove the stored credential.
+          $ref: '#/components/schemas/RemoteAuth'
+          nullable: true
         enabled:
           description: Whether the tool server is currently enabled and available
             for use.
@@ -27066,22 +27146,23 @@ components:
             \ context:\n- session.metadata.* - Access session metadata fields\n- session.caller.type\
             \ / .id / .email - The platform-verified identity of the caller who created\
             \ the session (`user`, `anonymous`, `api_key`, `app_client`, `agent`,\
-            \ or `service_account`. For `user` the `id` is the user's subject, which\
-            \ for a federated identity is the one asserted by the identity provider;\
-            \ for `anonymous` it is the `vis_` visitor id minted by the widget bootstrap;\
-            \ for `api_key` it is the SHA-256 hex digest of the key's secret value,\
-            \ stable per key but not the `aky_` api key id and never returned by `/v2/api_keys`;\
-            \ for `app_client` it is the app client's `client_id`; for `agent` it\
-            \ is the client id of the service account a Vectara-run agent acts as;\
-            \ for `service_account` it is the client id of a Vectara platform job's\
-            \ account, such as an evaluation run, a pipeline, or a simulation. `email`\
-            \ is present only for `user` callers. A session created by an agent reports\
-            \ `agent`, except a new session that a conversation hand-over opens, which\
-            \ reports the caller the conversation was opened under, regardless of\
-            \ who asked for the hand-over, and reports none when a chat connector\
-            \ thread opened the conversation). The platform derives it from the authenticated\
-            \ request. A client cannot set it or shadow it through session metadata.\
-            \ It resolves only during session-creation enrichment (`session_enrichment.tool_calls`\
+            \ or `service_account`. For `user` the `id` is the user's subject; for\
+            \ a user signed in through a trusted token issuer, it is the token's `iss`\
+            \ and `sub` joined as `<iss>|<sub>`; for `anonymous` it is the `vis_`\
+            \ visitor id minted by the widget bootstrap; for `api_key` it is the SHA-256\
+            \ hex digest of the key's secret value, stable per key but not the `aky_`\
+            \ api key id and never returned by `/v2/api_keys`; for `app_client` it\
+            \ is the app client's `client_id`; for `agent` it is the client id of\
+            \ the service account a Vectara-run agent acts as; for `service_account`\
+            \ it is the client id of a Vectara platform job's account, such as an\
+            \ evaluation run, a pipeline, or a simulation. `email` is present only\
+            \ for `user` callers. A session created by an agent reports `agent`, except\
+            \ a new session that a conversation hand-over opens, which reports the\
+            \ caller the conversation was opened under, regardless of who asked for\
+            \ the hand-over, and reports none when a chat connector thread opened\
+            \ the conversation). The platform derives it from the authenticated request.\
+            \ A client cannot set it or shadow it through session metadata. It resolves\
+            \ only during session-creation enrichment (`session_enrichment.tool_calls`\
             \ and the `enrichment_only` tool configurations they name). A reference\
             \ to it from a tool the agent calls mid-conversation stays unresolved\
             \ and that call fails. An absent value (no email on the caller, or no\
@@ -27644,51 +27725,51 @@ components:
               - session.caller.type / .id / .email - The platform-verified identity\
               \ of the caller who created the session (`user`, `anonymous`, `api_key`,\
               \ `app_client`, `agent`, or `service_account`. For `user` the `id` is\
-              \ the user's subject, which for a federated identity is the one asserted\
-              \ by the identity provider; for `anonymous` it is the `vis_` visitor\
-              \ id minted by the widget bootstrap; for `api_key` it is the SHA-256\
-              \ hex digest of the key's secret value, stable per key but not the `aky_`\
-              \ api key id and never returned by `/v2/api_keys`; for `app_client`\
-              \ it is the app client's `client_id`; for `agent` it is the client id\
-              \ of the service account a Vectara-run agent acts as; for `service_account`\
-              \ it is the client id of a Vectara platform job's account, such as an\
-              \ evaluation run, a pipeline, or a simulation. `email` is present only\
-              \ for `user` callers. A session created by an agent reports `agent`,\
-              \ except a new session that a conversation hand-over opens, which reports\
-              \ the caller the conversation was opened under, regardless of who asked\
-              \ for the hand-over, and reports none when a chat connector thread opened\
-              \ the conversation). The platform derives it from the authenticated\
-              \ request. A client cannot set it or shadow it through session metadata.\
-              \ It resolves only during session-creation enrichment (`session_enrichment.tool_calls`\
-              \ and the `enrichment_only` tool configurations they name). A reference\
-              \ to it from a tool the agent calls mid-conversation stays unresolved\
-              \ and that call fails. An absent value (no email on the caller, or no\
-              \ authenticated identity) leaves the $ref unresolved and fails the call\
-              \ closed. In an `input_transform` jq expression the same absent value\
-              \ reads as `null` instead, so guard it there.\n- agent.metadata.* -\
-              \ Access agent metadata fields\n- agent.secrets.* - Access agent secrets\
-              \ (masked in audit events)\n- tools.* - Access prior tool outputs (resolved\
-              \ after the dependent tool runs)\n- inputs.user.latest.text, inputs.user.latest.artifacts[i].artifact_id,\
-              \ .filename, .mime_type, .size_bytes, .purpose - The session's most\
-              \ recent user input: its text and the files uploaded or shared with\
-              \ it, each with the fields of its artifact reference (purpose is set\
-              \ on shared files that have one). text is absent when the input has\
-              \ none, such as files sent without a message. Resolved when the tool\
-              \ runs. A $ref with nothing to read (before the session's first user\
-              \ input, text on an input without text, during session enrichment, or\
-              \ for a tool called from code running in a sandbox) fails to resolve,\
-              \ which fails the tool call unless the $ref has a $default, as in {\"\
-              $ref\": \"inputs.user.latest.text\", \"$default\": \"\"}, whose value\
-              \ is used instead. In a lambda tool's own tool_configurations, inputs.*\
-              \ refs are rejected with 400 when the lambda tool is created, updated,\
-              \ or tested; to use the input there, pass it in through the lambda's\
-              \ own arguments.\n- inputs.user.latest.caller.claims.<name> - A claim\
-              \ from the token of the end user who sent the session's most recent\
-              \ input, with its JSON type, when the token's trusted token issuer lists\
-              \ it in `claims`. Each input carries the claims of the token that sent\
-              \ it, so a refreshed token's claims apply from the next input it sends.\
-              \ A name that is not a plain identifier, such as a namespaced URL, is\
-              \ addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
+              \ the user's subject; for a user signed in through a trusted token issuer,\
+              \ it is the token's `iss` and `sub` joined as `<iss>|<sub>`; for `anonymous`\
+              \ it is the `vis_` visitor id minted by the widget bootstrap; for `api_key`\
+              \ it is the SHA-256 hex digest of the key's secret value, stable per\
+              \ key but not the `aky_` api key id and never returned by `/v2/api_keys`;\
+              \ for `app_client` it is the app client's `client_id`; for `agent` it\
+              \ is the client id of the service account a Vectara-run agent acts as;\
+              \ for `service_account` it is the client id of a Vectara platform job's\
+              \ account, such as an evaluation run, a pipeline, or a simulation. `email`\
+              \ is present only for `user` callers. A session created by an agent\
+              \ reports `agent`, except a new session that a conversation hand-over\
+              \ opens, which reports the caller the conversation was opened under,\
+              \ regardless of who asked for the hand-over, and reports none when a\
+              \ chat connector thread opened the conversation). The platform derives\
+              \ it from the authenticated request. A client cannot set it or shadow\
+              \ it through session metadata. It resolves only during session-creation\
+              \ enrichment (`session_enrichment.tool_calls` and the `enrichment_only`\
+              \ tool configurations they name). A reference to it from a tool the\
+              \ agent calls mid-conversation stays unresolved and that call fails.\
+              \ An absent value (no email on the caller, or no authenticated identity)\
+              \ leaves the $ref unresolved and fails the call closed. In an `input_transform`\
+              \ jq expression the same absent value reads as `null` instead, so guard\
+              \ it there.\n- agent.metadata.* - Access agent metadata fields\n- agent.secrets.*\
+              \ - Access agent secrets (masked in audit events)\n- tools.* - Access\
+              \ prior tool outputs (resolved after the dependent tool runs)\n- inputs.user.latest.text,\
+              \ inputs.user.latest.artifacts[i].artifact_id, .filename, .mime_type,\
+              \ .size_bytes, .purpose - The session's most recent user input: its\
+              \ text and the files uploaded or shared with it, each with the fields\
+              \ of its artifact reference (purpose is set on shared files that have\
+              \ one). text is absent when the input has none, such as files sent without\
+              \ a message. Resolved when the tool runs. A $ref with nothing to read\
+              \ (before the session's first user input, text on an input without text,\
+              \ during session enrichment, or for a tool called from code running\
+              \ in a sandbox) fails to resolve, which fails the tool call unless the\
+              \ $ref has a $default, as in {\"$ref\": \"inputs.user.latest.text\"\
+              , \"$default\": \"\"}, whose value is used instead. In a lambda tool's\
+              \ own tool_configurations, inputs.* refs are rejected with 400 when\
+              \ the lambda tool is created, updated, or tested; to use the input there,\
+              \ pass it in through the lambda's own arguments.\n- inputs.user.latest.caller.claims.<name>\
+              \ - A claim from the token of the end user who sent the session's most\
+              \ recent input, with its JSON type, when the token's trusted token issuer\
+              \ lists it in `claims`. Each input carries the claims of the token that\
+              \ sent it, so a refreshed token's claims apply from the next input it\
+              \ sends. A name that is not a plain identifier, such as a namespaced\
+              \ URL, is addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
               \ The same rules as inputs.user.latest.text apply: an input whose sender's\
               \ token does not carry the claim, or files sent without a message, leave\
               \ it unresolved unless the $ref has a $default.\n- currentDate - The\
@@ -27741,51 +27822,51 @@ components:
               - session.caller.type / .id / .email - The platform-verified identity\
               \ of the caller who created the session (`user`, `anonymous`, `api_key`,\
               \ `app_client`, `agent`, or `service_account`. For `user` the `id` is\
-              \ the user's subject, which for a federated identity is the one asserted\
-              \ by the identity provider; for `anonymous` it is the `vis_` visitor\
-              \ id minted by the widget bootstrap; for `api_key` it is the SHA-256\
-              \ hex digest of the key's secret value, stable per key but not the `aky_`\
-              \ api key id and never returned by `/v2/api_keys`; for `app_client`\
-              \ it is the app client's `client_id`; for `agent` it is the client id\
-              \ of the service account a Vectara-run agent acts as; for `service_account`\
-              \ it is the client id of a Vectara platform job's account, such as an\
-              \ evaluation run, a pipeline, or a simulation. `email` is present only\
-              \ for `user` callers. A session created by an agent reports `agent`,\
-              \ except a new session that a conversation hand-over opens, which reports\
-              \ the caller the conversation was opened under, regardless of who asked\
-              \ for the hand-over, and reports none when a chat connector thread opened\
-              \ the conversation). The platform derives it from the authenticated\
-              \ request. A client cannot set it or shadow it through session metadata.\
-              \ It resolves only during session-creation enrichment (`session_enrichment.tool_calls`\
-              \ and the `enrichment_only` tool configurations they name). A reference\
-              \ to it from a tool the agent calls mid-conversation stays unresolved\
-              \ and that call fails. An absent value (no email on the caller, or no\
-              \ authenticated identity) leaves the $ref unresolved and fails the call\
-              \ closed. In an `input_transform` jq expression the same absent value\
-              \ reads as `null` instead, so guard it there.\n- agent.metadata.* -\
-              \ Access agent metadata fields\n- agent.secrets.* - Access agent secrets\
-              \ (masked in audit events)\n- tools.* - Access prior tool outputs (resolved\
-              \ after the dependent tool runs)\n- inputs.user.latest.text, inputs.user.latest.artifacts[i].artifact_id,\
-              \ .filename, .mime_type, .size_bytes, .purpose - The session's most\
-              \ recent user input: its text and the files uploaded or shared with\
-              \ it, each with the fields of its artifact reference (purpose is set\
-              \ on shared files that have one). text is absent when the input has\
-              \ none, such as files sent without a message. Resolved when the tool\
-              \ runs. A $ref with nothing to read (before the session's first user\
-              \ input, text on an input without text, during session enrichment, or\
-              \ for a tool called from code running in a sandbox) fails to resolve,\
-              \ which fails the tool call unless the $ref has a $default, as in {\"\
-              $ref\": \"inputs.user.latest.text\", \"$default\": \"\"}, whose value\
-              \ is used instead. In a lambda tool's own tool_configurations, inputs.*\
-              \ refs are rejected with 400 when the lambda tool is created, updated,\
-              \ or tested; to use the input there, pass it in through the lambda's\
-              \ own arguments.\n- inputs.user.latest.caller.claims.<name> - A claim\
-              \ from the token of the end user who sent the session's most recent\
-              \ input, with its JSON type, when the token's trusted token issuer lists\
-              \ it in `claims`. Each input carries the claims of the token that sent\
-              \ it, so a refreshed token's claims apply from the next input it sends.\
-              \ A name that is not a plain identifier, such as a namespaced URL, is\
-              \ addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
+              \ the user's subject; for a user signed in through a trusted token issuer,\
+              \ it is the token's `iss` and `sub` joined as `<iss>|<sub>`; for `anonymous`\
+              \ it is the `vis_` visitor id minted by the widget bootstrap; for `api_key`\
+              \ it is the SHA-256 hex digest of the key's secret value, stable per\
+              \ key but not the `aky_` api key id and never returned by `/v2/api_keys`;\
+              \ for `app_client` it is the app client's `client_id`; for `agent` it\
+              \ is the client id of the service account a Vectara-run agent acts as;\
+              \ for `service_account` it is the client id of a Vectara platform job's\
+              \ account, such as an evaluation run, a pipeline, or a simulation. `email`\
+              \ is present only for `user` callers. A session created by an agent\
+              \ reports `agent`, except a new session that a conversation hand-over\
+              \ opens, which reports the caller the conversation was opened under,\
+              \ regardless of who asked for the hand-over, and reports none when a\
+              \ chat connector thread opened the conversation). The platform derives\
+              \ it from the authenticated request. A client cannot set it or shadow\
+              \ it through session metadata. It resolves only during session-creation\
+              \ enrichment (`session_enrichment.tool_calls` and the `enrichment_only`\
+              \ tool configurations they name). A reference to it from a tool the\
+              \ agent calls mid-conversation stays unresolved and that call fails.\
+              \ An absent value (no email on the caller, or no authenticated identity)\
+              \ leaves the $ref unresolved and fails the call closed. In an `input_transform`\
+              \ jq expression the same absent value reads as `null` instead, so guard\
+              \ it there.\n- agent.metadata.* - Access agent metadata fields\n- agent.secrets.*\
+              \ - Access agent secrets (masked in audit events)\n- tools.* - Access\
+              \ prior tool outputs (resolved after the dependent tool runs)\n- inputs.user.latest.text,\
+              \ inputs.user.latest.artifacts[i].artifact_id, .filename, .mime_type,\
+              \ .size_bytes, .purpose - The session's most recent user input: its\
+              \ text and the files uploaded or shared with it, each with the fields\
+              \ of its artifact reference (purpose is set on shared files that have\
+              \ one). text is absent when the input has none, such as files sent without\
+              \ a message. Resolved when the tool runs. A $ref with nothing to read\
+              \ (before the session's first user input, text on an input without text,\
+              \ during session enrichment, or for a tool called from code running\
+              \ in a sandbox) fails to resolve, which fails the tool call unless the\
+              \ $ref has a $default, as in {\"$ref\": \"inputs.user.latest.text\"\
+              , \"$default\": \"\"}, whose value is used instead. In a lambda tool's\
+              \ own tool_configurations, inputs.* refs are rejected with 400 when\
+              \ the lambda tool is created, updated, or tested; to use the input there,\
+              \ pass it in through the lambda's own arguments.\n- inputs.user.latest.caller.claims.<name>\
+              \ - A claim from the token of the end user who sent the session's most\
+              \ recent input, with its JSON type, when the token's trusted token issuer\
+              \ lists it in `claims`. Each input carries the claims of the token that\
+              \ sent it, so a refreshed token's claims apply from the next input it\
+              \ sends. A name that is not a plain identifier, such as a namespaced\
+              \ URL, is addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
               \ The same rules as inputs.user.latest.text apply: an input whose sender's\
               \ token does not carry the claim, or files sent without a message, leave\
               \ it unresolved unless the $ref has a $default.\n- currentDate - The\
@@ -28566,51 +28647,51 @@ components:
               - session.caller.type / .id / .email - The platform-verified identity\
               \ of the caller who created the session (`user`, `anonymous`, `api_key`,\
               \ `app_client`, `agent`, or `service_account`. For `user` the `id` is\
-              \ the user's subject, which for a federated identity is the one asserted\
-              \ by the identity provider; for `anonymous` it is the `vis_` visitor\
-              \ id minted by the widget bootstrap; for `api_key` it is the SHA-256\
-              \ hex digest of the key's secret value, stable per key but not the `aky_`\
-              \ api key id and never returned by `/v2/api_keys`; for `app_client`\
-              \ it is the app client's `client_id`; for `agent` it is the client id\
-              \ of the service account a Vectara-run agent acts as; for `service_account`\
-              \ it is the client id of a Vectara platform job's account, such as an\
-              \ evaluation run, a pipeline, or a simulation. `email` is present only\
-              \ for `user` callers. A session created by an agent reports `agent`,\
-              \ except a new session that a conversation hand-over opens, which reports\
-              \ the caller the conversation was opened under, regardless of who asked\
-              \ for the hand-over, and reports none when a chat connector thread opened\
-              \ the conversation). The platform derives it from the authenticated\
-              \ request. A client cannot set it or shadow it through session metadata.\
-              \ It resolves only during session-creation enrichment (`session_enrichment.tool_calls`\
-              \ and the `enrichment_only` tool configurations they name). A reference\
-              \ to it from a tool the agent calls mid-conversation stays unresolved\
-              \ and that call fails. An absent value (no email on the caller, or no\
-              \ authenticated identity) leaves the $ref unresolved and fails the call\
-              \ closed. In an `input_transform` jq expression the same absent value\
-              \ reads as `null` instead, so guard it there.\n- agent.metadata.* -\
-              \ Access agent metadata fields\n- agent.secrets.* - Access agent secrets\
-              \ (masked in audit events)\n- tools.* - Access prior tool outputs (resolved\
-              \ after the dependent tool runs)\n- inputs.user.latest.text, inputs.user.latest.artifacts[i].artifact_id,\
-              \ .filename, .mime_type, .size_bytes, .purpose - The session's most\
-              \ recent user input: its text and the files uploaded or shared with\
-              \ it, each with the fields of its artifact reference (purpose is set\
-              \ on shared files that have one). text is absent when the input has\
-              \ none, such as files sent without a message. Resolved when the tool\
-              \ runs. A $ref with nothing to read (before the session's first user\
-              \ input, text on an input without text, during session enrichment, or\
-              \ for a tool called from code running in a sandbox) fails to resolve,\
-              \ which fails the tool call unless the $ref has a $default, as in {\"\
-              $ref\": \"inputs.user.latest.text\", \"$default\": \"\"}, whose value\
-              \ is used instead. In a lambda tool's own tool_configurations, inputs.*\
-              \ refs are rejected with 400 when the lambda tool is created, updated,\
-              \ or tested; to use the input there, pass it in through the lambda's\
-              \ own arguments.\n- inputs.user.latest.caller.claims.<name> - A claim\
-              \ from the token of the end user who sent the session's most recent\
-              \ input, with its JSON type, when the token's trusted token issuer lists\
-              \ it in `claims`. Each input carries the claims of the token that sent\
-              \ it, so a refreshed token's claims apply from the next input it sends.\
-              \ A name that is not a plain identifier, such as a namespaced URL, is\
-              \ addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
+              \ the user's subject; for a user signed in through a trusted token issuer,\
+              \ it is the token's `iss` and `sub` joined as `<iss>|<sub>`; for `anonymous`\
+              \ it is the `vis_` visitor id minted by the widget bootstrap; for `api_key`\
+              \ it is the SHA-256 hex digest of the key's secret value, stable per\
+              \ key but not the `aky_` api key id and never returned by `/v2/api_keys`;\
+              \ for `app_client` it is the app client's `client_id`; for `agent` it\
+              \ is the client id of the service account a Vectara-run agent acts as;\
+              \ for `service_account` it is the client id of a Vectara platform job's\
+              \ account, such as an evaluation run, a pipeline, or a simulation. `email`\
+              \ is present only for `user` callers. A session created by an agent\
+              \ reports `agent`, except a new session that a conversation hand-over\
+              \ opens, which reports the caller the conversation was opened under,\
+              \ regardless of who asked for the hand-over, and reports none when a\
+              \ chat connector thread opened the conversation). The platform derives\
+              \ it from the authenticated request. A client cannot set it or shadow\
+              \ it through session metadata. It resolves only during session-creation\
+              \ enrichment (`session_enrichment.tool_calls` and the `enrichment_only`\
+              \ tool configurations they name). A reference to it from a tool the\
+              \ agent calls mid-conversation stays unresolved and that call fails.\
+              \ An absent value (no email on the caller, or no authenticated identity)\
+              \ leaves the $ref unresolved and fails the call closed. In an `input_transform`\
+              \ jq expression the same absent value reads as `null` instead, so guard\
+              \ it there.\n- agent.metadata.* - Access agent metadata fields\n- agent.secrets.*\
+              \ - Access agent secrets (masked in audit events)\n- tools.* - Access\
+              \ prior tool outputs (resolved after the dependent tool runs)\n- inputs.user.latest.text,\
+              \ inputs.user.latest.artifacts[i].artifact_id, .filename, .mime_type,\
+              \ .size_bytes, .purpose - The session's most recent user input: its\
+              \ text and the files uploaded or shared with it, each with the fields\
+              \ of its artifact reference (purpose is set on shared files that have\
+              \ one). text is absent when the input has none, such as files sent without\
+              \ a message. Resolved when the tool runs. A $ref with nothing to read\
+              \ (before the session's first user input, text on an input without text,\
+              \ during session enrichment, or for a tool called from code running\
+              \ in a sandbox) fails to resolve, which fails the tool call unless the\
+              \ $ref has a $default, as in {\"$ref\": \"inputs.user.latest.text\"\
+              , \"$default\": \"\"}, whose value is used instead. In a lambda tool's\
+              \ own tool_configurations, inputs.* refs are rejected with 400 when\
+              \ the lambda tool is created, updated, or tested; to use the input there,\
+              \ pass it in through the lambda's own arguments.\n- inputs.user.latest.caller.claims.<name>\
+              \ - A claim from the token of the end user who sent the session's most\
+              \ recent input, with its JSON type, when the token's trusted token issuer\
+              \ lists it in `claims`. Each input carries the claims of the token that\
+              \ sent it, so a refreshed token's claims apply from the next input it\
+              \ sends. A name that is not a plain identifier, such as a namespaced\
+              \ URL, is addressed with a quoted bracket key: `inputs.user.latest.caller.claims['https://acme.com/roles']`.\
               \ The same rules as inputs.user.latest.text apply: an input whose sender's\
               \ token does not carry the claim, or files sent without a message, leave\
               \ it unresolved unless the $ref has a $default.\n- currentDate - The\
@@ -38100,27 +38181,22 @@ components:
       - sessions
       - metadata
     CreateEndUserSessionRequest:
-      description: 'Request to create a session as an end user. The owning principal
-        comes from the caller''s authenticated identity; ownership binds to the addressed
-        alias.
+      description: 'Request to create a session or conversation as an end user. The
+        session or conversation belongs to the authenticated caller and is accessed
+        through the alias it was created on.
 
-        The session binds to the connector named by `connector_id`, which fixes the
-        session''s widget behavior for its lifetime:
+        `connector_id` names the widget connector whose settings apply: `session_tti_minutes`
+        sets how long a session can stay idle, and `revealed_output_types` sets which
+        additional event types the end user can see.
 
-        the widget''s `session_tti_minutes` sets the idle lifetime, and event reads
-        through the session use the widget''s `revealed_output_types`.
+        The connector must be enabled and created on the addressed alias. Otherwise
+        the request returns `400`, or `404` for an anonymous visitor.
 
-        The named connector must be enabled, belong to the addressed alias, and front
-        an end-user surface (a widget connector), or the request is rejected with
-        `400`.
+        Anonymous visitors can use the connector only when its `public_access` is
+        `true`. Otherwise the request returns `403`.
 
-        For an anonymous caller, the named connector must admit anonymous visitors
-        (`public_access`), or the request is rejected with `403`. The visitor id is
-        customer-scoped, so it need not have been minted through the named connector:
-
-        widget connectors on the same alias that admit anonymous visitors form one
-        anonymous trust boundary, since naming any of them grants exactly what minting
-        through it directly would grant.
+        A visitor ID is valid for all of the customer''s widget connectors that admit
+        anonymous visitors.
 
         '
       type: object
@@ -38215,9 +38291,13 @@ components:
     EndUserErrorEvent:
       title: EndUserErrorEvent
       description: 'Always visible. A turn-ending event emitted when the turn fails.
-        `message` is a generic failure string and does not identify the
+        `code` says why the turn failed and `message` describes it
 
-        underlying cause.
+        for the end user. Configured limits, token counts, and internal diagnostic
+        details are not exposed. Reaching a step''s
+
+        `actions_limit` does not emit this event; the agent still produces its final
+        response.
 
         '
       allOf:
@@ -38227,12 +38307,27 @@ components:
           type:
             type: string
             default: error
+          code:
+            description: 'Why the turn failed: `context_limit_exceeded` when the conversation
+              no longer fits the model''s context window,
+
+              `step_transition_limit_exceeded` when the agent moved between steps
+              more often than its configuration allows, and
+
+              `failed` for any other failure. New values may be added; treat an unknown
+              value as `failed`.
+
+              '
+            type: string
+            example: context_limit_exceeded
           message:
-            description: A generic, non-identifying failure message.
+            description: A description of the failure that can be shown to the end
+              user as is.
             type: string
             example: The agent request failed.
         required:
         - type
+        - code
         - message
       x-vectaraParents:
       - EndUserEvent
@@ -38560,7 +38655,8 @@ components:
           example: https://acme.okta.com/oauth2/default/v1/keys
         enabled:
           description: Whether the registration currently accepts tokens. Disabling
-            refuses every future sign-in immediately.
+            refuses new sign-ins and later requests from end users already signed
+            in with this issuer's tokens. Changes might not take effect immediately.
           type: boolean
           default: true
           example: true
@@ -38765,7 +38861,8 @@ components:
           example: https://acme.okta.com/oauth2/default/v1/keys
         enabled:
           description: Whether the registration accepts tokens. Disabling refuses
-            every future sign-in immediately.
+            new sign-ins and later requests from end users already signed in with
+            this issuer's tokens. Changes might not take effect immediately.
           type: boolean
           default: true
           example: true
@@ -46771,6 +46868,7 @@ x-tagGroups:
   - API Keys
   - Application Clients
   - Users
+  - Corpus Access
 - name: Analytics
   tags:
   - Agent Analytics
@@ -46785,6 +46883,8 @@ x-tagGroups:
   - Generation Presets
   - Table Extractors
   - LLM Chat Completions
+  - Account
+  - User Preferences
 - name: Quality and Evaluation
   tags:
   - Factual Consistency Evaluation

@@ -67,7 +67,7 @@ namespace Vectara
 
         /// <summary>
         /// List LLMs<br/>
-        /// Lists LLMs that you can use with query and chat endpoints. A query does not specify the LLM directly. Instead, it uses a `generation_preset_name`. The `generation_preset_name` in generation parameters corresponds to the `name` property of the generation presets that `/v2/generation_presets` lists.
+        /// Lists LLMs that you can use with query and chat endpoints. A query does not specify the LLM directly. Instead, it uses a `generation_preset_name`. The `generation_preset_name` in generation parameters corresponds to the `name` property of the generation presets that `/v2/generation_presets` lists. Each LLM's `uri`, `headers` and `auth` are omitted when its `ownership` is `platform`, and for every LLM unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>
@@ -102,7 +102,7 @@ namespace Vectara
         }
         /// <summary>
         /// List LLMs<br/>
-        /// Lists LLMs that you can use with query and chat endpoints. A query does not specify the LLM directly. Instead, it uses a `generation_preset_name`. The `generation_preset_name` in generation parameters corresponds to the `name` property of the generation presets that `/v2/generation_presets` lists.
+        /// Lists LLMs that you can use with query and chat endpoints. A query does not specify the LLM directly. Instead, it uses a `generation_preset_name`. The `generation_preset_name` in generation parameters corresponds to the `name` property of the generation presets that `/v2/generation_presets` lists. Each LLM's `uri`, `headers` and `auth` are omitted when its `ownership` is `platform`, and for every LLM unless the caller has the `administrator` or `owner` role (the roles `GET /v2/llms/{llm_id}` requires).
         /// </summary>
         /// <param name="requestTimeout"></param>
         /// <param name="requestTimeoutMillis"></param>

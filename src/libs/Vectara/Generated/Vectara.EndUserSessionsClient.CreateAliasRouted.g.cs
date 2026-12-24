@@ -456,7 +456,7 @@ namespace Vectara
                                 retryReason: global::System.String.Empty,
                                 cancellationToken: __effectiveCancellationToken)).ConfigureAwait(false);
                 }
-                            // The request body's `connector_id` does not name an enabled widget connector on the addressed alias, or the addressed alias is disabled.
+                            // The request body's `connector_id` does not name an enabled widget connector on the addressed alias, or the addressed alias is disabled. For an anonymous visitor, both cases return `404` instead.
                             if ((int)__response.StatusCode == 400)
                             {
                                 string? __content_400 = null;
@@ -530,7 +530,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Permissions do not allow creating sessions for this alias. For an anonymous visitor, also returned when the connector named in the request body does not admit anonymous visitors. Also returned when the request `Origin` is not in the connector's `allowed_origins`, or when the agent the alias resolves to is disabled.
+                            // Permissions do not allow creating sessions for this alias. For an anonymous visitor, also returned when the connector named in the request body does not admit anonymous visitors. Also returned when the request `Origin` is not in the connector's `allowed_origins`, or when the agent the alias resolves to is disabled. For a caller signed in with a trusted token issuer's token, also returned when the issuer's registration is disabled, or when the alias is disabled or does not exist.
                             if ((int)__response.StatusCode == 403)
                             {
                                 string? __content_403 = null;
@@ -567,7 +567,7 @@ namespace Vectara
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Alias not found.
+                            // Alias not found. For an anonymous visitor, also returned when the alias is disabled, or when `connector_id` does not name an enabled widget connector on the alias.
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;

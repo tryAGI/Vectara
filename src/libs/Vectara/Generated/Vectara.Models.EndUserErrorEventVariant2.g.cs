@@ -17,7 +17,18 @@ namespace Vectara
         public required string Type { get; set; } = "error";
 
         /// <summary>
-        /// A generic, non-identifying failure message.<br/>
+        /// Why the turn failed: `context_limit_exceeded` when the conversation no longer fits the model's context window,<br/>
+        /// `step_transition_limit_exceeded` when the agent moved between steps more often than its configuration allows, and<br/>
+        /// `failed` for any other failure. New values may be added; treat an unknown value as `failed`.<br/>
+        /// Example: context_limit_exceeded
+        /// </summary>
+        /// <example>context_limit_exceeded</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("code")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required string Code { get; set; }
+
+        /// <summary>
+        /// A description of the failure that can be shown to the end user as is.<br/>
         /// Example: The agent request failed.
         /// </summary>
         /// <example>The agent request failed.</example>
@@ -37,8 +48,14 @@ namespace Vectara
         /// <param name="type">
         /// Default Value: error
         /// </param>
+        /// <param name="code">
+        /// Why the turn failed: `context_limit_exceeded` when the conversation no longer fits the model's context window,<br/>
+        /// `step_transition_limit_exceeded` when the agent moved between steps more often than its configuration allows, and<br/>
+        /// `failed` for any other failure. New values may be added; treat an unknown value as `failed`.<br/>
+        /// Example: context_limit_exceeded
+        /// </param>
         /// <param name="message">
-        /// A generic, non-identifying failure message.<br/>
+        /// A description of the failure that can be shown to the end user as is.<br/>
         /// Example: The agent request failed.
         /// </param>
 #if NET7_0_OR_GREATER
@@ -46,9 +63,11 @@ namespace Vectara
 #endif
         public EndUserErrorEventVariant2(
             string type,
+            string code,
             string message)
         {
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
+            this.Code = code ?? throw new global::System.ArgumentNullException(nameof(code));
             this.Message = message ?? throw new global::System.ArgumentNullException(nameof(message));
         }
 
