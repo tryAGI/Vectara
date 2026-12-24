@@ -589,6 +589,11 @@ namespace Vectara
         /// <param name="agentRoles">
         /// Agent-specific role assignments for this API key.
         /// </param>
+        /// <param name="expiresAt">
+        /// When the key stops working. Defaults to the deployment's default lifetime for the key's role after creation;<br/>
+        /// an expiry past the deployment's maximum lifetime is refused.<br/>
+        /// Example: 2027-03-16T00:00:00Z
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -600,6 +605,7 @@ namespace Vectara
             global::Vectara.ApiKeyRole? apiKeyRole = default,
             global::System.Collections.Generic.IList<global::Vectara.CorpusRole>? corpusRoles = default,
             global::System.Collections.Generic.IList<global::Vectara.AgentRole>? agentRoles = default,
+            global::System.DateTime? expiresAt = default,
             global::Vectara.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -610,6 +616,7 @@ namespace Vectara
                 ApiKeyRole = apiKeyRole,
                 CorpusRoles = corpusRoles,
                 AgentRoles = agentRoles,
+                ExpiresAt = expiresAt,
             };
 
             return await CreateAsync(

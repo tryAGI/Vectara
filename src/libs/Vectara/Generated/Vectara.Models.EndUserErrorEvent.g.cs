@@ -5,8 +5,9 @@
 namespace Vectara
 {
     /// <summary>
-    /// Always visible. A turn-ending event emitted when the turn fails. `message` is a generic failure string and does not identify the<br/>
-    /// underlying cause.
+    /// Always visible. A turn-ending event emitted when the turn fails. `code` says why the turn failed and `message` describes it<br/>
+    /// for the end user. Configured limits, token counts, and internal diagnostic details are not exposed. Reaching a step's<br/>
+    /// `actions_limit` does not emit this event; the agent still produces its final response.
     /// </summary>
     public readonly partial struct EndUserErrorEvent : global::System.IEquatable<EndUserErrorEvent>
     {

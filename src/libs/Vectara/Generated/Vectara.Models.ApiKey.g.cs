@@ -29,7 +29,7 @@ namespace Vectara
         public string? SecretKey { get; set; }
 
         /// <summary>
-        /// The key type prefix followed by `***`, such as `zqt_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
+        /// The key type prefix followed by `***`, such as `vk1q_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("masked_secret_key")]
         [global::System.Text.Json.Serialization.JsonRequired]
@@ -73,6 +73,14 @@ namespace Vectara
         public global::Vectara.ApiPolicy? ApiPolicy { get; set; }
 
         /// <summary>
+        /// When the key stops working. Absent only for a key created before keys expired, until it is given a deadline.<br/>
+        /// Example: 2027-03-16T00:00:00Z
+        /// </summary>
+        /// <example>2027-03-16T00:00:00Z</example>
+        [global::System.Text.Json.Serialization.JsonPropertyName("expires_at")]
+        public global::System.DateTime? ExpiresAt { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -88,7 +96,7 @@ namespace Vectara
         /// The human-readable name of the API key.
         /// </param>
         /// <param name="maskedSecretKey">
-        /// The key type prefix followed by `***`, such as `zqt_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
+        /// The key type prefix followed by `***`, such as `vk1q_***`. It cannot authenticate requests and does not identify the key; use `id` for that.
         /// </param>
         /// <param name="secretKey">
         /// The key used in API requests. Only the response that creates the key includes it, so store it securely when you create the key.
@@ -111,6 +119,10 @@ namespace Vectara
         /// <param name="apiPolicy">
         /// The actions a principal can take on the Vectara platform.
         /// </param>
+        /// <param name="expiresAt">
+        /// When the key stops working. Absent only for a key created before keys expired, until it is given a deadline.<br/>
+        /// Example: 2027-03-16T00:00:00Z
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -124,7 +136,8 @@ namespace Vectara
             global::Vectara.ApiKeyRole? apiKeyRole,
             global::System.Collections.Generic.IList<global::Vectara.CorpusRole>? corpusRoles,
             global::System.Collections.Generic.IList<global::Vectara.AgentRole>? agentRoles,
-            global::Vectara.ApiPolicy? apiPolicy)
+            global::Vectara.ApiPolicy? apiPolicy,
+            global::System.DateTime? expiresAt)
         {
             this.Id = id ?? throw new global::System.ArgumentNullException(nameof(id));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
@@ -136,6 +149,7 @@ namespace Vectara
             this.CorpusRoles = corpusRoles;
             this.AgentRoles = agentRoles;
             this.ApiPolicy = apiPolicy;
+            this.ExpiresAt = expiresAt;
         }
 
         /// <summary>

@@ -8,6 +8,7 @@ namespace Vectara
         /// Get an LLM<br/>
         /// Returns the details of a Large Language Model (LLM) configured within the platform. The details include the name, description, model type, API endpoint, and authentication method.<br/>
         /// Use this endpoint to verify model configurations and confirm connectivity details.<br/>
+        /// When `ownership` is `platform`, the response omits `uri`, `headers` and `auth`.<br/>
         /// ## Authentication methods<br/>
         /// The LLM's authentication is configured either as a Bearer token or as custom header-based authentication.
         /// </summary>
@@ -27,6 +28,7 @@ namespace Vectara
         /// Get an LLM<br/>
         /// Returns the details of a Large Language Model (LLM) configured within the platform. The details include the name, description, model type, API endpoint, and authentication method.<br/>
         /// Use this endpoint to verify model configurations and confirm connectivity details.<br/>
+        /// When `ownership` is `platform`, the response omits `uri`, `headers` and `auth`.<br/>
         /// ## Authentication methods<br/>
         /// The LLM's authentication is configured either as a Bearer token or as custom header-based authentication.
         /// </summary>

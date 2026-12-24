@@ -7,7 +7,7 @@ namespace Vectara
         /// <summary>
         /// Delete trusted token issuer<br/>
         /// Deletes a trusted token issuer registration.<br/>
-        /// Every future sign-in with the issuer's tokens is refused immediately.<br/>
+        /// New sign-ins and later requests that use the issuer's tokens are refused. Changes might not take effect immediately.<br/>
         /// A registration a widget connector's `end_user_sign_in` references cannot be deleted; the widget is updated or deleted first.
         /// </summary>
         /// <param name="requestTimeout"></param>
@@ -28,7 +28,7 @@ namespace Vectara
         /// <summary>
         /// Delete trusted token issuer<br/>
         /// Deletes a trusted token issuer registration.<br/>
-        /// Every future sign-in with the issuer's tokens is refused immediately.<br/>
+        /// New sign-ins and later requests that use the issuer's tokens are refused. Changes might not take effect immediately.<br/>
         /// A registration a widget connector's `end_user_sign_in` references cannot be deleted; the widget is updated or deleted first.
         /// </summary>
         /// <param name="requestTimeout"></param>
