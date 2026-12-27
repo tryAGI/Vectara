@@ -465,7 +465,7 @@ namespace Vectara
                         __response = await global::Vectara.VectaraClient.AutoSDKOAuth2Helpers.SendAsync(
                 httpClient: HttpClient,
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Vectara.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 authorizations: __authorizations,
                 oAuth2Coordinator: AutoSDKOAuth2State,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
@@ -508,6 +508,26 @@ namespace Vectara
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Vectara.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -1381,7 +1401,7 @@ namespace Vectara
                         __response = await global::Vectara.VectaraClient.AutoSDKOAuth2Helpers.SendAsync(
                 httpClient: HttpClient,
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Vectara.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 authorizations: __authorizations,
                 oAuth2Coordinator: AutoSDKOAuth2State,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
@@ -1424,6 +1444,26 @@ namespace Vectara
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Vectara.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -2168,7 +2208,7 @@ namespace Vectara
                         __response = await global::Vectara.VectaraClient.AutoSDKOAuth2Helpers.SendAsync(
                 httpClient: HttpClient,
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Vectara.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 authorizations: __authorizations,
                 oAuth2Coordinator: AutoSDKOAuth2State,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
@@ -2211,6 +2251,26 @@ namespace Vectara
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Vectara.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -2964,7 +3024,7 @@ namespace Vectara
                         __response = await global::Vectara.VectaraClient.AutoSDKOAuth2Helpers.SendAsync(
                 httpClient: HttpClient,
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Vectara.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 authorizations: __authorizations,
                 oAuth2Coordinator: AutoSDKOAuth2State,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
@@ -3007,6 +3067,26 @@ namespace Vectara
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Vectara.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
@@ -3751,7 +3831,7 @@ namespace Vectara
                         __response = await global::Vectara.VectaraClient.AutoSDKOAuth2Helpers.SendAsync(
                 httpClient: HttpClient,
                 request: __httpRequest,
-                completionOption: global::System.Net.Http.HttpCompletionOption.ResponseContentRead,
+                completionOption: global::Vectara.AutoSDKRequestOptionsSupport.GetCompletionOption(clientOptions: Options, requestOptions: requestOptions, fallbackValue: global::System.Net.Http.HttpCompletionOption.ResponseContentRead),
                 authorizations: __authorizations,
                 oAuth2Coordinator: AutoSDKOAuth2State,
                 cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
@@ -3794,6 +3874,26 @@ namespace Vectara
                             retryDelay: __retryDelay,
                             cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
                         continue;
+                    }
+
+                    if (__response != null &&
+                        (requestOptions?.OnResponseHeadersAsync is not null ||
+                         Options.OnResponseHeadersAsync is not null))
+                    {
+                        try
+                        {
+                            await global::Vectara.AutoSDKRequestOptionsSupport.OnResponseHeadersAsync(
+                                clientOptions: Options,
+                                requestOptions: requestOptions,
+                                response: __response,
+                                cancellationToken: __effectiveCancellationToken).ConfigureAwait(false);
+                        }
+                        catch
+                        {
+                            __response.Dispose();
+                            __response = null;
+                            throw;
+                        }
                     }
 
                     if (__response != null &&
